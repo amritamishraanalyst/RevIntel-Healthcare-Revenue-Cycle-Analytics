@@ -1,0 +1,54 @@
+# Project charter and roadmap
+
+**RevIntel — Healthcare Revenue Cycle Analytics** · [Official repository](https://github.com/amritamishraanalyst/RevIntel-Healthcare-Revenue-Cycle-Analytics)
+
+A hospital's billed charges are not the cash it can expect to collect. Missing authorization, incorrect billing, denials, partial payments, slow reimbursement and missed appeal deadlines create different kinds of work. Reviewers have limited capacity. They need a claim-level explanation, the amount potentially recoverable, the deadline and an appropriate next action. Managers need evidence of which interventions actually produced cash.
+
+**Users:** billing and denial reviewers work cases; revenue cycle managers allocate capacity; finance and BI analysts reconcile cash, aging, payer and department performance. This portfolio also provides reproducible examples for technical interviews.
+
+**Scope and objectives:** process submissions, track payments, reversals, denials and appeals, find discrepancies and potential leakage, measure payer and department outcomes, analyze A/R and delays, diagnose recurring denials, prioritize recovery work, recommend actions and link actual receipts. Later: predict first-denial risk and communicate actionable findings through Power BI. Every financial result must trace to source records.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Synthetic source records] --> B[Python generation and validated ETL]
+  B --> Q[Rejected rows and reasons]
+  B --> C[(PostgreSQL 16)]
+  C --> D[SQL metrics at documented grains]
+  D --> E[Power BI]
+  D --> F[Recovery worklist]
+  F --> G[Linked actions and cash outcomes]
+  C --> H[Historical submission-time features]
+  H --> I[Denial risk scores]
+  I --> E
+```
+
+This is the target flow. Phase 0 implements only the database environment and connectivity test. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+
+## Authoritative phase gates
+
+| Phase | Scope and exit evidence |
+|---|---|
+| 0 · Initialization | Verify environment and official Git remote; create structure, dependency setup, secrets handling, PostgreSQL volume/health check, real SELECT 1 test, documentation and verified push. |
+| 1 · Architecture and rules | Claims, payments, denials and payment quarantine with keys, constraints and decimal money. Implement a repeatable loader. Validate the five-claim fixture below twice; exclude rejected transactions. |
+| 2 · ETL | Expand to 50,000–100,000 seeded synthetic claims. Model synthetic patients, payers, departments, providers, service lines, procedures, contracts, submissions, payments/reversals, denials, appeals, actions and review history. Log batches, document simulation assumptions and injected defects, reconcile accepted/rejected records, test join grain and measure performance. |
+| 3 · SQL analytics | Document grain, formulas, exclusions and limitations for volume, initial denials/approvals, reimbursement, gaps, A/R aging, delays, outstanding balances, leakage, payer/department/denial patterns, appeals, recovery and monthly/quarterly trends. Use views, CTEs, windows, conditional aggregates, dates and ranking where warranted. |
+| 4 · Power BI | Deliver Executive Overview, Claim Denial Analytics, Insurance Payer Performance, Revenue Leakage and Underpayments, and Recovery Management. Add filtering and drill-through, document Desktop steps and reconcile DAX with SQL. Verify the actual report. |
+| 5 · Recovery | Explain flags, amount, deadline, priority, action, owner, status and history per case, with payer and department context. Open cases due within seven days first; separate expired and missing deadlines. Break ties by amount descending then claim ID. C03 precedes C01. Compare oldest-first and largest-balance-first at equal daily capacity: missed deadlines, dollars reviewed and linked cash. |
+| 6 · ML | Predict first denial from submission-time information only. Avoid trivial generation rules. Explore features, handle missing/categorical values, split chronologically, compare baseline, logistic regression, random forest and justified XGBoost; tune on validation. Report precision, recall, F1, ROC/PR-AUC, confusion matrix, calibration, capacity and business impact. Explain features and synthetic limitations. |
+| 7 · Portfolio | Verify clean checkout; publish architecture/ERD, dictionary, KPIs, setup, screenshots, findings, recommendations, model evaluation, limitations, demo and interview preparation. |
+
+### Phase 1 acceptance specification (not loaded)
+
+As of **31 March 2026**, all five submissions are in March. Amounts below are USD.
+
+| Claim | First decision | Allowed / patient responsibility | Signed payer transactions | Expected routing |
+|---|---|---|---|---|
+| C01 | Approved | 8,000 / 500 | 4,000; 2,500 | 1,000 underpayment |
+| C02 | Approved | 1,000 / 100 | 900 | Zero gap |
+| C03 | Denied | 600 **estimated** / 0 | None | Open missing-authorization review; due 3 April |
+| C04 | Pending | NULL / NULL | None | Pending; do not infer zero liability |
+| C05 | Approved | 500 / 50 | 500; −50 | Zero gap after reversal |
+
+Acceptance: five claims; four decided, one initially denied (25%), one pending; five transactions and 7,850 net payer payments. Reloading must not alter totals. Quarantine an additional invalid payment for nonexistent C99 with its batch ID and failure reason; exclude it from reports.
