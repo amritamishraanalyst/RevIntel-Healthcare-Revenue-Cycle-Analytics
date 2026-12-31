@@ -24,7 +24,7 @@ flowchart LR
   I --> E
 ```
 
-This is the target flow. Phase 0 implements only the database environment and connectivity test. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+This is the target flow. Phases 0–1 implement local PostgreSQL, the repeatable five-claim ingestion, quarantine and acceptance reconciliation. The larger pipeline and reporting layers remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
 
 ## Authoritative phase gates
 
@@ -39,7 +39,7 @@ This is the target flow. Phase 0 implements only the database environment and co
 | 6 · ML | Predict first denial from submission-time information only. Avoid trivial generation rules. Explore features, handle missing/categorical values, split chronologically, compare baseline, logistic regression, random forest and justified XGBoost; tune on validation. Report precision, recall, F1, ROC/PR-AUC, confusion matrix, calibration, capacity and business impact. Explain features and synthetic limitations. |
 | 7 · Portfolio | Verify clean checkout; publish architecture/ERD, dictionary, KPIs, setup, screenshots, findings, recommendations, model evaluation, limitations, demo and interview preparation. |
 
-### Phase 1 acceptance specification (not loaded)
+### Phase 1 acceptance specification (implemented and verified)
 
 As of **31 March 2026**, all five submissions are in March. Amounts below are USD.
 

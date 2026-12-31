@@ -2,7 +2,7 @@
 
 ## Phase 0 — initialization
 
-**16/16 deliverables verified (100%); none open.** Overall milestone progress: **1/8 phases closed (12.5%)**. Milestones count whole phases, not effort. Phase 1 is not approved.
+**16/16 deliverables verified (100%); none open.** This historical checkpoint closed the first of eight phases. Milestones count whole phases, not effort.
 
 | # | Deliverable | Evidence |
 |---|---|---|
@@ -25,4 +25,22 @@
 
 **Changed files:** root setup and ignore files, directory markers, [environment initializer](../scripts/init_env.py), [database test](../tests/test_database.py), [README](../README.md), [AGENTS](../AGENTS.md) and the six context documents in this directory. Initial checkout contained no tracked files. No tables, claims, analytics, models or dashboards were created.
 
-**Next action:** await explicit approval before implementing Phase 1.
+## Phase 1 — implementation and acceptance
+
+**7/7 engineering gates passed; 2/8 roadmap phases (25%) including this delivery.** Base: 9f704f1; delivery branch: phase-1/claims-reconciliation. Use Git history for the delivery commit.
+
+| Gate | Evidence |
+|---|---|
+| 1. Schema and constraints | Four tables; exact money, PK/FK, status and value checks. Direct invalid inserts/updates rejected in integration tests. |
+| 2. Source ingestion | Five synthetic headers, one open denial, six signed payment inputs. Unknown C99 quarantined with batch, amount and reason. |
+| 3. Claim controls | C01 paid 6,500 / gap 1,000; C02 paid 900 / gap zero; C03 denial review, estimated 600; C04 pending with unknown amounts; C05 paid 450 / gap zero. |
+| 4. Batch controls | Five claims, four decided, one initial denial (25%); five accepted payments, +7,900 and -50 = 7,850; one reject of 75. Input controls: 6 transactions, 7,925 signed. |
+| 5. Replay and atomicity | Two loads and verify-only matched. Conflicting accepted or rejected records abort; even a preceding valid insert rolls back. |
+| 6. Fault detection | Isolated offsetting penny shifts across claims failed claim reconciliation despite unchanged batch cash. Within-claim offsets failed source checks. Altered rejected amount failed batch reconciliation. |
+| 7. Independent verification | Direct psql inspection of stored headers, signed payment sums, denial and quarantine matched. Existing connectivity test retained. |
+
+**Commands and outcomes:** baseline: python -m pytest -q (1 passed); first sandbox-only run could not reach PostgreSQL (1 failed, 17 setup errors). Host run: 18 passed; expanded suite: 21 passed. Ran python -m scripts.phase1 twice and python -m scripts.phase1 --verify-only, all successful. Independent queries ran via docker compose exec -T db psql -U revintel -d revintel. A dependency traceback exposed the local-only credential during the blocked run; it was rotated and connectivity reverified. Pytest now defaults to short error lines.
+
+**Files:** schema and March query under db; fixture and transactional CLI under scripts; PostgreSQL integration coverage under tests; pytest configuration, README, agent handoff and project documentation. No new dependency.
+
+**Next action:** obtain explicit Phase 2 approval before bulk data generation or ETL development.

@@ -1,6 +1,6 @@
 # RevIntel — Healthcare Revenue Cycle Analytics
 
-RevIntel is a synthetic-data portfolio project for one fictional US hospital. Its central question is **which claim needs review next, why, and how many dollars are at stake?** Phase 0 provides a working local database and test, not a healthcare dataset, dashboard or trained model.
+RevIntel is a synthetic-data portfolio project for one fictional US hospital. Its central question is **which claim needs review next, why, and how many dollars are at stake?** Phase 1 loads and verifies a five-claim acceptance snapshot. It is not a production dataset, dashboard or trained model.
 
 ## Start on Windows
 
@@ -21,12 +21,24 @@ The initializer creates a random local password once; rerunning it preserves exi
 
 Run `docker compose ps` to check readiness. The Python test goes further: it authenticates over the published port, checks the server major version and executes SELECT 1. Stop with `docker compose down`; the named volume survives. Do not add `-v` unless you intend to erase the development database.
 
+## Load and verify the five claims
+
+After starting Compose, run these commands from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.phase1
+.\.venv\Scripts\python.exe -m scripts.phase1
+.\.venv\Scripts\python.exe -m scripts.phase1 --verify-only
+```
+
+The first command creates the tables and loads the synthetic source in one transaction; the second exercises replay; the third reads stored records without loading. Expect 5 claims, 4 decided, 1 denied, $7,850 signed payer cash, $1,000 C01 underpayment and one rejected $75 input. A mismatch aborts the command. Integration tests use rollback-only schemas, not the persistent acceptance tables.
+
 ## Repository guide
 
 | Location | Responsibility |
 |---|---|
 | scripts, tests | Local setup and executable verification |
-| config, db | Reserved for non-secret configuration and schema changes |
+| config, db | Non-secret configuration space, schema DDL and March acceptance query |
 | data/{raw,processed,quarantine} | Local data stages; payloads stay out of Git |
 | src/revintel | Future Python generation, ETL, analytics, recovery and ML modules |
 | analytics/sql, dashboards/powerbi, notebooks | Future analytical SQL, reports and exploration |

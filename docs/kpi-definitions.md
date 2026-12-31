@@ -1,6 +1,6 @@
 # KPI definitions
 
-No KPI is implemented or measured in Phase 0. The following are acceptance definitions for Phase 1, not reported findings.
+Implemented for the frozen 31 March 2026 synthetic snapshot. Claim grain and date cutoff are in [the acceptance query](../db/march_claims.sql); [the verifier](../scripts/phase1.py) calculates the cohort rate and reconciles the original intake batch separately. These are fixture results, not hospital performance estimates.
 
 | KPI | Meaning and formula | Assumptions / exclusions |
 |---|---|---|
