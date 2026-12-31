@@ -31,7 +31,7 @@ After starting Compose, run these commands from the repository root:
 .\.venv\Scripts\python.exe -m scripts.phase1 --verify-only
 ```
 
-The first command creates the tables and loads the synthetic source in one transaction; the second exercises replay; the third reads stored records without loading. Expect 5 claims, 4 decided, 1 denied, $7,850 signed payer cash, $1,000 C01 underpayment and one rejected $75 input. A mismatch aborts the command. Integration tests use rollback-only schemas, not the persistent acceptance tables.
+The first command creates the tables and loads the synthetic source in one transaction; the second exercises replay; the third reads stored records without loading. Expect 5 claims, 4 decided, 1 denied, $7,850 signed payer cash, $1,000 C01 underpayment and one rejected $75 input. The March financial controls also check $9,500 confirmed allowed, $600 estimated allowed, $650 patient responsibility and $8,850 expected payer responsibility. Replay preserves current claim and denial review statuses, so live routes can change while original financial controls stay fixed. A mismatch aborts the command. Integration tests use rollback-only schemas, not the persistent acceptance tables.
 
 ## Repository guide
 

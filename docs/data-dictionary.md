@@ -15,4 +15,6 @@ erDiagram
     claims ||--o{ denials : has
 ```
 
+On replay, claims.current_status and denials.review_status retain their stored values. All other fields are immutable for the same source ID. The schema holds only the latest operational state.
+
 Quarantine deliberately stands outside the accepted relationships. All four tables and their exact checks are defined in [the schema](../db/phase1.sql).

@@ -6,6 +6,9 @@ Implemented for the frozen 31 March 2026 synthetic snapshot. Claim grain and dat
 |---|---|---|
 | Initial denial rate | Distinct initially denied claims / distinct initially decided claims in the submission cohort | Use first decision as of reporting date, not current appeal status. Exclude pending; NULL if denominator is zero. |
 | Net payer payments | Sum accepted signed payer transactions through reporting date | Include reversals; exclude quarantined rows and patient payments. Aggregate by claim before joining headers. |
-| Approved-claim payment gap | Confirmed allowed amount minus patient responsibility minus net payer payments | Positive gap signals possible underpayment, not realized loss. No transactions means zero paid, not zero allowed. Unknown terms remain NULL; do not substitute estimated denied amounts. |
+| March allowed and patient controls | Sum each known component once per claim. Confirmed $9,500, estimated $600, patient $650. | C03 has only an estimate and zero patient responsibility. C04 terms stay NULL. |
+| March expected payer responsibility | Sum confirmed allowed less patient responsibility for initially approved claims with both terms known. | $8,850. Excludes estimates and stays fixed across operational changes. |
+| March underpayment | Sum positive differences between that responsibility and net cash per eligible claim. | $1,000 on C01. Overpayments cannot cancel other shortfalls. See [financial controls](../db/march_financials.sql). |
+| Current approved-claim payment gap | Confirmed allowed amount minus patient responsibility minus net payer payments | Positive gap signals possible underpayment, not realized loss. No transactions means zero paid, not zero allowed. Unknown terms remain NULL; do not substitute estimated denied amounts. |
 
 Future entries must state reporting date, grain, numerator and denominator where applicable, source records, assumptions, exclusions and limits.

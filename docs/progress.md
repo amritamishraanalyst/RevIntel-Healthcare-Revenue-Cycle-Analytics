@@ -43,4 +43,14 @@
 
 **Files:** schema and March query under db; fixture and transactional CLI under scripts; PostgreSQL integration coverage under tests; pytest configuration, README, agent handoff and project documentation. No new dependency.
 
-**Next action:** obtain explicit Phase 2 approval before bulk data generation or ETL development.
+## Phase 1.1 corrective verification
+
+All four review items addressed on phase-1/claims-reconciliation from 20b8cec. Roadmap remains 2/8 phases.
+
+- Baseline PostgreSQL 16 suite passed 21/21, even with C01 changed to $8,100 allowed and $600 patient. Reversing payments or shuffling with seed 42 each produced 12 failures and 9 passes. Closing D01 or changing C03 to Approved separately caused duplicate conflicts.
+- After correction, python -m pytest -q passed 31/31 each with original, reversed and seeded shuffled payments. The order test compares all four stored tables, reconciliation and financial results in isolated schemas. Repeating the deliberately corrupted C01 run now triggered 20 failures as expected. Regression tests also detect compensating C02 changes that hide the error in every total.
+- Two CLI loads and verify-only matched independent psql checks. Confirmed $9,500, estimated $600, patient $650, payer due $8,850, net paid $7,850 and positive shortfall $1,000. Five accepted payments and one $75 P06 reject reconcile to $7,925 signed input. See the decision log for the earlier P99 proposal.
+- Status changes survived replay. Conflicting financial terms, denial reason and payment duplicates were rejected. Rollback and disposition checks passed. Second review added missing-row protection and separate aggregate fault coverage, and exercised fixture reordering during verification.
+- Files changed include db/march_financials.sql, scripts/phase1.py, tests/test_phase1.py, README and supporting docs. No schema migration. Controls cover the fixed five-claim fixture only. No status history or recovery workflow.
+
+**Next action:** review the Phase 1.1 branch for merge approval. Phase 2 requires separate approval.
