@@ -1,6 +1,6 @@
 # RevIntel agent handoff
 
-At session start read this file, [project overview](docs/project-overview.md) and [progress](docs/progress.md). Work only in the explicitly approved phase. Phase 1 is delivered; Phase 2 requires fresh approval.
+At session start read this file, [project overview](docs/project-overview.md) and [progress](docs/progress.md). Work only in the explicitly approved phase. Phase 1 is merged. Phase 2 is on its feature branch. Merging Phase 2 and starting Phase 3 require fresh approval.
 
 - Use only synthetic records for one fictional US hospital; report in USD. Never introduce real identifiers, clinical information or payer records.
 - Keep Python and SQL readable, local and reproducible. Use Python Decimal and PostgreSQL NUMERIC for money, never float. Group transactions to claim grain before joining. Keep signed reversals, unknowns and source identifiers.

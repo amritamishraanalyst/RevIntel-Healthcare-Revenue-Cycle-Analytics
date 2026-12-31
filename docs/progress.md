@@ -53,4 +53,19 @@ All four review items addressed on phase-1/claims-reconciliation from 20b8cec. R
 - Status changes survived replay. Conflicting financial terms, denial reason and payment duplicates were rejected. Rollback and disposition checks passed. Second review added missing-row protection and separate aggregate fault coverage, and exercised fixture reordering during verification.
 - Files changed include db/march_financials.sql, scripts/phase1.py, tests/test_phase1.py, README and supporting docs. No schema migration. Controls cover the fixed five-claim fixture only. No status history or recovery workflow.
 
-**Next action:** review the Phase 1.1 branch for merge approval. Phase 2 requires separate approval.
+Phase 1 merged by fast-forward from 9f704f1 to 85ba310c276006efbadf3f9b8fc71869783ce4b2. GitHub main matched. The original branch remains. All 31 tests passed before and after merge, with two loads and verification matching.
+
+## Phase 2 delivery
+
+Six engineering gates passed on phase-2/data-engineering-etl. Three of eight roadmap phases implemented. Phase 2 awaits merge approval.
+
+| Gate | Evidence |
+|---|---|
+| Reproducibility | Seed 42, 50,000 claims, January 2024 through December 2025, deterministic and permutation tests |
+| Relationships | Twelve entities, dated contracts, service consistency, signed cash, review and appeal history |
+| Bulk ETL | COPY, isolated staging, set validation, indexed relationships and attempt audit |
+| Integrity | 236,040 inputs, 236,032 accepted, eight rejects totaling $250, zero unexplained USD. Independent psql matched. |
+| Tests and review | 50 passed in 12.73 seconds including all 31 baseline tests. Fixed half-cent rounding, nested staging cleanup and fractional reject verification. Added offsetting installment protection. |
+| Scale | Four committed full passes plus final isolated load and replay. [Benchmarks, limitations and reproducibility](phase2.md). |
+
+Implementation spans scripts/phase2.py, src/revintel/data_generation, src/revintel/etl, db/phase2*.sql and tests/test_phase2.py. No new dependencies. Next action is approval to merge Phase 2. Later phases remain unapproved.

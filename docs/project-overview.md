@@ -12,7 +12,11 @@ A hospital's billed charges are not the cash it can expect to collect. Missing a
 
 ```mermaid
 flowchart LR
-  A[Synthetic source records] --> B[Python generation and validated ETL]
+  A[Seeded Python generator] --> S[COPY into temporary tables]
+  S --> B[Set-based PostgreSQL validation]
+  B --> J[Attempt audit and batch controls]
+  A --> R[Claim and payment controls]
+  R --> B
   B --> Q[Rejected rows and reasons]
   B --> C[(PostgreSQL 16)]
   C --> D[SQL metrics at documented grains]
@@ -24,7 +28,7 @@ flowchart LR
   I --> E
 ```
 
-This is the target flow. Phases 0–1 implement local PostgreSQL, the repeatable five-claim ingestion, quarantine and acceptance reconciliation. The larger pipeline and reporting layers remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Reporting, recovery and modeling remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
 
 ## Authoritative phase gates
 

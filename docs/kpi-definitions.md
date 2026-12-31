@@ -12,3 +12,7 @@ Implemented for the frozen 31 March 2026 synthetic snapshot. Claim grain and dat
 | Current approved-claim payment gap | Confirmed allowed amount minus patient responsibility minus net payer payments | Positive gap signals possible underpayment, not realized loss. No transactions means zero paid, not zero allowed. Unknown terms remain NULL; do not substitute estimated denied amounts. |
 
 Future entries must state reporting date, grain, numerator and denominator where applicable, source records, assumptions, exclusions and limits.
+
+## Phase 2 acceptance controls
+
+For the 2024-2025 submission cohort as observed through December 31, 2025, total billed, confirmed, estimated and patient amounts once per header. Expected payer responsibility uses current confirmed terms less patient liability. Net cash includes all posted reversals. Signed input minus accepted cash minus quarantined amount must equal zero. Preserve unknown liability and exclude denial estimates from payer due. See [validation evidence](phase2.md). These controls do not define realized losses or recovery outcomes.

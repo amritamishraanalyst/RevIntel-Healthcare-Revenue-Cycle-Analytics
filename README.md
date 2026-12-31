@@ -33,14 +33,26 @@ After starting Compose, run these commands from the repository root:
 
 The first command creates the tables and loads the synthetic source in one transaction; the second exercises replay; the third reads stored records without loading. Expect 5 claims, 4 decided, 1 denied, $7,850 signed payer cash, $1,000 C01 underpayment and one rejected $75 input. The March financial controls also check $9,500 confirmed allowed, $600 estimated allowed, $650 patient responsibility and $8,850 expected payer responsibility. Replay preserves current claim and denial review statuses, so live routes can change while original financial controls stay fixed. A mismatch aborts the command. Integration tests use rollback-only schemas, not the persistent acceptance tables.
 
+## Generate and verify the Phase 2 population
+
+With the same local database running, execute the following from the project root.
+
+```powershell
+.\.venv\Scripts\python -m scripts.phase2 --seed 42 --size 50000
+.\.venv\Scripts\python -m scripts.phase2 --seed 42 --size 50000
+Get-Content db/phase2_verify.sql | docker compose exec -T db psql -v ON_ERROR_STOP=1 -U revintel -d revintel
+```
+
+Expect 50,000 claims, 236,032 accepted records across all entities, eight rejected payments and zero unexplained dollars. The first run creates phase2_s42_n50000. Replay validates the immutable snapshot and adds an audit entry. Other seeds or sizes create separate schemas. Generated records stay in memory and the local database. See [Phase 2 acceptance](docs/phase2.md) for assumptions, measured performance and failure handling.
+
 ## Repository guide
 
 | Location | Responsibility |
 |---|---|
 | scripts, tests | Local setup and executable verification |
-| config, db | Non-secret configuration space, schema DDL and March acceptance query |
+| config, db | Non-secret configuration space, schema DDL, routing and acceptance queries |
 | data/{raw,processed,quarantine} | Local data stages; payloads stay out of Git |
-| src/revintel | Future Python generation, ETL, analytics, recovery and ML modules |
+| src/revintel | Synthetic generator and bulk ETL, with reserved directories for future work |
 | analytics/sql, dashboards/powerbi, notebooks | Future analytical SQL, reports and exploration |
 | docs | [Business scope and architecture](docs/project-overview.md), [verified progress](docs/progress.md), [decisions](docs/decisions.md), [improvements](docs/improvements.md), [data dictionary](docs/data-dictionary.md) and [KPIs](docs/kpi-definitions.md) |
 
