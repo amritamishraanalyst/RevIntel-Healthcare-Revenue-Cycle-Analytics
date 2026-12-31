@@ -19,7 +19,13 @@ flowchart LR
   R --> B
   B --> Q[Rejected rows and reasons]
   B --> C[(PostgreSQL 16)]
-  C --> D[SQL metrics at documented grains]
+  C --> P[Accepted payments by posting date]
+  C --> H1[Claims and grouped denial history]
+  P --> F1[Claim detail with signed cash]
+  H1 --> F1
+  F1 --> D[Executive, aging, reasons, appeals and performance]
+  F1 --> T[Submission and posting trends]
+  P --> T
   D --> E[Power BI]
   D --> F[Recovery worklist]
   F --> G[Linked actions and cash outcomes]
@@ -28,7 +34,7 @@ flowchart LR
   I --> E
 ```
 
-Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Reporting, recovery and modeling remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). Power BI, recovery and modeling remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
 
 ## Authoritative phase gates
 

@@ -15,3 +15,7 @@
 | COPY, typed temporary tables and set comparisons | Avoid per-row database lookups. Full multiset comparisons preserve duplicate occurrences but require memory and scans. Serialize cooperating writers with a transaction lock. |
 | Reject ambiguous groups and enforce the fault manifest | Preserve every occurrence without choosing by input order. Unexpected errors abort the batch. Separate attempt logging survives ordinary rollback. |
 | Explicit half-up USD rounding | Match PostgreSQL numeric rounding at the service line, patient share, remittance and split. Keep the remainder in the second installment. |
+| Phase 3 fixed reporting window | Bind views to the immutable default Phase 2 snapshot and exclude later postings. Historical as-of status reconstruction needs event history. |
+| Separate association and cash grains | Group cash and appeal history before joining claims. Show reasons separately because a decision can have two reasons. Keep posting and submission trends distinct. |
+| Conservative payer balance classification | Separate no postings, reversal history and other partial balances. No inferred deadline, leakage or recovered revenue. |
+| Ordinary views and shared scorecard | Reuse grouped formulas across reports. Scans cost time but avoid stale summaries. A local memory experiment removed temporary writes without reducing executive runtime. |

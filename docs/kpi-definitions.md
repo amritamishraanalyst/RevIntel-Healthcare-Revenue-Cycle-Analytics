@@ -16,3 +16,32 @@ Future entries must state reporting date, grain, numerator and denominator where
 ## Phase 2 acceptance controls
 
 For the 2024-2025 submission cohort as observed through December 31, 2025, total billed, confirmed, estimated and patient amounts once per header. Expected payer responsibility uses current confirmed terms less patient liability. Net cash includes all posted reversals. Signed input minus accepted cash minus quarantined amount must equal zero. Preserve unknown liability and exclude denial estimates from payer due. See [validation evidence](phase2.md). These controls do not define realized losses or recovery outcomes.
+
+## Phase 3 reporting contract
+
+[Claim logic](../analytics/sql/claims.sql) and [summary logic](../analytics/sql/metrics.sql) cover the default synthetic population submitted January 1, 2024 through December 31, 2025. All statuses, contract amounts and event histories are the frozen December 31 snapshot. Changing the cutoff alone cannot reconstruct prior statuses. No Phase 1 rows, quarantined records or patient payments enter the results.
+
+Each financial measure starts at one claim. Scorecard groups are hospital, payer, department, submission month, submission quarter and payer by submission month. Periods use their first calendar date. Sum amounts and counts within one group. Ratios are decimal fractions calculated after grouping, never averages of ratios. NULL means unknown or undefined. Counts of missing events are zero. Sums and means without qualifying observations are NULL except zero observed cash and zero calendar volume. Display rounding does not affect calculations.
+
+| Measure | Population and calculation |
+|---|---|
+| claims, decided, denied, approved, pending | Count submissions, then initial non-pending, denied, approved or pending decisions respectively. Current counts use status after any overturn. |
+| denial_rate, approval_rate | Initial denied or approved divided by decided. Exclude pending from both denominators. |
+| billed, confirmed, estimated, patient_due | Sum header charges, current confirmed allowances, current denied estimates and approved patient amounts separately. Unknown terms stay NULL. Claim detail uses estimate singular. |
+| payer_due | Sum confirmed minus patient_due on approved claims. No substitution of estimates. |
+| postings, gross, reversals, net | Count accepted transactions and sum positive amounts, negative amounts and all signed amounts by claim within observation dates. Zero for no posting. Gross plus signed reversals equals net. |
+| difference, outstanding | Signed payer_due minus net and sum of positive claim differences respectively. A credit offsets only the signed total. Unknown liability yields NULL. |
+| collection_ratio, net_share | Net divided by payer_due in the group, or group net divided by total net within the dimension. Zero denominators return NULL. Net cash contribution is not accrued revenue. |
+| balance_class | Pending, denied estimate and unknown terms are separate. Known differences below or equal to zero give credit or balanced. Positive amounts split by no postings, any negative posting, then other partial payments. Reversal history alone does not establish the cause of a balance. |
+| awaiting_count, awaiting_first | Count and sum positive approved balances with no postings. A fully reversed payment is still a posting. |
+| partial_candidates, potential_underpayment | Count and sum positive differences with positive net and no reversal. A conservative investigation flag only. An installment may still be due. No settlement deadline, write-off, realized leakage or recoverable amount is inferred. |
+| age_days, aging_band | Cutoff minus submission in calendar days. Positive known payer balances only, in inclusive 0-30, 31-60, 61-90, 91-120 and 121+ bands. No reset after appeal. Count claims, sum outstanding and show the no-posting subset. No contractual due dates exist. |
+| first_paid, paid_claims, mean_payment_days | First positive posting through cutoff, number with such a date, and mean calendar days from submission to first positive posting over those claims. Later reversals do not erase first receipt. Includes appeal waiting time. |
+| reason_count, affected_claims, multiple_reasons, still_denied, associated_estimate, affected_months | Count reasons per claim. Within payer, department and reason count distinct affected claims, those with multiple reasons, those still denied, sum current denied estimates and count distinct submission months represented. Source uniqueness is claim plus reason. Associations overlap across reasons. Repeat decisions on the same claim are unavailable. |
+| appeals, filing_rate | Count observed filings and divide by initially denied claims. At most one filing per claim in Phase 2. |
+| resolved, overturned, upheld, pending_appeals, success_rate | Count resolved filings, each outcome and open filings. Divide overturned by resolved only. Unfiled cases do not enter outcome counts. |
+| mean_resolution_days, post_appeal_net | Mean resolved minus filed in days among resolved cases. Separately sum signed postings on or after resolution through cutoff for overturned claims. Include zero when no receipt followed. Cash is already in net. Intervention-attributable recovery is unobservable. |
+| balance_rank, denial_rank | Descending dense rank of outstanding dollars or initial denial rate separately among payers and departments. Undefined rates are unranked. |
+| period, min_followup_days, cohort_net | Group submissions by calendar month or quarter. Minimum cutoff minus submitted in days and all net cash to cutoff for those submissions. Compare cohorts with similar observation time. |
+| posted_net, posted_change, posted_yoy, rolling_three_net | Group signed payments by posting month or quarter. Subtract prior period or same period a year earlier (12 or 4 rows). Mean over current and two preceding complete calendar rows. Missing prior history yields NULL. Empty posting periods contribute zero. |
+| volume_change, denial_rate_change | Current minus prior monthly or quarterly submissions and initial denial fractions respectively. Multiply rate difference by 100 for percentage points. No comparison when prior rate is undefined. |

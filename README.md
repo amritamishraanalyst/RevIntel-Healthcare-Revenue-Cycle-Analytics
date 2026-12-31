@@ -45,6 +45,17 @@ Get-Content db/phase2_verify.sql | docker compose exec -T db psql -v ON_ERROR_ST
 
 Expect 50,000 claims, 236,032 accepted records across all entities, eight rejected payments and zero unexplained dollars. The first run creates phase2_s42_n50000. Replay validates the immutable snapshot and adds an audit entry. Other seeds or sizes create separate schemas. Generated records stay in memory and the local database. See [Phase 2 acceptance](docs/phase2.md) for assumptions, measured performance and failure handling.
 
+## Explore Phase 3 SQL reports
+
+After generating the default Phase 2 snapshot above, install or refresh the ordinary views.
+
+```powershell
+.\.venv\Scripts\python -m scripts.phase3
+Get-Content analytics/sql/explore.sql | docker compose exec -T db psql -v ON_ERROR_STOP=1 -U revintel -d revintel
+```
+
+In DBeaver refresh the phase3 schema and run [explore.sql](analytics/sql/explore.sql). Start with the executive view. Use claim_detail for drill-through. The cutoff is December 31, 2025. The installer reads phase2_s42_n50000 and creates reporting views in one transaction. Tests create their own rollback-only data. See [synthetic findings](docs/phase3-findings.md), [metrics](docs/kpi-definitions.md) and [validation](docs/progress.md). The $1,627,203.91 outstanding balance includes claims awaiting first payment.
+
 ## Repository guide
 
 | Location | Responsibility |
@@ -53,7 +64,8 @@ Expect 50,000 claims, 236,032 accepted records across all entities, eight reject
 | config, db | Non-secret configuration space, schema DDL, routing and acceptance queries |
 | data/{raw,processed,quarantine} | Local data stages; payloads stay out of Git |
 | src/revintel | Synthetic generator and bulk ETL, with reserved directories for future work |
-| analytics/sql, dashboards/powerbi, notebooks | Future analytical SQL, reports and exploration |
+| analytics/sql | Phase 3 claim, summary, trend and validation queries |
+| dashboards/powerbi, notebooks | Reserved for later work |
 | docs | [Business scope and architecture](docs/project-overview.md), [verified progress](docs/progress.md), [decisions](docs/decisions.md), [improvements](docs/improvements.md), [data dictionary](docs/data-dictionary.md) and [KPIs](docs/kpi-definitions.md) |
 
 See [agent handoff rules](AGENTS.md) before continuing. Reserved directories do not represent implemented features.

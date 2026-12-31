@@ -59,3 +59,22 @@ erDiagram
 | quarantine | One occurrence per rejection, batch FK, optional original id, claim, posted and amount, required reason. Repeated IDs are retained. |
 | batches | Singleton id 1, seed BIGINT, loaded timestamp with time zone. Schema membership attributes all accepted rows to this batch. |
 | attempts | Generated BIGINT id, seed BIGINT, started and optional finished timestamps with time zone, status (running, accepted, failed), optional JSONB details with counts and USD strings or exception class |
+
+## Phase 3 reporting schema
+
+The installer binds ordinary views to the default Phase 2 schema. Dates are DATE, money and ratios NUMERIC, counts and ranks BIGINT, elapsed days INTEGER and labels TEXT. A NULL dimension in a grouped report means the dimension was rolled up. See [KPI definitions](kpi-definitions.md) for units, filters and nullable measures.
+
+| View | Grain and key | Use |
+|---|---|---|
+| reporting_dates | One row | Inclusive starts and cutoff for the frozen snapshot |
+| posted_cash | Accepted payment id | Signed postings through cutoff |
+| claim_detail | claim_id | Submission, payer, department, status, cash, liability, aging, denial and appeal attributes |
+| ar_aging | aging_band | Count and dollars for positive balances only |
+| denial_patterns | payer, department, reason | Reason associations including overlapping claims |
+| scorecard | scope plus applicable payer, department or period | Executive, payer, department, month, quarter or payer month. Filter to one scope before summing |
+| executive | One hospital | All submissions and observed receipts |
+| performance | scope plus payer or department | Ranks and net contribution within dimension |
+| appeal_effectiveness | scope plus applicable dimension | Hospital, payer and department appeal measures |
+| trends | unit and period | Calendar month or quarter with distinct cohort and posting measures |
+
+For downstream imports use claim_detail as the claim fact and posted_cash as a separate transaction fact. Keep cohort dates and posting dates distinct. Use single-direction filters on shared dimensions. Never flatten claim dollars onto transaction or reason rows. Recompute ratios from underlying counts when filtering. Summary views are independent check totals, not additional facts to append.

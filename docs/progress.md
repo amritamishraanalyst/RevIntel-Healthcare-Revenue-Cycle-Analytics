@@ -57,7 +57,7 @@ Phase 1 merged by fast-forward from 9f704f1 to 85ba310c276006efbadf3f9b8fc718697
 
 ## Phase 2 delivery
 
-Six engineering gates passed on phase-2/data-engineering-etl. Three of eight roadmap phases implemented. Phase 2 awaits merge approval.
+Six engineering gates passed on phase-2/data-engineering-etl. Three of eight roadmap phases implemented. Phase 2 was subsequently merged.
 
 | Gate | Evidence |
 |---|---|
@@ -68,4 +68,23 @@ Six engineering gates passed on phase-2/data-engineering-etl. Three of eight roa
 | Tests and review | 50 passed in 12.73 seconds including all 31 baseline tests. Fixed half-cent rounding, nested staging cleanup and fractional reject verification. Added offsetting installment protection. |
 | Scale | Four committed full passes plus final isolated load and replay. [Benchmarks, limitations and reproducibility](phase2.md). |
 
-Implementation spans scripts/phase2.py, src/revintel/data_generation, src/revintel/etl, db/phase2*.sql and tests/test_phase2.py. No new dependencies. Next action is approval to merge Phase 2. Later phases remain unapproved.
+Implementation spans scripts/phase2.py, src/revintel/data_generation, src/revintel/etl, db/phase2*.sql and tests/test_phase2.py. No new dependencies.
+
+## Phase 3 SQL business analytics
+
+Phase 2 fast-forwarded main to 168d4943aa8ea63d34a82cb2e3a60fc4d89d134c. GitHub matched and the original branches remain. PostgreSQL passed 50 tests before merge and 50 on main. Seed 42 replay retained 50,000 claims and a zero-dollar difference.
+
+Phase 3 engineering gates passed on phase-3/sql-business-analytics. Four of eight phases implemented. Merge pending.
+
+| Gate | Evidence |
+|---|---|
+| Reporting | scripts/phase3.py installs ten views from analytics/sql. Phase 1 and 2 sources unchanged. |
+| Independent reconciliation | Direct source SQL and executive agree on $80,048,705.90 billed, $44,157,349.21 confirmed, $3,990,366.44 estimated, $6,167,810.20 patient, $37,989,539.01 payer, $36,362,335.10 net, $1,627,203.91 difference. 1,459 unposted approvals account for $1,196,934.37. |
+| Manual validation | Last two queries in [explore.sql](../analytics/sql/explore.sql) independently matched Elm June 2025. 514 submissions and decisions, 63 initial denials, $365,559.94 payer due, $362,025.75 net, $3,534.19 outstanding. |
+| Automated checks | python -m pytest -q passed 61 tests in 28.37 seconds. Eleven new tests rebuild the full dataset and use rollback-only edge fixtures. Coverage includes every claim, repeated reasons, independent cash and service totals, ratios, scope totals, aging endpoints, appeals, reversal and credit cases, windows and cutoff. |
+| Review | Qualified an ambiguous start date, verified explicit post-resolution filtering, separated credits and reversal balances and measured recurring reasons by affected months. The eligibility measure counts reasons, not repeat decisions. No fabricated recovery or deadline. |
+| Findings and documentation | [Ten synthetic findings](phase3-findings.md), KPI definitions, dictionary, architecture, decision log and improvement register updated. |
+
+Local PostgreSQL 16 EXPLAIN (ANALYZE, BUFFERS) for SELECT * from each view measured executive 541.061 ms, performance 479.351 ms, trends 279.147 ms, denial_patterns 90.150 ms and ar_aging 98.594 ms. Executive and performance wrote 807 temporary blocks each. An earlier transaction-local 32 MB work_mem trial reduced those writes to zero but changed executive from 491.767 to 594.171 ms and performance from 478.854 to 504.020 ms. No persistent tuning applied. Individual observations are not latency guarantees.
+
+Next action is approval to merge Phase 3. No Phase 4 work started.
