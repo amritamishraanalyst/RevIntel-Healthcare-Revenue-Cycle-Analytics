@@ -1,0 +1,54 @@
+table Appeal
+	lineageTag: e1ab8a9a-5c79-56fa-8ee8-35e3cd4a1319
+
+	column claim_id
+		dataType: int64
+		lineageTag: 8a8f68e5-77a1-5756-b52a-16b93ecc8768
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column filed
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 7da5c761-b709-5224-9160-5d4fa534d047
+		summarizeBy: none
+		sourceColumn: filed
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column resolved
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 8312c5ea-df2c-5fe2-9532-2b899e4a1fa7
+		summarizeBy: none
+		sourceColumn: resolved
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column outcome
+		dataType: string
+		lineageTag: d32708e9-4b4a-5115-a6d4-fdf47d13a92c
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column post_appeal_net
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: 1bdd9244-f338-5eb1-b6be-59879b5f36da
+		summarizeBy: none
+		sourceColumn: post_appeal_net
+
+	column resolution_days
+		dataType: int64
+		lineageTag: 23f1aff8-d75a-56a0-859d-ffda713442f3
+		summarizeBy: none
+		sourceColumn: resolution_days
+
+	partition Appeal = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectRows(PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase3",Item="claim_detail"]}[Data], each [filed] <> null),
+				    Selected = Table.SelectColumns(Source, {"claim_id", "filed", "resolved", "outcome", "post_appeal_net", "resolution_days"})
+				in Table.TransformColumnTypes(Selected, {{"claim_id", Int64.Type}, {"filed", type date}, {"resolved", type date}, {"outcome", type text}, {"post_appeal_net", Currency.Type}, {"resolution_days", Int64.Type}}, "en-US")

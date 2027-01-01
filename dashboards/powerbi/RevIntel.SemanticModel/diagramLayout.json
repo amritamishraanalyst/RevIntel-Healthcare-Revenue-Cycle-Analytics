@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1112.3086827676264,
+            "y": 368.82961430327919
+          },
+          "nodeIndex": "Appeal",
+          "nodeLineageTag": "e1ab8a9a-5c79-56fa-8ee8-35e3cd4a1319",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 594.52983980595479,
+            "y": 369.62738083149122
+          },
+          "nodeIndex": "Claim",
+          "nodeLineageTag": "16194f43-9300-5d73-9de4-c21af4045270",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 557.75893166061564,
+            "y": 70.052799552520582
+          },
+          "nodeIndex": "Department",
+          "nodeLineageTag": "d390a07c-b490-5865-a82b-8825500f211a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1283.0493357085984,
+            "y": 646.24495430125637
+          },
+          "nodeIndex": "Filed",
+          "nodeLineageTag": "1824f542-adf8-5f52-aad6-8aca3c5dec80",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 921.313232846674,
+            "y": 686.19005624274769
+          },
+          "nodeIndex": "Payer",
+          "nodeLineageTag": "46c977b3-2f8d-520b-b93e-ed16727c1dfa",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 390.03100134724491,
+            "y": 725.71372957342942
+          },
+          "nodeIndex": "Payment",
+          "nodeLineageTag": "c25793b9-ee32-5af7-b80b-3165dab7609e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 389.25330377877663,
+            "y": 986.95248883130444
+          },
+          "nodeIndex": "Posted",
+          "nodeLineageTag": "6e3f3484-f563-5c30-9002-a13b5d5c7456",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Procedure",
+          "nodeLineageTag": "87dac8e8-d221-533c-be44-7747418c8435",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 679.37088911084015,
+            "y": 843.39495564314007
+          },
+          "nodeIndex": "Provider",
+          "nodeLineageTag": "2984a52d-f02f-54da-b75f-1c3987b246f0",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 304.58019225619159,
+            "y": 450.29746528482769
+          },
+          "nodeIndex": "Reason",
+          "nodeLineageTag": "fa02ddb8-b171-53bb-8d71-f3e41718c0dd",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 268.445903164263,
+            "y": 132.50243177796506
+          },
+          "nodeIndex": "Service",
+          "nodeLineageTag": "34274580-d945-573b-acbe-a7fec007b822",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 844.23773366512387,
+            "y": 137.6252269344775
+          },
+          "nodeIndex": "Submitted",
+          "nodeLineageTag": "6d4f870d-694b-5f56-83b7-bc2de142b4b9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

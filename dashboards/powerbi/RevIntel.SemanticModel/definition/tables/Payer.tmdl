@@ -1,0 +1,16 @@
+table Payer
+	lineageTag: 46c977b3-2f8d-520b-b93e-ed16727c1dfa
+
+	column label
+		dataType: string
+		lineageTag: b26a8c03-6526-57c4-a6bc-d4adb11ba32e
+		summarizeBy: none
+		sourceColumn: label
+
+	partition Payer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase2_s42_n50000",Item="payers"]}[Data],
+				    Selected = Table.SelectColumns(Source, {"label"})
+				in Table.TransformColumnTypes(Selected, {{"label", type text}}, "en-US")

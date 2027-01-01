@@ -1,0 +1,37 @@
+table Reason
+	lineageTag: fa02ddb8-b171-53bb-8d71-f3e41718c0dd
+
+	column id
+		dataType: int64
+		lineageTag: 2061069f-8c4e-5630-9b1c-0246ca2f5eeb
+		summarizeBy: none
+		sourceColumn: id
+
+	column claim
+		dataType: int64
+		lineageTag: 64823298-5afa-517a-8bc2-e5af240fa2b9
+		summarizeBy: none
+		sourceColumn: claim
+
+	column reason
+		dataType: string
+		lineageTag: c157fd96-b6d6-56da-90d5-ccd0611d237b
+		summarizeBy: none
+		sourceColumn: reason
+
+	column occurred
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0703b098-3721-505c-af7f-4782480653d1
+		summarizeBy: none
+		sourceColumn: occurred
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Reason = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase2_s42_n50000",Item="denials"]}[Data],
+				    Selected = Table.SelectColumns(Source, {"id", "claim", "reason", "occurred"})
+				in Table.TransformColumnTypes(Selected, {{"id", Int64.Type}, {"claim", Int64.Type}, {"reason", type text}, {"occurred", type date}}, "en-US")

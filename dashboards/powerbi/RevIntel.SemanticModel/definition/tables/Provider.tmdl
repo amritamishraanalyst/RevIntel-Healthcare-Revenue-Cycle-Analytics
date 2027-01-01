@@ -1,0 +1,16 @@
+table Provider
+	lineageTag: 2984a52d-f02f-54da-b75f-1c3987b246f0
+
+	column id
+		dataType: int64
+		lineageTag: a6406dc7-ebd5-52cd-b07a-dc37db99b7ce
+		summarizeBy: none
+		sourceColumn: id
+
+	partition Provider = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase2_s42_n50000",Item="providers"]}[Data],
+				    Selected = Table.SelectColumns(Source, {"id"})
+				in Table.TransformColumnTypes(Selected, {{"id", Int64.Type}}, "en-US")

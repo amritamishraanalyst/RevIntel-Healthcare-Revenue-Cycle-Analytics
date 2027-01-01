@@ -1,0 +1,24 @@
+table Procedure
+	lineageTag: 87dac8e8-d221-533c-be44-7747418c8435
+
+	column id
+		dataType: int64
+		lineageTag: 1946d73b-665e-57f0-b60c-91d6c6eb4b8a
+		summarizeBy: none
+		sourceColumn: id
+
+	column price
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: ace27552-f388-5b2e-9cd8-be3de764b6b4
+		summarizeBy: none
+		sourceColumn: price
+
+	partition Procedure = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase2_s42_n50000",Item="procedures"]}[Data],
+				    Selected = Table.SelectColumns(Source, {"id", "price"})
+				in Table.TransformColumnTypes(Selected, {{"id", Int64.Type}, {"price", Currency.Type}}, "en-US")

@@ -1,0 +1,997 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "payer.label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Payer",
+			          "ConceptualProperty": "label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Payer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.claims": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Claims"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Claims": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.net_payments": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Net payments"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Net payments": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.outstanding": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Outstanding"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outstanding": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.denial_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Denial rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Denial rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.collection_ratio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Collection ratio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Collection ratio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.posted_cash": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Posted cash"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Posted cash": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.gross_cash": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Gross cash"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gross cash": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.reversals": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Reversals"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reversals": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.prior_cash": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Prior cash"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Prior cash": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.rolling_cash": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Rolling cash"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rolling cash": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.balance_class": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "balance_class"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Position": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.review_dollars": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Review dollars"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Review dollars": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.success_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Success rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Success rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.currently_denied": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Currently denied"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Currently denied": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.decisions": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Decisions"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Decisions": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.initial_denials": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Initial denials"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Initial denials": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.reason_claims": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Reason claims"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reason claims": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.reason_exposure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Reason exposure"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reason exposure": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.claim_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "claim_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Claim ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.filing_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Filing rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Filing rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.denied_exposure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Denied exposure"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Denied exposure": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.paid_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Paid days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Paid days": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.payer_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Payer rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Payer rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.payer_due": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Payer due"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Payer due": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.cash_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Cash share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cash share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.awaiting_claims": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Awaiting claims"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Awaiting claims": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.paid_claims": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Paid claims"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Paid claims": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.overturned_appeals": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Overturned appeals"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Overturned appeals": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.upheld_appeals": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Upheld appeals"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Upheld appeals": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.pending_appeals": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Pending appeals"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pending appeals": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.potential_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Potential gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Potential gap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.gap_claims": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Gap claims"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gap claims": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.age_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "age_days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Age (days)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.reversal_balances": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Reversal balances"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reversal balances": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.aging_band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "aging_band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Age band": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.awaiting_payment": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Awaiting payment"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Awaiting payment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.review_claims": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Review claims"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Review claims": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.after_overturn": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "After overturn"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "After overturn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.filings": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Filings"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Filings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "claim.resolution_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Claim",
+			          "ConceptualProperty": "Resolution days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Resolution days": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "posted.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Posted",
+			          "ConceptualProperty": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "department.label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Department",
+			          "ConceptualProperty": "label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Department": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "submitted.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Submitted",
+			          "ConceptualProperty": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reason.reason": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Reason",
+			          "ConceptualProperty": "reason"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "reason": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "appeal.outcome": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Appeal",
+			          "ConceptualProperty": "outcome"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "outcome": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json

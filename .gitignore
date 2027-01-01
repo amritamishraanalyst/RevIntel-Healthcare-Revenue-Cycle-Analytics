@@ -11,3 +11,10 @@ data/*/*
 !data/*/.gitkeep
 pgdata/
 *.log
+
+# Local Power BI caches and user state
+**/.pbi/
+*.pbix
+*.pbit
+*.abf
+*.bim.cache

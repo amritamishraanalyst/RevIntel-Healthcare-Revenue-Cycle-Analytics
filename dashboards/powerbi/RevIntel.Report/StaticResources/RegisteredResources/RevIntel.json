@@ -1,0 +1,39 @@
+{
+  "name": "RevIntel",
+  "dataColors": [
+    "#006F70",
+    "#275480",
+    "#CC8227",
+    "#6B5A98",
+    "#227E55",
+    "#B93948"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#102A43",
+  "tableAccent": "#006F70",
+  "good": "#126B4A",
+  "neutral": "#965000",
+  "bad": "#A9313E",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#102A43"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#102A43"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#102A43"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 22,
+      "color": "#102A43"
+    }
+  }
+}

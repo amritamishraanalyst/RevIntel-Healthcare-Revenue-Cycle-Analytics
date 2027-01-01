@@ -1,0 +1,43 @@
+relationship 980659eb-5433-56ba-931c-87e2fb99a5ca
+	fromColumn: Claim.payer
+	toColumn: Payer.label
+
+relationship 3259c428-5f4f-51c1-bab3-2878474cd738
+	fromColumn: Claim.department
+	toColumn: Department.label
+
+relationship 58a6b093-6433-57cf-8836-cfa28febc977
+	fromColumn: Claim.provider
+	toColumn: Provider.id
+
+relationship ad3c02db-53cb-5df1-84a7-f026f0475ec3
+	fromColumn: Claim.submitted
+	toColumn: Submitted.Day
+
+relationship 79c381c0-12bf-5af3-9d36-cf1b07e53dea
+	fromColumn: Payment.claim
+	toColumn: Claim.claim_id
+
+relationship 3f6f5b6e-0a1a-5873-a2a6-170cc3b55fd1
+	fromColumn: Payment.posted
+	toColumn: Posted.Day
+
+relationship 2a73d2aa-a05e-5fc2-ab5b-5075cc6306c6
+	fromColumn: Reason.claim
+	toColumn: Claim.claim_id
+
+relationship 6d7484dd-676a-5ce0-8f35-cbf7077d5fcf
+	fromColumn: Appeal.claim_id
+	toColumn: Claim.claim_id
+
+relationship 150228b5-70f9-5085-93b7-319ecb128022
+	fromColumn: Appeal.filed
+	toColumn: Filed.Day
+
+relationship 4fe9e4eb-8b2a-5fac-8c03-a8fca27ce2e7
+	fromColumn: Service.claim
+	toColumn: Claim.claim_id
+
+relationship b42e287a-436c-5d26-bb93-94fa3924042f
+	fromColumn: Service.procedure_id
+	toColumn: Procedure.id

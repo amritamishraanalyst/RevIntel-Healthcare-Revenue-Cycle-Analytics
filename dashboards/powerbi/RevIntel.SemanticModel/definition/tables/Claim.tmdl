@@ -1,0 +1,491 @@
+table Claim
+	lineageTag: 16194f43-9300-5d73-9de4-c21af4045270
+
+	measure Claims = DISTINCTCOUNT('Claim'[claim_id])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 48913572-71d8-5cc5-ab2f-ace6348fe354
+
+	measure 'Initial denials' = CALCULATE([Claims], KEEPFILTERS('Claim'[initial] = "denied"))
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 0364d771-8ff1-598e-87b8-2d12d6f85c8d
+
+	measure 'Initial approvals' = CALCULATE([Claims], KEEPFILTERS('Claim'[initial] = "approved"))
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: c8f32924-e3c5-5089-882d-95cbf42ad220
+
+	measure Pending = CALCULATE([Claims], KEEPFILTERS('Claim'[initial] = "pending"))
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: c104f9d4-f4bb-5e94-8aa6-5cbbad12ca94
+
+	measure 'Currently denied' = CALCULATE([Claims], KEEPFILTERS('Claim'[status] = "denied"))
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 9db8d541-67e1-5a80-a2f2-095696ff9d85
+
+	measure Decisions = [Initial approvals] + [Initial denials]
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: e6428dcc-3644-5948-a0c7-95eb375a59bb
+
+	measure 'Denial rate' = DIVIDE(COALESCE([Initial denials], 0), [Decisions])
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Volume
+		lineageTag: 2eb83014-6c19-54a4-9710-abd389e802ca
+
+	measure 'Denial heat' = SWITCH(TRUE(), ISBLANK([Denial rate]), "#FFFFFF", [Denial rate] >= 0.15, "#FBD6D3", [Denial rate] >= 0.10, "#FFEBC4", "#CCEEE8")
+		displayFolder: Volume
+		lineageTag: a71da801-3911-5371-9f8b-a382f22ce471
+
+	measure 'Reason claims' = DISTINCTCOUNT('Reason'[claim])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: d2760db9-c294-5ae8-abea-53f170eb1154
+
+	measure 'Reason exposure' = CALCULATE(SUM('Claim'[estimate]), KEEPFILTERS(TREATAS(VALUES('Reason'[claim]), 'Claim'[claim_id])))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: af489500-cfbb-5090-b42e-b7a4bf4ef678
+
+	measure 'Denied exposure' = IF(ISFILTERED('Reason'[reason]), [Reason exposure], SUM('Claim'[estimate]))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: 73caface-0236-559b-b7d9-06d0698f1ba3
+
+	measure Billed = SUM('Claim'[source_billed])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: a6caa497-be90-514a-8457-56b7217c980a
+
+	measure Allowed = SUM('Claim'[confirmed])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: 96daa654-c423-53a3-a65f-433861db5edc
+
+	measure 'Patient share' = SUM('Claim'[patient_due])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: 19a793e1-309f-5beb-a404-43e33ed96a3e
+
+	measure 'Payer due' = SUM('Claim'[payer_due])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: d870a5a9-2963-5b3d-aeb3-d341abbb648f
+
+	measure 'Net payments' = SUM('Claim'[net])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: c6e66f6a-72fa-54eb-b88c-7c97304fae3a
+
+	measure Outstanding = SUM('Claim'[source_outstanding])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: bd756917-668f-586e-be0a-8f325fe12f5b
+
+	measure 'Potential gap' = SUM('Claim'[potential_underpayment])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: c020e15e-85b6-500b-a619-5c0cf3ce2864
+
+	measure 'Collection ratio' = DIVIDE([Net payments], [Payer due])
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Balances
+		lineageTag: 3e320a38-a0e9-586c-be39-827f4fbc64ce
+
+	measure 'Cash share' = DIVIDE([Net payments], CALCULATE([Net payments], ALLSELECTED('Payer'[label])))
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Balances
+		lineageTag: a91dfdcd-9f6d-5d8e-bf0e-236036748d6d
+
+	measure 'Payer rank' = IF(ISINSCOPE('Payer'[label]), RANKX(ALLSELECTED('Payer'[label]), [Outstanding], , DESC, Dense))
+		formatString: #,0
+		displayFolder: Balances
+		lineageTag: 69958286-093b-5029-b11d-d77f272b5d31
+
+	measure 'Paid days' = AVERAGE('Claim'[days_to_first_payment])
+		formatString: 0.0
+		displayFolder: Balances
+		lineageTag: 3029f091-1f3d-578d-910d-7bd3562cef01
+
+	measure 'Paid claims' = COUNT('Claim'[days_to_first_payment])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: c70aee28-5ea2-5755-92f1-c2ae1d7eb915
+
+	measure 'Gap claims' = COUNT('Claim'[potential_underpayment])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 72e4b948-f889-59de-b072-e43e98d7521b
+
+	measure 'Awaiting claims' = CALCULATE([Claims], KEEPFILTERS('Claim'[balance_class] = "awaiting first payment"))
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 7a821a83-55f7-5209-8961-9ba954534ed2
+
+	measure 'Review claims' = COUNTROWS(FILTER('Claim', 'Claim'[source_outstanding] > 0 || 'Claim'[status] = "denied"))
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 0c60e9e6-5b3c-5a13-ab44-2425a2a44093
+
+	measure 'Review dollars' = SUMX(FILTER('Claim', 'Claim'[source_outstanding] > 0), 'Claim'[source_outstanding])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: e841c6c5-e963-5a4d-b825-8ad1ba664a62
+
+	measure 'Awaiting payment' = CALCULATE([Outstanding], KEEPFILTERS('Claim'[balance_class] = "awaiting first payment"))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: 6904958c-73ad-5621-9203-1d9d42ab0bb5
+
+	measure 'Reversal balances' = CALCULATE([Outstanding], KEEPFILTERS('Claim'[balance_class] = "balance with reversal"))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Balances
+		lineageTag: 8fc9efa9-807e-56de-a2ac-f1354e9e6c7c
+
+	measure 'Posted cash' = SUM('Payment'[amount])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Posting
+		lineageTag: 35f286d7-9b93-50de-b889-462c4b3205e4
+
+	measure Reversals = CALCULATE([Posted cash], KEEPFILTERS('Payment'[amount] < 0))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Posting
+		lineageTag: 604246ab-f689-51ff-a38c-e88e6b0a3383
+
+	measure 'Gross cash' = CALCULATE([Posted cash], KEEPFILTERS('Payment'[amount] > 0))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Posting
+		lineageTag: 426744f0-8dd3-5624-9814-2ac456ee1e4c
+
+	measure 'Prior cash' = CALCULATE([Posted cash], DATEADD('Posted'[Day], -1, MONTH))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Posting
+		lineageTag: b4c1488c-ee41-5761-9584-f212699d838c
+
+	measure 'Rolling cash' = VAR LastDay = MAX('Posted'[Day]) VAR WindowDays = DATESINPERIOD('Posted'[Day], LastDay, -3, MONTH) RETURN IF(LastDay >= DATE(2024,3,31), DIVIDE(CALCULATE([Posted cash], REMOVEFILTERS('Posted'), WindowDays), 3))
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Posting
+		lineageTag: 49ba21fb-137d-5e40-9d15-0682c2751dc1
+
+	measure Filings = COUNTROWS('Appeal')
+		formatString: #,0
+		displayFolder: Appeals
+		lineageTag: 9b2338d3-a6cc-5d29-98b8-ba23e4fa2b03
+
+	measure 'Overturned appeals' = CALCULATE([Filings], KEEPFILTERS('Appeal'[outcome] = "overturned"))
+		formatString: #,0
+		displayFolder: Appeals
+		lineageTag: 38085f27-4ffa-51cf-98a4-08cbdac878c6
+
+	measure 'Upheld appeals' = CALCULATE([Filings], KEEPFILTERS('Appeal'[outcome] = "upheld"))
+		formatString: #,0
+		displayFolder: Appeals
+		lineageTag: 941852cb-9738-50da-8303-905586937e54
+
+	measure 'Pending appeals' = CALCULATE([Filings], KEEPFILTERS('Appeal'[outcome] = "pending"))
+		formatString: #,0
+		displayFolder: Appeals
+		lineageTag: 04b46622-9207-5102-bb9a-acb48cc2dd96
+
+	measure 'Filing rate' = DIVIDE(COALESCE([Filings],0), [Initial denials])
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Appeals
+		lineageTag: 1a6d7a69-0e09-5340-a744-4a9aed2b1b22
+
+	measure 'Success rate' = DIVIDE(COALESCE([Overturned appeals],0), [Overturned appeals]+[Upheld appeals])
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Appeals
+		lineageTag: fa425baf-c8c1-538d-b2a1-1545cb3033fc
+
+	measure 'After overturn' = SUM('Appeal'[post_appeal_net])
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		displayFolder: Appeals
+		lineageTag: 044fe438-fda5-5beb-a56c-ff90ee184006
+
+	measure 'Resolution days' = AVERAGE('Appeal'[resolution_days])
+		formatString: 0.0
+		displayFolder: Appeals
+		lineageTag: aec181f9-8c7f-5fe5-b551-4cb6e42456f3
+
+	measure 'Cash title' = "Cash by posting month   /   " & SELECTEDVALUE('Payer'[label], "Selected payers")
+		displayFolder: Context
+		lineageTag: 60bbbbc8-dd60-5002-851c-6e2d49ee2ecf
+
+	measure 'Aging title' = "Open balance by submission age   /   " & SELECTEDVALUE('Department'[label], "Selected units")
+		displayFolder: Context
+		lineageTag: daa43372-8a42-50b8-98ee-3dd9a6097887
+
+	measure 'Net payments USD' = IF(NOT ISBLANK([Net payments]), FORMAT([Net payments], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: ad343895-ce73-4625-8446-6c38b93cd992
+
+	measure 'Outstanding USD' = IF(NOT ISBLANK([Outstanding]), FORMAT([Outstanding], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 4b2e0dff-eee5-40ab-bfdf-9a49e4919e4b
+
+	measure 'Review dollars USD' = IF(NOT ISBLANK([Review dollars]), FORMAT([Review dollars], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 4d561942-aa09-48b2-9b78-e4c6b2411d0c
+
+	measure 'Potential gap USD' = IF(NOT ISBLANK([Potential gap]), FORMAT([Potential gap], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 643dd230-9ba9-4ad2-a46b-a4b7fd31c3cf
+
+	measure 'Payer due USD' = IF(NOT ISBLANK([Payer due]), FORMAT([Payer due], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 6fb01811-af66-463b-a2f7-1830448e0672
+
+	measure 'Denied exposure USD' = IF(NOT ISBLANK([Denied exposure]), FORMAT([Denied exposure], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: fbb7e464-1ad5-4f94-9fad-6f42d7e03756
+
+	measure 'Reason exposure USD' = IF(NOT ISBLANK([Reason exposure]), FORMAT([Reason exposure], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: f22390e4-71bb-4346-ab8c-2b595717afe8
+
+	measure 'Posted cash USD' = IF(NOT ISBLANK([Posted cash]), FORMAT([Posted cash], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 405653a8-3b3a-404a-b62f-975162da0681
+
+	measure 'Prior cash USD' = IF(NOT ISBLANK([Prior cash]), FORMAT([Prior cash], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 50fd3652-5768-44b2-9347-1bc01408f683
+
+	measure 'Rolling cash USD' = IF(NOT ISBLANK([Rolling cash]), FORMAT([Rolling cash], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: f4cd0341-8780-47a0-a386-6356751d1a38
+
+	measure 'Gross cash USD' = IF(NOT ISBLANK([Gross cash]), FORMAT([Gross cash], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: d854ab5d-271f-49be-86e3-30aa2c7954f7
+
+	measure 'Reversals USD' = IF(NOT ISBLANK([Reversals]), FORMAT([Reversals], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 1fe1bb5f-629c-4035-86b1-68959cd31c03
+
+	measure 'Awaiting payment USD' = IF(NOT ISBLANK([Awaiting payment]), FORMAT([Awaiting payment], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 9d929277-601f-4733-bba0-f6e0fde4e085
+
+	measure 'Reversal balances USD' = IF(NOT ISBLANK([Reversal balances]), FORMAT([Reversal balances], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: c03eb869-8542-4fe5-abbc-dd03e77234b1
+
+	measure 'After overturn USD' = IF(NOT ISBLANK([After overturn]), FORMAT([After overturn], "$#,##0.00;($#,##0.00);$0.00", "en-US"))
+		displayFolder: Presentation
+		lineageTag: c445cb07-967e-461f-bb8e-88ba141826e0
+
+	measure 'Claims exact' = IF(NOT ISBLANK([Claims]), FORMAT([Claims], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 028dc4b9-b338-4fb0-96e0-ced9d7616f79
+
+	measure 'Paid claims exact' = IF(NOT ISBLANK([Paid claims]), FORMAT([Paid claims], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 28226f6f-da5b-40cd-a644-09009f666526
+
+	measure 'Awaiting claims exact' = IF(NOT ISBLANK([Awaiting claims]), FORMAT([Awaiting claims], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 22275c95-e897-42a7-8028-c4db903ad4e1
+
+	measure 'Review claims exact' = IF(NOT ISBLANK([Review claims]), FORMAT([Review claims], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 4586ecf6-b43d-42a0-b4e1-204b21ce9b4a
+
+	measure 'Currently denied exact' = IF(NOT ISBLANK([Currently denied]), FORMAT([Currently denied], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: dccbc795-85a3-46d9-a5f0-fb13368059f4
+
+	measure 'Initial denials exact' = IF(NOT ISBLANK([Initial denials]), FORMAT([Initial denials], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 425119ba-9175-4fb8-a224-f6352fc709fc
+
+	measure 'Gap claims exact' = IF(NOT ISBLANK([Gap claims]), FORMAT([Gap claims], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 789b10bb-f0f4-4d57-a6f7-608cd6a26b32
+
+	measure 'Overturned appeals exact' = IF(NOT ISBLANK([Overturned appeals]), FORMAT([Overturned appeals], "#,##0", "en-US"))
+		displayFolder: Presentation
+		lineageTag: 9b3d8798-1fc3-4dc8-b99d-e20ce6559504
+
+	measure 'Reasons listed' = IF(ISINSCOPE('Claim'[claim_id]) && [Reason claims] > 0, CONCATENATEX(VALUES('Reason'[reason]), 'Reason'[reason], ", ", 'Reason'[reason], ASC))
+		displayFolder: Presentation
+		lineageTag: 3f355800-3442-4080-bef2-b823b907a813
+
+	measure 'Appeal result' = IF(ISINSCOPE('Claim'[claim_id]) && [Reason claims] > 0, SELECTEDVALUE('Appeal'[outcome]))
+		displayFolder: Presentation
+		lineageTag: cf82007d-4634-4503-a59f-79e453206967
+
+	measure 'Review initial' = IF(ISINSCOPE('Claim'[claim_id]) && ([Review claims] > 0 || CALCULATE(HASONEFILTER('Claim'[claim_id]), ALLSELECTED())), SELECTEDVALUE('Claim'[initial]))
+		displayFolder: Presentation
+		lineageTag: a1fd9882-4451-476a-8f8c-e27bcd769387
+
+	measure 'Review reasons' = IF(NOT ISBLANK([Review initial]), [Reasons listed])
+		displayFolder: Presentation
+		lineageTag: 28807b84-445a-4ae7-bb08-b27266a2ff64
+
+	measure 'Review appeal' = IF(NOT ISBLANK([Review initial]), [Appeal result])
+		displayFolder: Presentation
+		lineageTag: a14a0966-7307-4589-ab32-c74581e33147
+
+	column claim_id
+		dataType: int64
+		lineageTag: 34ac759c-7648-5e51-b852-48754e1f56fd
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column submitted
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 63cc88ff-b24a-52eb-a569-1f62d72158d4
+		summarizeBy: none
+		sourceColumn: submitted
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payer
+		dataType: string
+		lineageTag: 71a1e62c-fcb3-519d-aa16-2d7d849aaeca
+		summarizeBy: none
+		sourceColumn: payer
+
+	column department
+		dataType: string
+		lineageTag: 9d8049cf-3661-540a-ba5b-6cf227068fd2
+		summarizeBy: none
+		sourceColumn: department
+
+	column provider
+		dataType: int64
+		lineageTag: 86be5ddf-b6d1-5635-ac57-4b8956573bb3
+		summarizeBy: none
+		sourceColumn: provider
+
+	column initial
+		dataType: string
+		lineageTag: e1505e57-7914-5447-8f07-424b91e22f11
+		summarizeBy: none
+		sourceColumn: initial
+
+	column status
+		dataType: string
+		lineageTag: 10754cbf-e624-50ff-a9e0-27c91877491c
+		summarizeBy: none
+		sourceColumn: status
+
+	column source_billed
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: 4acf1102-615d-5f0b-bff0-e595f21ab3ed
+		summarizeBy: none
+		sourceColumn: billed
+
+	column confirmed
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: a61abc6f-bf9e-5ee0-a2b4-1cef6e06394a
+		summarizeBy: none
+		sourceColumn: confirmed
+
+	column estimate
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: 0dcd4c7c-86b0-55a8-a8cb-e30d7e00eb7a
+		summarizeBy: none
+		sourceColumn: estimate
+
+	column patient_due
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: 641cc045-fefd-5b6c-ad2f-4fc6b2ac9b9d
+		summarizeBy: none
+		sourceColumn: patient_due
+
+	column payer_due
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: add1522f-fba6-55f4-92f7-483f9ba678e0
+		summarizeBy: none
+		sourceColumn: payer_due
+
+	column net
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: 74fb4398-b1b7-5b7e-910b-ae88814591eb
+		summarizeBy: none
+		sourceColumn: net
+
+	column source_outstanding
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: af5f6bb7-36f3-5b7b-bd9a-ddfb30b7e843
+		summarizeBy: none
+		sourceColumn: outstanding
+
+	column balance_class
+		dataType: string
+		lineageTag: daa8e825-dc85-52d6-995a-0ffc564cf214
+		summarizeBy: none
+		sourceColumn: balance_class
+
+	column potential_underpayment
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: a51c1042-26ed-523a-95c5-3c9b4be16d89
+		summarizeBy: none
+		sourceColumn: potential_underpayment
+
+	column days_to_first_payment
+		dataType: int64
+		lineageTag: c956afd5-c5d5-5db5-bc78-fd12fffc2cdd
+		summarizeBy: none
+		sourceColumn: days_to_first_payment
+
+	column aging_band
+		dataType: string
+		lineageTag: 560f8221-7d45-55ce-b3e9-3c9b4c2744fc
+		summarizeBy: none
+		sourceColumn: aging_band
+		sortByColumn: age_order
+
+	column age_days
+		dataType: int64
+		lineageTag: 89923b8c-691b-535c-a5ae-167de71d41a1
+		summarizeBy: none
+		sourceColumn: age_days
+
+	column age_order
+		dataType: int64
+		isHidden
+		lineageTag: 0abf3aac-e63e-5fbf-9444-a996e239254d
+		summarizeBy: none
+		sourceColumn: age_order
+
+	column reason_count
+		dataType: int64
+		lineageTag: 02c4bf8b-c7c4-5933-b7be-6175a89d9f44
+		summarizeBy: none
+		sourceColumn: reason_count
+
+	partition Claim = m
+		mode: import
+		source =
+				let
+				    Source = let
+				    Detail = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase3",Item="claim_detail"]}[Data],
+				    ProviderKeys = Table.SelectColumns(PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase2_s42_n50000",Item="claims"]}[Data], {"id","provider"}),
+				    Joined = Table.NestedJoin(Detail, {"claim_id"}, ProviderKeys, {"id"}, "Keys", JoinKind.LeftOuter)
+				    , Expanded = Table.ExpandTableColumn(Joined, "Keys", {"provider"}, {"provider"})
+				in Table.AddColumn(Expanded, "age_order", each List.PositionOf({"0-30","31-60","61-90","91-120","121+"}, [aging_band]), Int64.Type),
+				    Selected = Table.SelectColumns(Source, {"claim_id", "submitted", "payer", "department", "provider", "initial", "status", "billed", "confirmed", "estimate", "patient_due", "payer_due", "net", "outstanding", "balance_class", "potential_underpayment", "days_to_first_payment", "aging_band", "age_days", "age_order", "reason_count"})
+				in Table.TransformColumnTypes(Selected, {{"claim_id", Int64.Type}, {"submitted", type date}, {"payer", type text}, {"department", type text}, {"provider", Int64.Type}, {"initial", type text}, {"status", type text}, {"billed", Currency.Type}, {"confirmed", Currency.Type}, {"estimate", Currency.Type}, {"patient_due", Currency.Type}, {"payer_due", Currency.Type}, {"net", Currency.Type}, {"outstanding", Currency.Type}, {"balance_class", type text}, {"potential_underpayment", Currency.Type}, {"days_to_first_payment", Int64.Type}, {"aging_band", type text}, {"age_days", Int64.Type}, {"age_order", Int64.Type}, {"reason_count", Int64.Type}}, "en-US")

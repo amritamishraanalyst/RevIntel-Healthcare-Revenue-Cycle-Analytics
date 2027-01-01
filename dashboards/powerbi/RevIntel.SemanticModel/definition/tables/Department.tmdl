@@ -1,0 +1,16 @@
+table Department
+	lineageTag: d390a07c-b490-5865-a82b-8825500f211a
+
+	column label
+		dataType: string
+		lineageTag: 516845bc-2ccd-5961-b854-1a28b2cfc81a
+		summarizeBy: none
+		sourceColumn: label
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase2_s42_n50000",Item="departments"]}[Data],
+				    Selected = Table.SelectColumns(Source, {"label"})
+				in Table.TransformColumnTypes(Selected, {{"label", type text}}, "en-US")

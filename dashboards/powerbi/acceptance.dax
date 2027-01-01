@@ -1,0 +1,67 @@
+// Run in DAX query view after Desktop refresh. Compare each result grid with controls.sql.
+EVALUATE
+ROW (
+    "Claims", [Claims], "Decisions", [Decisions], "Denied", [Initial denials],
+    "Pending", [Pending], "Denial rate", [Denial rate],
+    "Billed", [Billed], "Confirmed", [Allowed], "Estimated", [Denied exposure],
+    "Patient", [Patient share], "Payer due", [Payer due], "Net", [Net payments],
+    "Cash ledger", [Posted cash], "Reversals", [Reversals], "Gross", [Gross cash],
+    "Outstanding", [Outstanding], "Collection", [Collection ratio],
+    "Awaiting", [Awaiting payment], "Partial", [Potential gap],
+    "Reversal balance", [Reversal balances], "Success", [Success rate],
+    "After overturn", [After overturn]
+)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Payer'[label], 'Submitted'[Month], "Claims", [Claims], "Denied", [Initial denials],
+    "Due", [Payer due], "Net", [Net payments], "Outstanding", [Outstanding]
+)
+ORDER BY 'Payer'[label], 'Submitted'[Month]
+EVALUATE
+SUMMARIZECOLUMNS ('Payer'[label], "Claims", [Claims], "Net", [Net payments], "Open", [Outstanding], "Denial", [Denial rate])
+EVALUATE
+SUMMARIZECOLUMNS ('Department'[label], "Claims", [Claims], "Net", [Net payments], "Open", [Outstanding], "Denial", [Denial rate])
+EVALUATE
+SUMMARIZECOLUMNS ('Submitted'[Quarter], "Claims", [Claims], "Cohort USD", [Net payments])
+EVALUATE
+SUMMARIZECOLUMNS ('Submitted'[Month], "Claims", [Claims], "Cohort USD", [Net payments])
+EVALUATE
+SUMMARIZECOLUMNS ('Posted'[Month], "Receipts", [Posted cash], "Previous", [Prior cash], "Rolling", [Rolling cash])
+EVALUATE
+SUMMARIZECOLUMNS ('Posted'[Quarter], "Receipts", [Posted cash])
+EVALUATE
+SUMMARIZECOLUMNS ('Claim'[aging_band], "Balance", [Review dollars])
+EVALUATE
+CALCULATETABLE (
+    ROW ("Claims", [Claims], "Net", [Net payments], "Open", [Outstanding]),
+    'Payer'[label] = "Elm", 'Submitted'[Month] = "2025-06", 'Department'[label] = "Imaging"
+)
+EVALUATE
+CALCULATETABLE (
+    ROW ("Affected", [Reason claims], "Exposure", [Denied exposure]),
+    'Reason'[reason] IN {"Eligibility", "Coding"}
+)
+EVALUATE
+ROW (
+    "No rows", CALCULATE (ISBLANK([Collection ratio]), 'Payer'[label]="absent"),
+    "Pending only", CALCULATE (ISBLANK([Denial rate]), 'Claim'[initial]="pending"),
+    "Unresolved", CALCULATE (ISBLANK([Success rate]), 'Appeal'[outcome]="pending")
+)
+EVALUATE ROW("Current",[Currently denied],"Review",[Review claims],"Paid",[Paid claims])
+EVALUATE
+CALCULATETABLE(SUMMARIZECOLUMNS('Payer'[label],"Rank",[Payer rank],"Share",[Cash share],"Balance",[Outstanding]),'Payer'[label] IN {"Elm","Oak"})
+EVALUATE
+CALCULATETABLE(SUMMARIZECOLUMNS('Claim'[claim_id],'Claim'[initial],'Claim'[status],"Open",[Outstanding],"Estimate",[Denied exposure],"Awaiting",[Awaiting payment],"Count",[Claims]),'Claim'[claim_id] IN {7,8,30,35})
+EVALUATE ROW("Posted",CALCULATE([Posted cash],'Posted'[Month]="2025-12"),"Submitted",CALCULATE([Net payments],'Submitted'[Month]="2025-12"))
+EVALUATE
+ROW ("Paid label", [Paid claims exact], "Net label", [Net payments USD],
+     "Review rows", COUNTROWS(SUMMARIZECOLUMNS('Claim'[claim_id], 'Claim'[status],
+         'Claim'[balance_class], 'Department'[label], 'Payer'[label], "Initial", [Review initial])),
+     "Posted months", DISTINCTCOUNT('Posted'[Month start]),
+     "Submission months", DISTINCTCOUNT('Submitted'[Month start]))
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ('Claim'[claim_id], 'Claim'[status], "Initial", [Review initial],
+                      "Outcome", [Review appeal], "Reasons", [Review reasons]),
+    'Claim'[claim_id] = 30
+)

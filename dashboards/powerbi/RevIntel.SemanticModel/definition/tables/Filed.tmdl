@@ -1,0 +1,45 @@
+table Filed
+	lineageTag: 1824f542-adf8-5f52-aad6-8aca3c5dec80
+	dataCategory: Time
+
+	column Day
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 1a1a8eb9-dc79-5a7d-9320-6e1ef2d9391b
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		lineageTag: 7f1ed1da-0ca7-5cc0-a3ed-f4f231987815
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Quarter
+		dataType: string
+		lineageTag: e33bbd00-59e3-5db4-9516-d99611ab5d00
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Year
+		dataType: int64
+		lineageTag: 91139400-4e16-5d42-a8ea-d3889c2a88c9
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition Filed = m
+		mode: import
+		source =
+				let
+				    Source = let
+				    First = #date(2024,1,1),
+				    Days = List.Dates(First, Duration.Days(#date(2025,12,31)-First)+1, #duration(1,0,0,0)),
+				    Calendar = Table.FromColumns({Days}, {"Day"}),
+				    Months = Table.AddColumn(Calendar,"Month",each Date.ToText([Day],"yyyy-MM","en-US")),
+				    Quarters = Table.AddColumn(Months,"Quarter",each Text.From(Date.Year([Day])) & " Q" & Text.From(Date.QuarterOfYear([Day])))
+				in Table.AddColumn(Quarters,"Year",each Date.Year([Day])),
+				    Selected = Table.SelectColumns(Source, {"Day", "Month", "Quarter", "Year"})
+				in Table.TransformColumnTypes(Selected, {{"Day", type date}, {"Month", type text}, {"Quarter", type text}, {"Year", Int64.Type}}, "en-US")

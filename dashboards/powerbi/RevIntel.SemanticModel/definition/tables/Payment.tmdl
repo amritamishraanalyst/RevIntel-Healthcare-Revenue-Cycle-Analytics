@@ -1,0 +1,39 @@
+table Payment
+	lineageTag: c25793b9-ee32-5af7-b80b-3165dab7609e
+
+	column id
+		dataType: int64
+		lineageTag: 8cd34dd6-4be3-5d2e-864e-46a594325393
+		summarizeBy: none
+		sourceColumn: id
+
+	column claim
+		dataType: int64
+		lineageTag: c62e30c1-7ea6-5303-b471-f4474ae26c2a
+		summarizeBy: none
+		sourceColumn: claim
+
+	column posted
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ce814e81-0c24-5a29-96b0-c0865ee8a1c0
+		summarizeBy: none
+		sourceColumn: posted
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amount
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: 1fea2be7-7a02-5499-9986-ce2261dd0273
+		summarizeBy: none
+		sourceColumn: amount
+
+	partition Payment = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase3",Item="posted_cash"]}[Data],
+				    Selected = Table.SelectColumns(Source, {"id", "claim", "posted", "amount"})
+				in Table.TransformColumnTypes(Selected, {{"id", Int64.Type}, {"claim", Int64.Type}, {"posted", type date}, {"amount", Currency.Type}}, "en-US")

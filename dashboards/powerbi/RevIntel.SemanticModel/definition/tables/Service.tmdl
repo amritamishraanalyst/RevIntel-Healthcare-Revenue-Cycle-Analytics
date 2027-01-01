@@ -1,0 +1,42 @@
+table Service
+	lineageTag: 34274580-d945-573b-acbe-a7fec007b822
+
+	column id
+		dataType: int64
+		lineageTag: 856263e7-688a-52c7-b96d-3c77f368498f
+		summarizeBy: none
+		sourceColumn: id
+
+	column claim
+		dataType: int64
+		lineageTag: 33dfc1ef-7b8e-56b9-9f28-12b0969a0a1f
+		summarizeBy: none
+		sourceColumn: claim
+
+	column procedure_id
+		dataType: int64
+		lineageTag: 5079510d-c550-5885-8ba9-898de471f19e
+		summarizeBy: none
+		sourceColumn: procedure_id
+
+	column units
+		dataType: int64
+		lineageTag: cb7488d3-89bb-550f-90ce-37d4a402881f
+		summarizeBy: none
+		sourceColumn: units
+
+	column charge
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;("$"#,0.00);"$"0.00
+		lineageTag: c73a4d9b-2ada-5d46-a3e5-94e0954829a5
+		summarizeBy: none
+		sourceColumn: charge
+
+	partition Service = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "revintel", [CreateNavigationProperties=false]){[Schema="phase2_s42_n50000",Item="lines"]}[Data],
+				    Selected = Table.SelectColumns(Source, {"id", "claim", "procedure_id", "units", "charge"})
+				in Table.TransformColumnTypes(Selected, {{"id", Int64.Type}, {"claim", Int64.Type}, {"procedure_id", Int64.Type}, {"units", Int64.Type}, {"charge", Currency.Type}}, "en-US")
