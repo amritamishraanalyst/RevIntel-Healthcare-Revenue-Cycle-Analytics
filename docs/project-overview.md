@@ -54,6 +54,8 @@ Phases 0 through 2 implement local PostgreSQL, the isolated March regression and
 | 6 · ML | Predict first denial from submission-time information only. Avoid trivial generation rules. Explore features, handle missing/categorical values, split chronologically, compare baseline, logistic regression, random forest and justified XGBoost; tune on validation. Report precision, recall, F1, ROC/PR-AUC, confusion matrix, calibration, capacity and business impact. Explain features and synthetic limitations. |
 | 7 · Portfolio | Verify clean checkout; publish architecture/ERD, dictionary, KPIs, setup, screenshots, findings, recommendations, model evaluation, limitations, demo and interview preparation. |
 
+See [Phase 7 acceptance](acceptance.md) for the clean environment, [architecture](architecture.md) for lineage and [case study](case-study.md) for decisions. Career preparation remains separate from the public repository.
+
 ### Phase 1 acceptance specification (implemented and verified)
 
 As of **31 March 2026**, all five submissions are in March. Amounts below are USD.

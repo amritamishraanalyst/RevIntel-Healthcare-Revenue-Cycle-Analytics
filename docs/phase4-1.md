@@ -1,6 +1,6 @@
 # Phase 4.1 validation ledger
 
-Acceptance covers the Power BI feature branch from base cf669fa. Synthetic hospital, USD, cutoff December 31, 2025. PASS requires evidence for the stated check. BLOCKED means evidence is outstanding. Each row counts once.
+The table records final acceptance. Dated or intermediate notes below describe earlier runs and are superseded by the completed checks. Acceptance covers the Power BI feature branch from base cf669fa. Synthetic hospital, USD, cutoff December 31, 2025. PASS requires evidence for the stated check. BLOCKED means evidence is outstanding. Each row counts once.
 
 | Check | Status | Evidence or next verification |
 |---|---|---|

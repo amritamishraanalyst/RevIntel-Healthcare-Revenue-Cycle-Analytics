@@ -1,93 +1,82 @@
-# RevIntel — Healthcare Revenue Cycle Analytics
+# RevIntel | Hospital revenue cycle analytics
 
-RevIntel is a synthetic-data portfolio project for one fictional US hospital. Its central question is **which claim needs review next, why, and how many dollars are at stake?** A five-claim fixture validates reconciliation. The Power BI report covers 50,000 synthetic submissions through December 31, 2025.
+**Where should a billing team start on $1.63 million in open payer balances?** In this fictional US hospital, **73.56%** of outstanding dollars were waiting for the first payment. Start by tracing remittances and checking posting delays before opening pricing disputes.
 
-## Start on Windows
+RevIntel follows 50,000 synthetic submissions from service lines to signed payments, denials and appeals. It combines a five-page Power BI report with two separate experiments in scheduling investigations and screening claims before submission. All amounts are USD. No patient data, observed savings or clinical decisions are involved.
 
-Install Git, Python 3.12 with the Windows launcher, and Docker Desktop running Linux containers. In PowerShell:
+[Executive case study](docs/case-study.md) &nbsp; / &nbsp; [Five dashboard pages](#power-bi-report) &nbsp; / &nbsp; [Reproduce the analysis](docs/runbook.md) &nbsp; / &nbsp; [Validation evidence](docs/acceptance.md)
+
+![Power BI Executive Overview showing 50,000 claims, net payments and outstanding balances by payment history](docs/dashboard/overview.png)
+
+## Decisions supported
+
+| Who | Finding through December 31, 2025 | Recommended action |
+|---|---|---|
+| Revenue cycle manager | $36,362,335.10 net payments against $37,989,539.01 expected from payers, a 95.72% collection ratio | Split the $1,627,203.91 balance by payment history and age. |
+| Denial analyst | 5,313 initial denials among 49,210 decisions (10.80%). After overturns, 3,424 remain denied. | Review reasons by payer and department. Keep $3,990,366.44 of estimated allowances separate from approved balances. |
+| Billing supervisor | Oak's initial denial rate was 15.08%. Cedar had the largest balance at $551,614.61. | Compare rates, claim volumes and elapsed time before assigning staff. |
+
+## Power BI report
+
+Select a preview for a full-size export. These are the five verified Desktop pages. [Open the project](dashboards/powerbi/RevIntel.pbip) or follow the [refresh and drill-through guide](docs/phase4.md).
+
+**[1. Executive Overview](docs/dashboard/overview.png)** above connects the collection ratio to payment history. Posting month tracks cash received for the selected submission cohort.
+
+| 2. Denial Analytics | 3. Payer Performance |
+|---|---|
+| [![Denial rates and reason groups](docs/dashboard/denials.png)](docs/dashboard/denials.png) | [![Payer comparisons and turnaround](docs/dashboard/payers.png)](docs/dashboard/payers.png) |
+| Where do first denials cluster? Oak Surgery reached 20.29%. Claims can have multiple reasons. | Which payers take longer? First positive cash averaged 48.1 days for Oak and 22.5 for Cedar among paid claims. |
+| **4. Open Balances & Payment Gaps** | **5. Recovery Overview** |
+| [![Balances by age and history](docs/dashboard/balances.png)](docs/dashboard/balances.png) | [![Review population and appeal history](docs/dashboard/recovery.png)](docs/dashboard/recovery.png) |
+| Which balances need investigation? $394,949.64 across 4,369 partial payments warrants checking installments and terms. | What happened after appeal? $1,816,419.56 posted on or after overturns is already included in net payments. |
+
+## Two decisions outside Power BI
+
+**After adjudication.** The [PostgreSQL worklist](docs/phase5.md) ranks 9,435 investigations using dated evidence, exposure and a stable claim ID. Only 2,204 cases have a documented synthetic variance ($142,296.36). With 100 daily reviews for 30 days, deadline-aware scheduling missed **1,585 fewer deadlines** than largest-first. Largest-first produced more simulated linked cash. The comparison changes with the objective.
+
+**Before submission.** In the [held-out evaluation](docs/model-card.md) the validation-selected forest identified **85 of 434 denials** at ten reviews per day, compared with **67** for a high-charge rule. It caught just **2 of 159 Outpatient denials**. Audit department coverage before considering any operational use.
+
+## How the numbers are built
+
+```mermaid
+flowchart LR
+    A[Python generator] --> B[PostgreSQL staging]
+    B --> C[Validated claims and events]
+    B --> D[Quarantine and audit]
+    C --> E[SQL reporting views]
+    E --> F[Power BI Import and DAX]
+    E --> G[Recovery cases and simulation]
+    C --> H[Draft features and separate labels]
+    H --> I[Scikit-learn evaluation]
+```
+
+Python 3.12 and PostgreSQL 16 in Docker Compose generate a repeatable January 2024 to December 2025 snapshot. COPY staging accepted 236,032 entity records and quarantined eight payments. Claim-level controls reconcile service charges, patient shares, signed reversals and deposits. Replay checks complete records before accepting an unchanged delivery. Ten reporting views cover payer comparisons, A/R aging, denial patterns, appeal outcomes and trends. The separate March fixture makes five edge cases easy to verify by hand.
+
+## Run locally
+
+Install Git, Python 3.12 and Docker Desktop with Linux containers. Use the [Windows runbook](docs/runbook.md) for cloning, first setup, credentials, replay and Power BI. From a configured checkout, these PowerShell commands reproduce the main analysis.
 
 ```powershell
-git clone https://github.com/amritamishraanalyst/RevIntel-Healthcare-Revenue-Cycle-Analytics.git
-cd RevIntel-Healthcare-Revenue-Cycle-Analytics
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/init_env.py
-docker compose config --quiet
 docker compose up -d --wait
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-The initializer creates a random local password once; rerunning it preserves existing credentials. DBeaver can connect to PostgreSQL at 127.0.0.1:5433 using the database and user named in the local environment file. If that port is occupied, change POSTGRES_PORT before starting Compose. PostgreSQL uses its bootstrap password only when initializing a fresh volume; editing the file alone does not rotate an existing database password.
-
-Run `docker compose ps` to check readiness. The Python test goes further: it authenticates over the published port, checks the server major version and executes SELECT 1. Stop with `docker compose down`; the named volume survives. Do not add `-v` unless you intend to erase the development database.
-
-## Load and verify the five claims
-
-After starting Compose, run these commands from the repository root:
-
-```powershell
-.\.venv\Scripts\python.exe -m scripts.phase1
-.\.venv\Scripts\python.exe -m scripts.phase1
-.\.venv\Scripts\python.exe -m scripts.phase1 --verify-only
-```
-
-The first command creates the tables and loads the synthetic source in one transaction; the second exercises replay; the third reads stored records without loading. Expect 5 claims, 4 decided, 1 denied, $7,850 signed payer cash, $1,000 C01 underpayment and one rejected $75 input. The March financial controls also check $9,500 confirmed allowed, $600 estimated allowed, $650 patient responsibility and $8,850 expected payer responsibility. Replay preserves current claim and denial review statuses, so live routes can change while original financial controls stay fixed. A mismatch aborts the command. Integration tests use rollback-only schemas, not the persistent acceptance tables.
-
-## Generate and verify the Phase 2 population
-
-With the same local database running, execute the following from the project root.
-
-```powershell
+.\.venv\Scripts\python -m scripts.phase1
 .\.venv\Scripts\python -m scripts.phase2 --seed 42 --size 50000
-.\.venv\Scripts\python -m scripts.phase2 --seed 42 --size 50000
-Get-Content db/phase2_verify.sql | docker compose exec -T db psql -v ON_ERROR_STOP=1 -U revintel -d revintel
-```
-
-Expect 50,000 claims, 236,032 accepted records across all entities, eight rejected payments and zero unexplained dollars. The first run creates phase2_s42_n50000. Replay validates the immutable snapshot and adds an audit entry. Other seeds or sizes create separate schemas. Generated records stay in memory and the local database. See [Phase 2 acceptance](docs/phase2.md) for assumptions, measured performance and failure handling.
-
-## Explore Phase 3 SQL reports
-
-After generating the default Phase 2 snapshot above, install or refresh the ordinary views.
-
-```powershell
 .\.venv\Scripts\python -m scripts.phase3
-Get-Content analytics/sql/explore.sql | docker compose exec -T db psql -v ON_ERROR_STOP=1 -U revintel -d revintel
-```
-
-In DBeaver refresh the phase3 schema and run [explore.sql](analytics/sql/explore.sql). Start with the executive view. Use claim_detail for drill-through. The cutoff is December 31, 2025. The installer reads phase2_s42_n50000 and creates reporting views in one transaction. Tests create their own rollback-only data. See [synthetic findings](docs/phase3-findings.md), [metrics](docs/kpi-definitions.md) and [validation](docs/progress.md). The $1,627,203.91 outstanding balance includes claims awaiting first payment.
-
-## Phase 4 Power BI dashboard
-
-Open [RevIntel.pbip](dashboards/powerbi/RevIntel.pbip) in Power BI Desktop after Phase 3 setup. The project uses the default seed-42 PostgreSQL snapshot. See the [model, refresh and acceptance notes](docs/phase4.md) and [measure dictionary](docs/phase4-measures.md). Two refreshes and live DAX reconciliation passed. See the [Phase 4.1 acceptance ledger](docs/phase4-1.md) for interaction, performance and export results.
-
-## Phase 5 recovery management
-
-After the Phase 3 setup, create or upgrade the isolated case inventory in place and run the synthetic comparison. No Power BI changes are required.
-
-```powershell
 .\.venv\Scripts\python -m scripts.phase5 install
-.\.venv\Scripts\python -m scripts.phase5 queue --date 2026-01-01 --capacity 10
-.\.venv\Scripts\python -m scripts.phase5 demo
 .\.venv\Scripts\python -m scripts.phase5 compare --capacity 100 --days 30
+.\.venv\Scripts\python -m scripts.phase6
+.\.venv\Scripts\python -m scripts.phase6_audit
+.\.venv\Scripts\python -m pytest tests -q
 ```
 
-The [recovery guide and comparison](docs/phase5.md) describe case updates, evidence and performance. The demo rolls back. Simulated linked cash is a scenario output, separate from the original net payments.
-
-## Phase 6 denial prediction
-
-After loading the default Phase 2 snapshot, run `python -m scripts.phase6` and `python -m scripts.phase6_audit` inside the project environment. Read the [validation, held-out results and limitations](docs/phase6.md). At ten daily reviews, both learned models identified 85 of 434 initial denials versus 67 for the high-charge rule. These are synthetic pre-submission review results.
+The [acceptance record](docs/acceptance.md) separates automated checks from prior Desktop validation. Power BI Desktop is optional for the Python and SQL workflow.
 
 ## Repository guide
 
-| Location | Responsibility |
+| Explore | Start here |
 |---|---|
-| scripts, tests | Local setup and executable verification |
-| config, db | Non-secret configuration space, schema DDL, routing and acceptance queries |
-| data/{raw,processed,quarantine} | Local data stages; payloads stay out of Git |
-| src/revintel | Synthetic generator, bulk ETL, recovery workflow and denial prediction |
-| analytics/sql | Phase 3 reporting and Phase 5 worklist, evidence and strategy queries |
-| dashboards/powerbi | Local Power BI project, DAX and PostgreSQL controls |
-| notebooks | Reserved for later work |
-| docs | [Business scope and architecture](docs/project-overview.md), [verified progress](docs/progress.md), [decisions](docs/decisions.md), [improvements](docs/improvements.md), [data dictionary](docs/data-dictionary.md) and [KPIs](docs/kpi-definitions.md) |
+| Design and definitions | [Architecture and lineage](docs/architecture.md), [ERD and dictionary](docs/data-dictionary.md), [KPIs](docs/kpi-definitions.md) |
+| Data engineering | [Generator and pipeline](src/revintel), [Schemas and controls](db), [ETL evidence](docs/phase2.md) |
+| Analytics | [SQL](analytics/sql), [Ten findings](docs/phase3-findings.md), [DAX](docs/phase4-measures.md), [ML evaluation](docs/phase6.md) |
+| Verification | [Scripts](scripts), [Tests](tests), [Decisions](docs/decisions.md), [Progress](docs/progress.md) |
 
-See [agent handoff rules](AGENTS.md) before continuing. Reserved directories do not represent implemented features.
+**Limits.** This is one synthetic snapshot with fixed payer behavior, incomplete follow-up for recent claims and no observed intervention effect. The [improvement register](docs/improvements.md) prioritizes equal follow-up, department coverage and validation on later periods.

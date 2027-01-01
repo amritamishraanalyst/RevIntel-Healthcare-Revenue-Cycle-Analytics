@@ -129,4 +129,12 @@ Review corrected schema search path leakage, same-day capacity accounting and ou
 - PASS. Second engineering review traced each feature back to the draft, reviewed chronological calibration and split isolation, and independently reconciled held-out scores in SQL. In-memory corruption probes rejected duplicate IDs, a mismatched date, incorrect Brier loss and overstated review volume.
 - [Model results and limitations](phase6.md). The validation-selected forest and logistic tied at 85 hits at ten reviews per day. Weak discrimination, uneven coverage and limited synthetic history prevent a deployment recommendation. No XGBoost run was justified.
 
-Seven of eight phases have passed technical acceptance. Phase 6 merge and Phase 7 require explicit approval.
+Seven of eight phases passed technical acceptance at this checkpoint. Phase 6 merge and Phase 7 were subsequently approved.
+
+## Phase 7 portfolio delivery
+
+- PASS. Phase 6 fast-forwarded from 0547dcb to 52681ce and remote main matched. Pre-merge and post-merge runs each passed 99 tests. The locked model report and predictions reproduced exactly.
+- PASS. The isolated clone and working tree each passed 100 tests after session-aware interrupted attempt handling. [Acceptance evidence](acceptance.md) includes reconciliation, timing, dashboard scope and the security review.
+- PASS. [Case study](case-study.md), [lineage](architecture.md), [model card](model-card.md), five export previews and [runbook](runbook.md) completed. Personal interview and job application material remains local.
+
+All eight technical phases have passed their acceptance checks. Phase 7 merge, release and any new development remain outside this approval.

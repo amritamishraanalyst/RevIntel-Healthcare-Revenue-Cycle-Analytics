@@ -4,7 +4,7 @@ Five-page report for one fictional US hospital, USD through December 31, 2025. *
 
 ## Local setup and refresh
 
-Use the README to start PostgreSQL and install the default Phase 2 snapshot and Phase 3 views. The verified source endpoint is 127.0.0.1:5433 and database revintel. No credentials are in the report. This project uses [PostgreSQL Import](https://learn.microsoft.com/en-us/power-query/connectors/postgresql) through Power Query.
+Use the [runbook](runbook.md) to start PostgreSQL and install the default Phase 2 snapshot and Phase 3 views. The verified source endpoint is 127.0.0.1:5433 and database revintel. No credentials are in the report. This project uses [PostgreSQL Import](https://learn.microsoft.com/en-us/power-query/connectors/postgresql) through Power Query.
 
 1. Double-click RevIntel.pbip in dashboards/powerbi. Expected result is the report canvas. If Windows has no PBIP association, use RevIntel.Report/definition.pbir. If prompted about project support, check File > Options and settings > Options > Preview features for Power BI Project save support, then restart if necessary.
 2. In Desktop use Home > Refresh. For the exact local endpoint select Database authentication, use the local POSTGRES_USER and POSTGRES_PASSWORD from the ignored .env and choose Connect. Enter credentials only in Desktop. If the endpoint differs, stop and review the connection. To correct credentials use File > Options and settings > Data source settings > Edit Permissions.
