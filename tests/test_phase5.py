@@ -196,7 +196,7 @@ def test_comparison_and_capacity_bounds(db):
     metrics = db.execute("SELECT * FROM compare(100,30)").fetchall()
     assert metrics == [
         ("deadline",3000,2153,D("3089065.17"),D("164206.21"),D("14193.83"),6435),
-        ("largest",3000,3738,D("4946429.78"),D("197882.92"),D("4006.05"),6435),
+        ("largest",3000,3738,D("4946429.78"),D("199729.64"),D("4006.05"),6435),
         ("oldest",3000,3765,D("1588381.87"),D("22530.75"),D("8602.51"),6435),
     ]
 
@@ -238,6 +238,8 @@ def test_conflicting_intake_and_source_drift_roll_back(db, snapshot):
             SELECT claim,occurred,CASE WHEN claim=35 THEN 'different' ELSE reason END AS reason
             FROM {}.denials
         """).format(sql.Identifier(other),sql.Identifier(source)))
+        db.execute(sql.SQL("CREATE VIEW {}.claims AS SELECT * FROM {}.claims").format(
+            sql.Identifier(other), sql.Identifier(source)))
         workflow.install(db, target, report, other)
     assert db.execute("SELECT reasons FROM cases WHERE claim_id=35").fetchone() == (
         'Authorization, Eligibility',)
@@ -263,3 +265,122 @@ def test_simulation_cannot_see_operational_interventions(db, record):
         action(stage,key,START,"lead","team",stage,"separate intervention")
     assert db.execute("SELECT * FROM compare(50,5)").fetchall() == before
     assert db.execute("SELECT claim_id FROM daily_queue(%s,2)", (START,)).fetchone()[0] != key
+
+
+def test_eligibility_against_original_events(db, snapshot):
+    source = sql.Identifier(snapshot[3])
+    rows = db.execute(sql.SQL("""
+        WITH cash AS (
+            SELECT claim, min(posted) FILTER (WHERE amount>0) AS paid,
+                   min(posted) FILTER (WHERE amount<0) AS reversed
+            FROM {s}.payments WHERE posted<=DATE '2025-12-31' GROUP BY claim
+        ), decisions AS (
+            SELECT d.claim, min(d.occurred) AS denied,
+                   min(a.resolved) FILTER (WHERE a.outcome='overturned') AS overturned
+            FROM {s}.denials d LEFT JOIN {s}.appeals a ON a.denial=d.id GROUP BY d.claim
+        )
+        SELECT k.claim_id, k.eligible_on, k.proposed_deadline, k.deadline, k.notice_ref,
+               CASE WHEN c.status='denied' THEN d.denied
+                    WHEN p.reversed IS NOT NULL THEN p.reversed
+                    WHEN p.paid IS NOT NULL THEN p.paid
+                    WHEN c.initial='denied' THEN d.overturned ELSE c.decided END
+        FROM cases k JOIN {s}.claims c ON c.id=k.claim_id
+        LEFT JOIN cash p ON p.claim=c.id LEFT JOIN decisions d ON d.claim=c.id
+    """).format(s=source)).fetchall()
+    assert len(rows) == 9435
+    rejected = set()
+    same_day = 0
+    for key, eligible, proposed, deadline, ref, event in rows:
+        assert eligible == event < START
+        if proposed and proposed < event:
+            rejected.add(key)
+        same_day += proposed == event
+        accepted = proposed is not None and proposed >= event
+        assert deadline == (proposed if accepted else None)
+        assert ref == (f"SYN-NOTICE-{key}" if accepted else None)
+    assert same_day == 13
+    assert rejected == {
+        760, 989, 1139, 3480, 3568, 4393, 4517, 5176, 5947, 6369, 6926,
+        16042, 16644, 16692, 17477, 20129, 23998, 25460, 27309, 28329, 30802,
+        31813, 32717, 33274, 34098, 35829, 39064, 39753, 42134, 47208, 47579,
+    }
+    assert db.execute("""
+        SELECT count(*) FROM worklist_on('2026-01-01')
+        WHERE claim_id=ANY(%s) AND priority=3
+          AND next_action='Obtain dated notice and verify review window'
+    """, (list(rejected),)).fetchone() == (31,)
+    assert dict(db.execute("""
+        SELECT priority,count(*) FROM worklist_on('2026-01-01') GROUP BY priority
+    """).fetchall()) == {1: 1193, 2: 5517, 3: 1762, 4: 963}
+
+
+def test_notice_boundaries_and_missing_evidence(db):
+    assert db.execute("""
+        SELECT valid_deadline(d-1,d), valid_deadline(d,d), valid_deadline(d+1,d),
+               valid_deadline(NULL,d), valid_deadline(d,NULL)
+        FROM (VALUES (DATE '2025-12-31')) AS dates(d)
+    """).fetchone() == (None, START-DAY, START, None, None)
+    assert db.execute("""
+        SELECT claim_id, proposed_deadline, eligible_on FROM deadline_audit
+        WHERE claim_id IN (27309,5947,20129,16042) ORDER BY claim_id
+    """).fetchall() == [
+        (5947, START-5*DAY, START-DAY),
+        (16042, START-7*DAY, START-6*DAY),
+        (20129, START-7*DAY, START-6*DAY),
+        (27309, START-7*DAY, START-3*DAY),
+    ]
+
+
+def test_legacy_upgrade_preserves_history_and_rolls_back(db, snapshot):
+    _, _, report, source = snapshot
+    legacy = "legacy_" + uuid4().hex
+    db.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(legacy)))
+    db.execute(sql.SQL("SET LOCAL search_path TO {}, {}, {}, pg_temp").format(
+        *map(sql.Identifier, (legacy, report, source))))
+    db.execute("CREATE TEMP TABLE baseline ON COMMIT DROP AS SELECT * FROM claim_detail")
+    db.execute((workflow.SQL / "recovery.sql").read_text(encoding="utf8"))
+    db.execute("DROP TABLE pg_temp.baseline, pg_temp.intake")
+    for stage in ("assigned", "reviewed"):
+        workflow.action(db, stage, 6369, START, "lead", "team", stage, "check", target=legacy)
+    receipt = partial(workflow.receipt, db, "payment", 6369, "reviewed", START+DAY,
+                      D("1.00"), "link", target=legacy)
+    assert receipt()
+
+    def history():
+        return (db.execute("SELECT 'cases'::regclass::oid").fetchone(),
+                db.execute("SELECT * FROM actions ORDER BY sequence_id").fetchall(),
+                db.execute("SELECT * FROM receipts").fetchall())
+
+    original = history()
+    with db.transaction(force_rollback=True):
+        db.execute("ALTER TABLE cases DISABLE TRIGGER protect_cases")
+        db.execute("UPDATE cases SET deadline=deadline+1 WHERE claim_id=6369")
+        db.execute("ALTER TABLE cases ENABLE TRIGGER protect_cases")
+        with pytest.raises(psycopg.errors.RaiseException, match="legacy snapshot"):
+            workflow.install(db, legacy, report, source)
+        assert history() == original
+    with db.transaction(force_rollback=True):
+        workflow.install(db, legacy, report, source)
+        assert db.execute("SELECT deadline FROM cases WHERE claim_id=6369").fetchone() == (None,)
+    assert db.execute("SELECT deadline FROM cases WHERE claim_id=6369").fetchone() == (START-3*DAY,)
+    for _ in range(2):
+        workflow.install(db, legacy, report, source)
+        assert history() == original
+        assert not receipt()
+        assert db.execute("""
+            SELECT deadline, owner_name, review_status, linked_cash
+            FROM worklist_on('2026-01-02') WHERE claim_id=6369
+        """).fetchone() == (None, "team", "reviewed", D("1.00"))
+        with pytest.raises(psycopg.errors.RaiseException), db.transaction():
+            db.execute("UPDATE cases SET deadline=NULL WHERE claim_id=6369")
+
+
+def test_largest_cash_delta_is_unconfirmed(db):
+    assert db.execute("""
+        SELECT s.claim_id,s.reviewed_on,s.posted,s.linked_net,s.confirmed_net
+        FROM scenario('largest',100,30) s JOIN deadline_audit USING (claim_id)
+        WHERE disposition='notice before eligibility' AND linked_net>0 ORDER BY s.claim_id
+    """).fetchall() == [
+        (6369, START+7*DAY, START+20*DAY, D("881.60"), None),
+        (47208, START+6*DAY, START+16*DAY, D("965.12"), None),
+    ]

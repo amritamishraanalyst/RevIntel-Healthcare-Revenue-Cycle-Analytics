@@ -16,3 +16,9 @@ FROM phase5.scenario_cash('deadline',100,30);
 
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM phase5.worklist_on('2026-01-01') ORDER BY queue_rank;
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM phase5.compare(100,30);
+
+SELECT disposition, count(*) AS cases,
+       count(*) FILTER (WHERE deadline=eligible_on) AS same_day,
+       count(*) FILTER (WHERE deadline IS NOT NULL AND
+                         (eligible_on IS NULL OR deadline<eligible_on)) AS violations
+FROM phase5.deadline_audit GROUP BY disposition ORDER BY disposition;

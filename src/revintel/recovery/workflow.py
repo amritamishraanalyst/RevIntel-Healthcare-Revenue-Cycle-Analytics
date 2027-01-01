@@ -36,7 +36,7 @@ def install(conn, target="phase5", reporting="phase3", source="phase2_s42_n50000
             *map(sql.Identifier, (target, reporting, source))))
         conn.execute("CREATE TEMP TABLE baseline ON COMMIT DROP AS SELECT * FROM claim_detail")
         controls = reconcile(conn)
-        for name in ("recovery", "worklist", "strategies"):
+        for name in ("recovery", "chronology", "worklist", "strategies"):
             conn.execute((SQL / (name + ".sql")).read_text(encoding="utf8"))
         conn.execute("DROP TABLE pg_temp.baseline, pg_temp.intake")
         conn.execute("SELECT set_config('search_path', %s, true)", (old_path,))

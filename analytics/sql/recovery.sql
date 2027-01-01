@@ -44,15 +44,12 @@ CREATE TABLE IF NOT EXISTS cases (
     CHECK ((deadline IS NULL) = (notice_ref IS NULL))
 );
 
--- Immutable intake. A changed or incomplete delivery must not erase workflow.
+-- Keep the original candidate generator stable. chronology.sql validates the
+-- legacy intake before upgrading and the corrected intake on every install.
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT FROM cases) THEN
         INSERT INTO cases SELECT * FROM pg_temp.intake;
-    END IF;
-    IF EXISTS (SELECT FROM cases c FULL JOIN pg_temp.intake i USING (claim_id)
-               WHERE c.* IS DISTINCT FROM i.*) THEN
-        RAISE EXCEPTION 'Recovery intake differs from snapshot or evidence';
     END IF;
 END $$;
 
