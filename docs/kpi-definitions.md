@@ -64,3 +64,7 @@ The [DAX dictionary](phase4-measures.md) maps the Phase 3 definitions to the cur
 - The positive class is an initial denial. Precision is TP / (TP + FP), recall is TP / (TP + FN), F1 is 2TP / (2TP + FP + FN). Undefined ratios stay NULL. ROC-AUC measures ranking across classes. Average precision integrates precision weighted by recall increments.
 - Brier score averages squared probability errors. Lower is better. Compare predicted and actual rates within each occupied five-point probability band.
 - For K in 5, 10 and 20 select up to K drafts each day by decreasing probability then ascending ID. Pool all days before computing precision and recall. Lift divides precision by prevalence or by equal-capacity rule precision. A hit identifies a denied claim in hindsight. It establishes neither savings nor prevention. See [Phase 6](phase6.md).
+
+## Portfolio controls
+
+The share awaiting first cash is open USD on approved claims with no posting divided by all positive approved balances (73.56%). The January missed-deadline difference is largest-first minus deadline-aware (3,738 minus 2,153). The screening difference compares true positives at equal daily capacity (85 minus 67). Each measure uses its own population and period. See the [case study](case-study.md).

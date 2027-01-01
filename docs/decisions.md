@@ -30,3 +30,5 @@
 | Phase 6 source boundary | Use complete drafts and the initial decision at a label freeze. Exclude immature cohorts, patient IDs, all recovery data and later status. Patient overlaps remain diagnostic. |
 | Capacity and selection | Compare 24 validation configurations with fixed baselines. Use hits at ten daily reviews, Brier and AP in that order. Retain the validation winner even where another method performs better on test. |
 | Local dependencies | Pin scikit-learn 1.7.2 and numerical dependencies. Windows Application Control blocked a compiled 1.10.0 component. Leave protections intact. No additional booster or service is warranted. |
+| Phase 7 audit ownership | Add nullable session PID and start time to the existing attempt ledger. A later bootstrap can recognize a disconnected owner without a timeout that might interrupt live work. Preserve unidentifiable legacy rows. |
+| Portfolio evidence | Publish high-resolution renders from the final unfiltered export with static captions. Keep credentials, career drafts, raw recordings and model outputs local. The isolated audit uses a separate Compose project and port. |

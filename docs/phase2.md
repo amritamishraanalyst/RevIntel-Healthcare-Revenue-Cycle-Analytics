@@ -43,7 +43,7 @@ Missing fields take precedence, then duplicates, missing parents, invalid amount
 
 [Validation SQL](../db/phase2_check.sql) checks effective coverage, price times units, contract rounding, header totals, decision and appeal history, action consistency and signed reversals. Group services, payments and denial history separately. Compare claim controls in both directions with EXCEPT ALL, including unknown amounts and counts. Compare each payment against the frozen pre-fault register as well. Python independently sums the claim controls and compares them with PostgreSQL totals. The generator supplies the controls, so independent SQL and fixed regression values also guard against shared mistakes.
 
-A conflict, unexpected disposition or imbalance rolls back all business data and records the exception class. Fix the source and rerun the same command. Existing accepted batches remain intact. An interrupted process may leave a running attempt. Inspect that attempt and the committed batch before retrying. Audit rows are outside business counts.
+A conflict, unexpected disposition or imbalance rolls back all business data and records the exception class. Fix the source and rerun the same command. Existing accepted batches remain intact. At the next bootstrap in the same schema, the loader refreshes PostgreSQL session statistics and compares each running attempt's PID and backend start time. A vanished owner or reused PID marks the attempt interrupted. A matching session, hidden start time or missing legacy identity leaves the row running for inspection. No age threshold or background cleanup is used. Inspect unresolved attempts and the committed batch before retrying. Audit rows are outside business counts.
 
 ## Measured acceptance, seed 42
 

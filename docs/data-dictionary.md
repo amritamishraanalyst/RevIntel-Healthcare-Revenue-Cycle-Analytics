@@ -58,7 +58,7 @@ erDiagram
 | actions | claim FK, occurred date, kind (review or appeal), one of each per claim |
 | quarantine | One occurrence per rejection, batch FK, optional original id, claim, posted and amount, required reason. Repeated IDs are retained. |
 | batches | Singleton id 1, seed BIGINT, loaded timestamp with time zone. Schema membership attributes all accepted rows to this batch. |
-| attempts | Generated BIGINT id, seed BIGINT, started and optional finished timestamps with time zone, status (running, accepted, failed), optional JSONB details with counts and USD strings or exception class |
+| attempts | Generated BIGINT id, seed BIGINT, started and optional finished timestamps with time zone, status (running, accepted, failed, interrupted), nullable owner_pid and owner_started identify the backend session, optional JSONB details hold counts, USD strings or the failure reason. For interrupted loads finished is the detection time |
 
 ## Phase 3 reporting schema
 
