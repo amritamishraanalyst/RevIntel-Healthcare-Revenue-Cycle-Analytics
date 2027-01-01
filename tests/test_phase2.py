@@ -1,4 +1,5 @@
 """Integration tests run inside isolated rollback-only schemas on PostgreSQL 16."""
+import time
 from collections import Counter
 from datetime import timedelta
 from decimal import Decimal as D
@@ -157,3 +158,33 @@ def test_fractional_cents_never_rounded_into_cash(warehouse):
     result = ingest(conn, delivery, schema)
     assert result["excluded"] == "251.005"
     assert D(result["difference"]) == 0
+
+
+def test_interrupted_owner_reconciliation(warehouse):
+    conn, schema = warehouse
+    delivery = generate(42, 200)
+    expected = ingest(conn, delivery, schema)
+    with connect() as worker:
+        pid, started = worker.execute("""
+            SELECT pid,backend_start FROM pg_stat_activity WHERE pid=pg_backend_pid()
+        """).fetchone()
+        conn.execute("""
+            INSERT INTO attempts(seed,owner_pid,owner_started)
+            VALUES (42,%s,%s), (42,%s,%s), (42,NULL,NULL)
+        """, (pid, started, pid, started-timedelta(days=1)))
+        assert ingest(conn, delivery, schema) == expected
+        assert conn.execute("SELECT status FROM attempts ORDER BY id").fetchall() == [
+            ("accepted",), ("running",), ("interrupted",), ("running",), ("accepted",)]
+    # PostgreSQL may still be closing the backend immediately after client close.
+    for _ in range(100):
+        conn.execute("SELECT pg_stat_clear_snapshot()")
+        if not conn.execute("SELECT 1 FROM pg_stat_activity WHERE pid=%s", (pid,)).fetchone():
+            break
+        time.sleep(.02)
+    assert ingest(conn, delivery, schema) == expected
+    assert conn.execute("""
+        SELECT status,finished IS NULL FROM attempts ORDER BY id
+    """).fetchall() == [
+        ("accepted", False), ("interrupted", False), ("interrupted", False),
+        ("running", True), ("accepted", False), ("accepted", False)]
+    assert conn.execute("SELECT count(*) FROM batches").fetchone() == (1,)

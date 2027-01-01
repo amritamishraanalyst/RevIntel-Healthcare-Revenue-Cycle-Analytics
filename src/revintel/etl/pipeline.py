@@ -124,8 +124,26 @@ def ingest(conn, delivery, schema="phase2"):
         conn.execute(sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(namespace))
         conn.execute(path)
         conn.execute(statement("phase2.sql"))
-        attempt = conn.execute("INSERT INTO attempts(seed) VALUES(%s) RETURNING id",
-                               (delivery.seed,)).fetchone()[0]
+        # A loader can disconnect between the audit commit and the business commit.
+        # A reused PID is not the same session. Keep unverifiable legacy rows open.
+        conn.execute("SELECT pg_stat_clear_snapshot()")
+        conn.execute("""
+            UPDATE attempts a
+            SET status='interrupted', finished=clock_timestamp(),
+                details=jsonb_build_object('reason','owner session ended')
+            WHERE a.status='running' AND a.finished IS NULL
+              AND a.owner_pid IS NOT NULL AND a.owner_started IS NOT NULL
+              AND NOT EXISTS (
+                  SELECT FROM pg_catalog.pg_stat_activity s
+                  WHERE s.pid=a.owner_pid
+                    AND (s.backend_start IS NULL OR s.backend_start=a.owner_started)
+              )
+        """)
+        attempt = conn.execute("""
+            INSERT INTO attempts(seed,owner_pid,owner_started)
+            SELECT %s,pid,backend_start FROM pg_catalog.pg_stat_activity
+            WHERE pid=pg_backend_pid() RETURNING id
+        """, (delivery.seed,)).fetchone()[0]
     audit = sql.SQL("UPDATE {}.attempts SET status=%s, details=%s, finished=clock_timestamp() "
                     "WHERE id=%s").format(namespace)
     try:

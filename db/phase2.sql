@@ -4,6 +4,9 @@ CREATE TABLE IF NOT EXISTS attempts (
     seed bigint NOT NULL, started timestamptz NOT NULL DEFAULT clock_timestamp(),
     finished timestamptz, status text NOT NULL DEFAULT 'running', details jsonb
 );
+-- Nullable for attempts made before session ownership was recorded.
+ALTER TABLE attempts ADD COLUMN IF NOT EXISTS owner_pid integer,
+                     ADD COLUMN IF NOT EXISTS owner_started timestamptz;
 CREATE TABLE IF NOT EXISTS batches (
     id int PRIMARY KEY CHECK (id = 1), seed bigint NOT NULL, loaded timestamptz DEFAULT now()
 );
