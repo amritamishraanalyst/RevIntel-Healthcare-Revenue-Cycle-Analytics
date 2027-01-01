@@ -62,7 +62,7 @@ Open [RevIntel.pbip](dashboards/powerbi/RevIntel.pbip) in Power BI Desktop after
 
 ## Phase 5 recovery management
 
-After the Phase 3 setup, create the isolated case inventory and run the synthetic comparison. No Power BI changes are required.
+After the Phase 3 setup, create or upgrade the isolated case inventory in place and run the synthetic comparison. No Power BI changes are required.
 
 ```powershell
 .\.venv\Scripts\python -m scripts.phase5 install
@@ -71,7 +71,7 @@ After the Phase 3 setup, create the isolated case inventory and run the syntheti
 .\.venv\Scripts\python -m scripts.phase5 compare --capacity 100 --days 30
 ```
 
-The [recovery guide and comparison](docs/phase5.md) describe case updates, evidence and performance. The demo rolls back. Simulated linked cash is a scenario output, separate from the original net payments.
+The [recovery guide and comparison](docs/phase5.md) describe case updates, evidence and performance. The demo rolls back. See the [Phase 6 readiness assessment](docs/phase6-readiness.md) for the proposed next step. Simulated linked cash is a scenario output, separate from the original net payments.
 
 ## Repository guide
 

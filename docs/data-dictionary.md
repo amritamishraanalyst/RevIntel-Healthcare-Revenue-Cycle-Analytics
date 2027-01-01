@@ -92,6 +92,7 @@ All relations below live in phase5. The intake is one fixed source version. Sepa
 | Object and grain | Fields and interpretation |
 |---|---|
 | cases, one row per eligible December claim | claim_id, payer, department, submitted, cutoff, initial, status, balance_class, denied_on, reasons, filed, resolved, outcome and original outstanding or estimate. exposure is the applicable amount. deadline and notice_ref identify a synthetic notice. potential and settlement_ref describe documented synthetic final variance. |
+| deadline_audit, one row per case | cases.eligible_on is the qualifying date. proposed_deadline retains the submission-screened candidate. deadline and notice_ref survive only for valid candidates. disposition explains acceptance, missing evidence or early notice. |
 | adjudications, dated case events | claim_id, event_date, event and detail. Denial reasons are grouped before joining. The cutoff observation does not assert a historical approval date. |
 | actions, one row per event_id | claim_id, happened, sequence_id for same-day order, recorded timestamp, actor, owner_name, stage and note. The reviewed event is the intervention key. |
 | receipts and signed_outcomes, one row per payment_id | claim_id plus intervention references one review. posted is the effective date, amount is signed, link_ref is required and confirmation_ref optional. reverses references a full original receipt. confirmed follows confirmation through reversal. |

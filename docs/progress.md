@@ -113,3 +113,10 @@ Phase 4 fast-forwarded main from cf669fa to 4a40668ed58d6dddf977857208ea4220276e
 | Integrated tests | PASS | 89 passed including 16 Phase 5 cases. Explicit tests directory run took 46.76 s. Default discovery passed in 43.60 s after retiring a duplicate ignored local scratch test. |
 
 Review corrected schema search path leakage, same-day capacity accounting and out-of-order replacement receipts. The operational demo rolled back. No generated data was added to Git. Six of eight phases have passed acceptance through Phase 5. Phase 5 merge and Phase 6 require fresh approval.
+
+## Phase 5.1 acceptance
+
+- PASS. At 26f4c3b the 89-test suite passed despite 31 deadlines before eligibility. The corrected installation and replay have zero violations. All 93 tests passed in 58.05 seconds, including 20 recovery tests. A populated legacy fixture retained its case table, actions, owner and receipt through rollback, upgrade and replay. Conflicting legacy evidence failed closed.
+- PASS. Source controls remain 50,000 claims, 9,435 cases, 3,424 current denials, 6,011 approved open balances, $1,627,203.91 outstanding, $3,990,366.44 estimated denials and $36,362,335.10 net receipts. Supported potential remains $142,296.36 across 2,204 cases.
+- PASS. Second review checked source chronology independently at claim grain, duplicate and transition guards, cutoff isolation, common response draws, SQL timing, migration safety and configuration hygiene. Independent Python matched all 28,305 corrected scenario rows. See [results and limitations](phase5.md). No Phase 2-4 changes.
+- [Read-only Phase 6 assessment](phase6-readiness.md) complete. Await approval for the Phase 5 fast-forward, new branch and modeling work.

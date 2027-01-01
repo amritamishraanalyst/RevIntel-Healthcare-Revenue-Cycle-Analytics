@@ -26,3 +26,4 @@
 | Phase 5 fixed intake | Freeze the validated December cohort and synthetic evidence in a separate schema. A conflicting replay fails. No updates to source claims or BI. |
 | First review and audit | Append dated owner, review and closure events. Record signed receipts only with explicit intervention links. A single first review per case simplifies attribution but excludes repeated disputes. |
 | Capacity comparison | Use a fixed January cohort and identical response streams across strategies. Deadline-aware favors actionable dates before missing and expired notices. Compare this ordering with oldest and largest, without using modeled payment outcomes in scheduling. |
+| Phase 5.1 deadline evidence | Keep the v1 proposal for audit. Reject early dates instead of moving them. An in-place transactional upgrade requires a brief exclusive lock and preserves intervention and payment IDs. |

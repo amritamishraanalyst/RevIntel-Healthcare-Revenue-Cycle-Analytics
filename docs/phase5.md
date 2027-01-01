@@ -44,10 +44,25 @@ The supported writer locks the case, compares the complete payload for a reused 
 
 The [intake SQL](../analytics/sql/recovery.sql) retains denial dates and distinct reasons, appeal filing and resolution where observed, and the cutoff decision. It adds a versioned synthetic notice and final remittance stream known at cutoff. No contractual timing comes from age. The reproducible draw is the first byte of the MD5 digest of `revintel-v1/stream/claim_id`. Each stream uses a separate label.
 
-- For a notice draw of at least 48, the synthetic review deadline is cutoff plus (draw modulo 52) minus six days. Discard dates before submission. Missing notices remain NULL.
+- For a notice draw of at least 48, the proposed synthetic review deadline is cutoff plus (draw modulo 52) minus six days. Discard dates before submission. Apply the event check below. Missing notices remain NULL.
 - Only partial balances with remittance draw below 128 have a supported amount. It is 50 through 100 percent of the gap, using 50 plus draw modulo 51, rounded to cents. All other potential amounts stay NULL.
-- At January 1, 1,193 cases are due today through day seven inclusive. Then come 5,517 later deadlines, 1,731 missing notices and 994 already expired deadlines. Every group orders by exposure descending and numeric claim ID ascending. Known actionable windows take precedence. Missing dates need verification before assuming expiration. Expired cases remain visible. Lower groups can be starved at low capacity.
+- At January 1, 1,193 cases are due today through day seven inclusive. Then come 5,517 later deadlines, 1,762 unknown deadlines and 963 already expired deadlines. Every group orders by exposure descending and numeric claim ID ascending. Known actionable windows take precedence. Missing dates need verification before assuming expiration. Expired cases remain visible. Lower groups can be starved at low capacity.
 - Review value is the frozen outstanding balance or the denial estimate, counted once per reviewed claim. Potential and confirmed amounts are separate measures. The original source never acquires simulated cash.
+
+## Phase 5.1 eligibility and migration
+
+The original generator checked submission alone. The [chronology check](../analytics/sql/chronology.sql) uses the earliest observed event for the category at December 31. It requires an event from submission through cutoff inclusive. Earlier proposals lose both operational deadline and notice reference. Missing events or proposals also yield NULL and route open cases to notice verification. Same-day notices are valid at day precision. No date is shifted.
+
+| Category | First qualifying evidence | Cases | Early proposals | Example in December 2025 (proposal / event) |
+|---|---|---:|---:|---|
+| Current denial | Earliest denial decision across reasons, even if later upheld | 3,424 | 1 | 27309, Dec 25 / 29 |
+| Awaiting payment | Initial approval or the resolution overturning an initial denial | 1,459 | 21 | 16042, Dec 25 / 26 (overturn) |
+| Partial | First positive posting on a claim still partially paid at cutoff | 4,369 | 8 | 5947, Dec 27 / 31 |
+| Reversal balance | First negative posting on a claim with reversal history and a positive open balance | 183 | 1 | 20129, Dec 25 / 26 |
+
+These dates establish the earliest signal for the snapshot category. They cannot establish a final shortfall, an episode after each replacement payment, a contractual filing window or when a notice actually arrived. The source validates payment timing against approval. No January action or simulated response can establish December eligibility.
+
+Run the normal install during a quiet period. It takes an exclusive case lock, compares legacy rows against the unchanged generator, adds the eligibility and proposal columns once and updates evidence in place. Only the case update guard is suspended for this update and restored within the transaction. Foreign keys and both operational ledgers remain intact. A constraint checks the derived deadline. Replay compares the entire corrected intake. Conflicts roll back the transaction. Use phase5.deadline_audit to distinguish 7,673 accepted proposals (13 same-day), 1,731 absent notices and 31 rejected dates. All cases have a qualifying event.
 
 ## Strategy comparison
 
@@ -61,9 +76,11 @@ The [simulation](../analytics/sql/strategies.sql) assigns one intervention per s
 |---|---:|---:|---:|---:|---:|---:|
 | Deadline-aware | 3,000 | 2,153 | $3,089,065.17 | $164,206.21 | $14,193.83 | 6,435 |
 | Oldest | 3,000 | 3,765 | $1,588,381.87 | $22,530.75 | $8,602.51 | 6,435 |
-| Largest | 3,000 | 3,738 | $4,946,429.78 | $197,882.92 | $4,006.05 | 6,435 |
+| Largest | 3,000 | 3,738 | $4,946,429.78 | $199,729.64 | $4,006.05 | 6,435 |
 
-Deadline-aware missed 1,585 fewer deadlines than largest. Largest produced $33,676.71 more simulated linked cash. The response assumptions favor timely reviews and exclude denial cash. The results measure this scenario only. They cannot establish incremental recovery or predict real payer behavior.
+Compared with commit 26f4c3b, all 31 rejected dates moved from expired to unknown. None was due in January. Review dates, misses and confirmed totals stayed constant across the three arms. Only largest-first linked net changed, from $197,882.92 to $199,729.64 (+$1,846.72). The unchanged response rule permits undated reviews. Claim 47208 added $965.12 on January 17 and 6369 added $881.60 on January 21. Neither had confirmation. The simulation assumes an unknown window can still produce a response, while operators must verify it.
+
+Deadline-aware missed 1,585 fewer deadlines than largest. Largest produced $35,523.43 more simulated linked cash. The response assumptions favor timely reviews and exclude denial cash. The results measure this scenario only. They cannot establish incremental recovery or predict real payer behavior.
 
 ## Examples and verification
 
@@ -73,4 +90,4 @@ Deadline-aware missed 1,585 fewer deadlines than largest. Largest produced $33,6
 
 PostgreSQL and an independent Python calculation from Phase 3 matched selection dates, missed flags, reviewed amounts, signed linked cash and confirmation totals across all 28,305 arm-case rows. The deadline scenario reconciled 475 distinct signed posting IDs. The persistent operational ledger remained empty during acceptance.
 
-On local PostgreSQL 16, three warm EXPLAIN ANALYZE runs on all 9,435 cases returned 35.216, 35.528 and 32.577 ms. The daily 100-row queue took 32.266, 30.624 and 32.056 ms. The three-arm comparison took 859.659, 833.174 and 884.187 ms. These are server execution times with empty operational history, excluding transport, UI and concurrency. Reproduce with [review queries](../analytics/sql/recovery_review.sql).
+On local PostgreSQL 16, three warm EXPLAIN ANALYZE runs on all 9,435 cases returned 42.560, 39.631 and 36.047 ms. The daily 100-row queue took 31.791, 34.542 and 38.162 ms. The three-arm comparison took 1,138.992, 1,280.435 and 1,060.567 ms. These are server execution times with empty operational history, measured while the regression suite ran, excluding transport and UI. Reproduce with [review queries](../analytics/sql/recovery_review.sql).
