@@ -49,3 +49,11 @@ Each financial measure starts at one claim. Scorecard groups are hospital, payer
 ## Phase 4 implementation
 
 The [DAX dictionary](phase4-measures.md) maps the Phase 3 definitions to the current filter context. Review claims include currently denied claims and approved claims with a positive payer balance. Each ID is counted once. Review dollars excludes denied estimates. Live DAX reconciliation passed for the default snapshot. See the [validation ledger](phase4-1.md).
+
+## Phase 5 measures
+
+- Opening backlog is the distinct union of 3,424 current denials and 6,011 positive approved balances. Review amount equals one frozen exposure per first intervention. This mixes estimates and balances for workload comparison only.
+- Outstanding and denied estimates remain separate snapshot facts. Supported potential is the synthetic final variance for 2,204 partial cases ($142,296.36). It is a subset of outstanding. Unsupported values remain NULL.
+- Linked cash sums only signed receipts carrying an explicit review link. Confirmed recovery is the subset with settlement support and confirmation, net of linked reversals. No evidence yields NULL. A fully reversed receipt yields zero. Neither adds to the original Phase 3 receipts.
+- Unreviewed backlog counts open and assigned cases. Missed deadlines count notices due in the window where first review was absent or late. A review on the due date is timely. Missing and previously expired deadlines are separate. Daily slots equal capacity less first reviews that day, floored at zero.
+- Compare each arm separately using the [simulation rules](phase5.md). Neither dollars reviewed nor synthetic confirmation establishes causal impact.

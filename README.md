@@ -60,6 +60,19 @@ In DBeaver refresh the phase3 schema and run [explore.sql](analytics/sql/explore
 
 Open [RevIntel.pbip](dashboards/powerbi/RevIntel.pbip) in Power BI Desktop after Phase 3 setup. The project uses the default seed-42 PostgreSQL snapshot. See the [model, refresh and acceptance notes](docs/phase4.md) and [measure dictionary](docs/phase4-measures.md). Two refreshes and live DAX reconciliation passed. See the [Phase 4.1 acceptance ledger](docs/phase4-1.md) for interaction, performance and export results.
 
+## Phase 5 recovery management
+
+After the Phase 3 setup, create the isolated case inventory and run the synthetic comparison. No Power BI changes are required.
+
+```powershell
+.\.venv\Scripts\python -m scripts.phase5 install
+.\.venv\Scripts\python -m scripts.phase5 queue --date 2026-01-01 --capacity 10
+.\.venv\Scripts\python -m scripts.phase5 demo
+.\.venv\Scripts\python -m scripts.phase5 compare --capacity 100 --days 30
+```
+
+The [recovery guide and comparison](docs/phase5.md) describe case updates, evidence and performance. The demo rolls back. Simulated linked cash is a scenario output, separate from the original net payments.
+
 ## Repository guide
 
 | Location | Responsibility |
@@ -67,8 +80,8 @@ Open [RevIntel.pbip](dashboards/powerbi/RevIntel.pbip) in Power BI Desktop after
 | scripts, tests | Local setup and executable verification |
 | config, db | Non-secret configuration space, schema DDL, routing and acceptance queries |
 | data/{raw,processed,quarantine} | Local data stages; payloads stay out of Git |
-| src/revintel | Synthetic generator and bulk ETL, with reserved directories for future work |
-| analytics/sql | Phase 3 claim, summary, trend and validation queries |
+| src/revintel | Synthetic generator, bulk ETL and auditable recovery workflow |
+| analytics/sql | Phase 3 reporting and Phase 5 worklist, evidence and strategy queries |
 | dashboards/powerbi | Local Power BI project, DAX and PostgreSQL controls |
 | notebooks | Reserved for later work |
 | docs | [Business scope and architecture](docs/project-overview.md), [verified progress](docs/progress.md), [decisions](docs/decisions.md), [improvements](docs/improvements.md), [data dictionary](docs/data-dictionary.md) and [KPIs](docs/kpi-definitions.md) |

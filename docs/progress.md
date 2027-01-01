@@ -98,3 +98,18 @@ The five-page [Power BI project](phase4.md) adds a claim-centered import model a
 Two refreshes were verified. After the controlled refresh, 16 query sets agreed with PostgreSQL or the specified blank rules and two additional queries verified display and detail context. The [acceptance ledger](phase4-1.md) records the 96 payer-month groups, overlapping reasons, dashboard interactions, performance trace and visual review.
 
 The fourth revised export passed on every page. The user confirmed the remaining Desktop checks including claim 8, Back, Clear slicers and Tab. Five of eight roadmap phases have passed acceptance through Phase 4. Phase 4 remains on its feature branch. Merge and Phase 5 require separate approval.
+
+## Phase 5 acceptance
+
+Phase 4 fast-forwarded main from cf669fa to 4a40668ed58d6dddf977857208ea4220276edee5. GitHub matched. All 73 tests passed before (31.24 s) and after (30.36 s) the merge. The dashboard files are unchanged in Phase 5.
+
+| Check | Result | Evidence |
+|---|---|---|
+| December source | PASS | 50,000 claims, $36,362,335.10 net, 9,435 distinct cases. 3,424 denials with $3,990,366.44 estimated and 6,011 approved balances totaling $1,627,203.91. |
+| Balance components | PASS | Awaiting $1,196,934.37, partial $394,949.64 and reversal history $35,319.90. |
+| March regression | PASS | C03 before C01, intact $1,000 gap, two balanced claims and C04 pending. |
+| Workflow and integrity | PASS | Real PostgreSQL replay, source drift, stage, ownership, signed evidence, capacity, deadline boundaries, timing and rollback checks. |
+| Strategy and performance | PASS | [Comparison and measured benchmark](phase5.md). Independent calculation matched all 28,305 scenario rows. |
+| Integrated tests | PASS | 89 passed including 16 Phase 5 cases. Explicit tests directory run took 46.76 s. Default discovery passed in 43.60 s after retiring a duplicate ignored local scratch test. |
+
+Review corrected schema search path leakage, same-day capacity accounting and out-of-order replacement receipts. The operational demo rolled back. No generated data was added to Git. Six of eight phases have passed acceptance through Phase 5. Phase 5 merge and Phase 6 require fresh approval.

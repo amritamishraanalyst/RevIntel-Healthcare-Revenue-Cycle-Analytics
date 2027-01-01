@@ -84,3 +84,19 @@ For downstream imports use claim_detail as the claim fact and posted_cash as a s
 See the [model diagram and grains](phase4.md) and [measure dictionary](phase4-measures.md). The model uses claim and event identifiers. It imports no patient identifiers and no rolled-up scorecard scopes.
 
 Submitted and Posted each add Month start, a date calculated as the first day of the corresponding month for continuous visual axes. Day remains the relationship key. Month remains the text slicer and acceptance key.
+
+## Phase 5 schema
+
+All relations below live in phase5. The intake is one fixed source version. Separate claim facts from events in any future BI model.
+
+| Object and grain | Fields and interpretation |
+|---|---|
+| cases, one row per eligible December claim | claim_id, payer, department, submitted, cutoff, initial, status, balance_class, denied_on, reasons, filed, resolved, outcome and original outstanding or estimate. exposure is the applicable amount. deadline and notice_ref identify a synthetic notice. potential and settlement_ref describe documented synthetic final variance. |
+| adjudications, dated case events | claim_id, event_date, event and detail. Denial reasons are grouped before joining. The cutoff observation does not assert a historical approval date. |
+| actions, one row per event_id | claim_id, happened, sequence_id for same-day order, recorded timestamp, actor, owner_name, stage and note. The reviewed event is the intervention key. |
+| receipts and signed_outcomes, one row per payment_id | claim_id plus intervention references one review. posted is the effective date, amount is signed, link_ref is required and confirmation_ref optional. reverses references a full original receipt. confirmed follows confirmation through reversal. |
+| worklist_on(date), worklist and daily_queue(date,capacity) | One row per case. worklist uses the database date. age_days starts at submission. queue_rank is NULL outside first review. priority, explanation, reason and next_action explain the route. owner_name, review_status, reviewed_amount, linked_cash and confirmed_recovery reflect effective dates. daily_queue limits the ranked subset. |
+| recovery_control | Aggregates by workflow status and financial category. Never append this to claim facts. |
+| schedule, scenario, scenario_cash, compare | First-review dates, all cases with dated modeled outcomes, signed evidence events and policy-level metrics respectively. Keep each policy, capacity and horizon isolated. Join scenario events by intervention only within a single run. |
+
+See [example queries](../analytics/sql/recovery_review.sql) and the [workflow](phase5.md).

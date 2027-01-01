@@ -29,14 +29,17 @@ flowchart LR
   F1 --> E[Power BI Import]
   P --> E
   D -. independent controls .-> E
-  D --> F[Recovery worklist]
-  F --> G[Linked actions and cash outcomes]
+  F1 --> K[Phase 5 frozen cases]
+  N[Synthetic notices and settlements] --> K
+  K --> F[Daily recovery queue]
+  F --> G[Action history and signed linked cash]
+  K --> S5[Independent equal-capacity simulations]
   C --> H[Historical submission-time features]
   H --> I[Denial risk scores]
   I --> E
 ```
 
-Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). The five-page [Power BI report](phase4.md) passed [Phase 4.1 validation](phase4-1.md). Recovery prioritization and modeling remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). The five-page [Power BI report](phase4.md) passed [Phase 4.1 validation](phase4-1.md). The [recovery worklist](phase5.md) uses dated evidence and deterministic rules. Predictive modeling remains planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
 
 ## Authoritative phase gates
 

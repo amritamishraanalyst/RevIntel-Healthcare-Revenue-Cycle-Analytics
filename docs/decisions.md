@@ -23,3 +23,6 @@
 | Claim-centered filtering | Filter child events from claim IDs and use explicit distinct ID sets for reason exposure. Separate submission, posting and filing dates avoid ambiguous paths. The extra calendars require clearly labeled slicers. |
 | Phase 4.1 presentation | Retain fixed decimal source measures. Use explicit US text labels where Desktop regional grouping differs. Keep numeric rank for ordering and continuous calendar dates for trend axes. Validate display and query cost in Desktop. |
 | Native page controls | Replace custom bookmark resets with ClearAllSlicers for the three local dropdowns. Use a separate Back action on Recovery for returning from claim drill-through. |
+| Phase 5 fixed intake | Freeze the validated December cohort and synthetic evidence in a separate schema. A conflicting replay fails. No updates to source claims or BI. |
+| First review and audit | Append dated owner, review and closure events. Record signed receipts only with explicit intervention links. A single first review per case simplifies attribution but excludes repeated disputes. |
+| Capacity comparison | Use a fixed January cohort and identical response streams across strategies. Deadline-aware favors actionable dates before missing and expired notices. Compare this ordering with oldest and largest, without using modeled payment outcomes in scheduling. |
