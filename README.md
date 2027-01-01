@@ -1,6 +1,6 @@
 # RevIntel — Healthcare Revenue Cycle Analytics
 
-RevIntel is a synthetic-data portfolio project for one fictional US hospital. Its central question is **which claim needs review next, why, and how many dollars are at stake?** Phase 1 loads and verifies a five-claim acceptance snapshot. It is not a production dataset, dashboard or trained model.
+RevIntel is a synthetic-data portfolio project for one fictional US hospital. Its central question is **which claim needs review next, why, and how many dollars are at stake?** A five-claim fixture validates reconciliation. The Power BI report covers 50,000 synthetic submissions through December 31, 2025.
 
 ## Start on Windows
 
@@ -56,6 +56,10 @@ Get-Content analytics/sql/explore.sql | docker compose exec -T db psql -v ON_ERR
 
 In DBeaver refresh the phase3 schema and run [explore.sql](analytics/sql/explore.sql). Start with the executive view. Use claim_detail for drill-through. The cutoff is December 31, 2025. The installer reads phase2_s42_n50000 and creates reporting views in one transaction. Tests create their own rollback-only data. See [synthetic findings](docs/phase3-findings.md), [metrics](docs/kpi-definitions.md) and [validation](docs/progress.md). The $1,627,203.91 outstanding balance includes claims awaiting first payment.
 
+## Phase 4 Power BI dashboard
+
+Open [RevIntel.pbip](dashboards/powerbi/RevIntel.pbip) in Power BI Desktop after Phase 3 setup. The project uses the default seed-42 PostgreSQL snapshot. See the [model, refresh and acceptance notes](docs/phase4.md) and [measure dictionary](docs/phase4-measures.md). Two refreshes and live DAX reconciliation passed. See the [Phase 4.1 acceptance ledger](docs/phase4-1.md) for interaction, performance and export results.
+
 ## Repository guide
 
 | Location | Responsibility |
@@ -65,7 +69,8 @@ In DBeaver refresh the phase3 schema and run [explore.sql](analytics/sql/explore
 | data/{raw,processed,quarantine} | Local data stages; payloads stay out of Git |
 | src/revintel | Synthetic generator and bulk ETL, with reserved directories for future work |
 | analytics/sql | Phase 3 claim, summary, trend and validation queries |
-| dashboards/powerbi, notebooks | Reserved for later work |
+| dashboards/powerbi | Local Power BI project, DAX and PostgreSQL controls |
+| notebooks | Reserved for later work |
 | docs | [Business scope and architecture](docs/project-overview.md), [verified progress](docs/progress.md), [decisions](docs/decisions.md), [improvements](docs/improvements.md), [data dictionary](docs/data-dictionary.md) and [KPIs](docs/kpi-definitions.md) |
 
 See [agent handoff rules](AGENTS.md) before continuing. Reserved directories do not represent implemented features.

@@ -26,7 +26,9 @@ flowchart LR
   F1 --> D[Executive, aging, reasons, appeals and performance]
   F1 --> T[Submission and posting trends]
   P --> T
-  D --> E[Power BI]
+  F1 --> E[Power BI Import]
+  P --> E
+  D -. independent controls .-> E
   D --> F[Recovery worklist]
   F --> G[Linked actions and cash outcomes]
   C --> H[Historical submission-time features]
@@ -34,7 +36,7 @@ flowchart LR
   I --> E
 ```
 
-Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). Power BI, recovery and modeling remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). The five-page [Power BI report](phase4.md) passed [Phase 4.1 validation](phase4-1.md). Recovery prioritization and modeling remain planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
 
 ## Authoritative phase gates
 

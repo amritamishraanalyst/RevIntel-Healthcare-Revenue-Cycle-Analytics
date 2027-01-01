@@ -19,3 +19,7 @@
 | Separate association and cash grains | Group cash and appeal history before joining claims. Show reasons separately because a decision can have two reasons. Keep posting and submission trends distinct. |
 | Conservative payer balance classification | Separate no postings, reversal history and other partial balances. No inferred deadline, leakage or recovered revenue. |
 | Ordinary views and shared scorecard | Reuse grouped formulas across reports. Scans cost time but avoid stale summaries. A local memory experiment removed temporary writes without reducing executive runtime. |
+| Phase 4 Import project | PBIP, TMDL and enhanced report JSON keep definitions reviewable. Desktop handles local credentials and refresh. Keep caches and PBIX files out of Git. |
+| Claim-centered filtering | Filter child events from claim IDs and use explicit distinct ID sets for reason exposure. Separate submission, posting and filing dates avoid ambiguous paths. The extra calendars require clearly labeled slicers. |
+| Phase 4.1 presentation | Retain fixed decimal source measures. Use explicit US text labels where Desktop regional grouping differs. Keep numeric rank for ordering and continuous calendar dates for trend axes. Validate display and query cost in Desktop. |
+| Native page controls | Replace custom bookmark resets with ClearAllSlicers for the three local dropdowns. Use a separate Back action on Recovery for returning from claim drill-through. |

@@ -45,3 +45,7 @@ Each financial measure starts at one claim. Scorecard groups are hospital, payer
 | period, min_followup_days, cohort_net | Group submissions by calendar month or quarter. Minimum cutoff minus submitted in days and all net cash to cutoff for those submissions. Compare cohorts with similar observation time. |
 | posted_net, posted_change, posted_yoy, rolling_three_net | Group signed payments by posting month or quarter. Subtract prior period or same period a year earlier (12 or 4 rows). Mean over current and two preceding complete calendar rows. Missing prior history yields NULL. Empty posting periods contribute zero. |
 | volume_change, denial_rate_change | Current minus prior monthly or quarterly submissions and initial denial fractions respectively. Multiply rate difference by 100 for percentage points. No comparison when prior rate is undefined. |
+
+## Phase 4 implementation
+
+The [DAX dictionary](phase4-measures.md) maps the Phase 3 definitions to the current filter context. Review claims include currently denied claims and approved claims with a positive payer balance. Each ID is counted once. Review dollars excludes denied estimates. Live DAX reconciliation passed for the default snapshot. See the [validation ledger](phase4-1.md).

@@ -88,3 +88,13 @@ Phase 3 engineering gates passed on phase-3/sql-business-analytics. Four of eigh
 Local PostgreSQL 16 EXPLAIN (ANALYZE, BUFFERS) for SELECT * from each view measured executive 541.061 ms, performance 479.351 ms, trends 279.147 ms, denial_patterns 90.150 ms and ar_aging 98.594 ms. Executive and performance wrote 807 temporary blocks each. An earlier transaction-local 32 MB work_mem trial reduced those writes to zero but changed executive from 491.767 to 594.171 ms and performance from 478.854 to 504.020 ms. No persistent tuning applied. Individual observations are not latency guarantees.
 
 Next action is approval to merge Phase 3. No Phase 4 work started.
+
+## Phase 4 and 4.1 acceptance
+
+Phase 3 merged by fast-forward on main to cf669fa76a630993fc2929bb5a5f7eacdfd21114. All ten views were queried and 61 tests passed before and after the merge.
+
+The five-page [Power BI project](phase4.md) adds a claim-centered import model and separate posting and submission calendars. Desktop validation identified case-insensitive field collisions, missing button text, regional number formatting, truncated reason names, rounded small balances and a reset issue. The final build uses separate source field names, explicit US display labels, continuous month axes, native Clear slicers and a Back action on Recovery.
+
+Two refreshes were verified. After the controlled refresh, 16 query sets agreed with PostgreSQL or the specified blank rules and two additional queries verified display and detail context. The [acceptance ledger](phase4-1.md) records the 96 payer-month groups, overlapping reasons, dashboard interactions, performance trace and visual review.
+
+The fourth revised export passed on every page. The user confirmed the remaining Desktop checks including claim 8, Back, Clear slicers and Tab. Five of eight roadmap phases have passed acceptance through Phase 4. Phase 4 remains on its feature branch. Merge and Phase 5 require separate approval.

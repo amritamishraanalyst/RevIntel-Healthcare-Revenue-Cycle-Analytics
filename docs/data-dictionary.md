@@ -78,3 +78,9 @@ The installer binds ordinary views to the default Phase 2 schema. Dates are DATE
 | trends | unit and period | Calendar month or quarter with distinct cohort and posting measures |
 
 For downstream imports use claim_detail as the claim fact and posted_cash as a separate transaction fact. Keep cohort dates and posting dates distinct. Use single-direction filters on shared dimensions. Never flatten claim dollars onto transaction or reason rows. Recompute ratios from underlying counts when filtering. Summary views are independent check totals, not additional facts to append.
+
+## Phase 4 local candidate
+
+See the [model diagram and grains](phase4.md) and [measure dictionary](phase4-measures.md). The model uses claim and event identifiers. It imports no patient identifiers and no rolled-up scorecard scopes.
+
+Submitted and Posted each add Month start, a date calculated as the first day of the corresponding month for continuous visual axes. Day remains the relationship key. Month remains the text slicer and acceptance key.
