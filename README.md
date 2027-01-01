@@ -71,7 +71,11 @@ After the Phase 3 setup, create or upgrade the isolated case inventory in place 
 .\.venv\Scripts\python -m scripts.phase5 compare --capacity 100 --days 30
 ```
 
-The [recovery guide and comparison](docs/phase5.md) describe case updates, evidence and performance. The demo rolls back. See the [Phase 6 readiness assessment](docs/phase6-readiness.md) for the proposed next step. Simulated linked cash is a scenario output, separate from the original net payments.
+The [recovery guide and comparison](docs/phase5.md) describe case updates, evidence and performance. The demo rolls back. Simulated linked cash is a scenario output, separate from the original net payments.
+
+## Phase 6 denial prediction
+
+After loading the default Phase 2 snapshot, run `python -m scripts.phase6` and `python -m scripts.phase6_audit` inside the project environment. Read the [validation, held-out results and limitations](docs/phase6.md). At ten daily reviews, both learned models identified 85 of 434 initial denials versus 67 for the high-charge rule. These are synthetic pre-submission review results.
 
 ## Repository guide
 
@@ -80,7 +84,7 @@ The [recovery guide and comparison](docs/phase5.md) describe case updates, evide
 | scripts, tests | Local setup and executable verification |
 | config, db | Non-secret configuration space, schema DDL, routing and acceptance queries |
 | data/{raw,processed,quarantine} | Local data stages; payloads stay out of Git |
-| src/revintel | Synthetic generator, bulk ETL and auditable recovery workflow |
+| src/revintel | Synthetic generator, bulk ETL, recovery workflow and denial prediction |
 | analytics/sql | Phase 3 reporting and Phase 5 worklist, evidence and strategy queries |
 | dashboards/powerbi | Local Power BI project, DAX and PostgreSQL controls |
 | notebooks | Reserved for later work |

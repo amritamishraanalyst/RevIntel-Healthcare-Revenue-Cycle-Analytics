@@ -1,6 +1,6 @@
 # Initial denial prediction | Read-only readiness assessment
 
-Approval is pending. No training, feature extraction pipeline, package installation or branch creation took place. The proposed user is a pre-submission reviewer deciding which drafts to check within a daily limit. Keep this separate from the Phase 5 post-decision queue.
+This historical plan preceded approval. See the [implemented evaluation](phase6.md) for actual results. The proposed user is a pre-submission reviewer deciding which drafts to check within a daily limit. Keep this separate from the Phase 5 post-decision queue.
 
 ## Observed source coverage
 

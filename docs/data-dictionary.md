@@ -101,3 +101,10 @@ All relations below live in phase5. The intake is one fixed source version. Sepa
 | schedule, scenario, scenario_cash, compare | First-review dates, all cases with dated modeled outcomes, signed evidence events and policy-level metrics respectively. Keep each policy, capacity and horizon isolated. Join scenario events by intervention only within a single run. |
 
 See [example queries](../analytics/sql/recovery_review.sql) and the [workflow](phase5.md).
+
+## Phase 6 local evaluation
+
+- The [draft batch](../src/revintel/ml/source.py) has one row per submission. Claim ID supports joining and stable ties, patient ID supports overlap checks and submitted gives the batch date. None is a raw model input.
+- Predictors are payer and department labels, calendar month and weekday, lag in days since service, line count, unit sum, billed cents and line frequencies by procedure. Source financial checks use Decimal. Unknown categories contribute no learned indicator.
+- The binary target is one for initial denial and zero for initial approval by the window freeze. Decided records label availability. Pending decisions are excluded.
+- Ignored phase6_scores.csv contains claim, submitted and four probability columns (naive, rule, logistic, forest). The JSON report stores model selection, reliability bins, threshold and capacity metrics, subgroup counts, patient overlap and feature diagnostics. See [the reproduction guide](phase6.md).

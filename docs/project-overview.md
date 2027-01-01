@@ -6,7 +6,7 @@ A hospital's billed charges are not the cash it can expect to collect. Missing a
 
 **Users:** billing and denial reviewers work cases; revenue cycle managers allocate capacity; finance and BI analysts reconcile cash, aging, payer and department performance. This portfolio also provides reproducible examples for technical interviews.
 
-**Scope and objectives:** process submissions, track payments, reversals, denials and appeals, find discrepancies and potential leakage, measure payer and department outcomes, analyze A/R and delays, diagnose recurring denials, prioritize recovery work, recommend actions and link actual receipts. Later: predict first-denial risk and communicate actionable findings through Power BI. Every financial result must trace to source records.
+**Scope and objectives:** process submissions, track payments, reversals, denials and appeals, find discrepancies and potential leakage, measure payer and department outcomes, analyze A/R and delays, diagnose recurring denials, prioritize recovery work, recommend actions and link actual receipts. Evaluate initial denial risk before submission separately from the Power BI recovery overview. Every financial result must trace to source records.
 
 ## Architecture
 
@@ -36,10 +36,10 @@ flowchart LR
   K --> S5[Independent equal-capacity simulations]
   C --> H[Historical submission-time features]
   H --> I[Denial risk scores]
-  I --> E
+  I --> J6[Local held-out evaluation]
 ```
 
-Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). The five-page [Power BI report](phase4.md) passed [Phase 4.1 validation](phase4-1.md). The [recovery worklist](phase5.md) uses dated evidence and deterministic rules. Predictive modeling remains planned. Default tools: Python 3.12, SQL, Docker Compose, Psycopg and pytest; later Pandas, NumPy, Faker, optional SQLAlchemy, Power Query/DAX and scikit-learn, with XGBoost/explainability when justified. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). The five-page [Power BI report](phase4.md) passed [Phase 4.1 validation](phase4-1.md). The [recovery worklist](phase5.md) uses dated evidence and deterministic rules. The [Phase 6 evaluation](phase6.md) measures initial denial risk using draft features. The project uses Python 3.12, SQL, Docker Compose, Psycopg, pytest, NumPy, Power Query/DAX and scikit-learn. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
 
 ## Authoritative phase gates
 

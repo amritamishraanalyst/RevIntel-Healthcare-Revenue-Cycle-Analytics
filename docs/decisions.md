@@ -27,3 +27,6 @@
 | First review and audit | Append dated owner, review and closure events. Record signed receipts only with explicit intervention links. A single first review per case simplifies attribution but excludes repeated disputes. |
 | Capacity comparison | Use a fixed January cohort and identical response streams across strategies. Deadline-aware favors actionable dates before missing and expired notices. Compare this ordering with oldest and largest, without using modeled payment outcomes in scheduling. |
 | Phase 5.1 deadline evidence | Keep the v1 proposal for audit. Reject early dates instead of moving them. An in-place transactional upgrade requires a brief exclusive lock and preserves intervention and payment IDs. |
+| Phase 6 source boundary | Use complete drafts and the initial decision at a label freeze. Exclude immature cohorts, patient IDs, all recovery data and later status. Patient overlaps remain diagnostic. |
+| Capacity and selection | Compare 24 validation configurations with fixed baselines. Use hits at ten daily reviews, Brier and AP in that order. Retain the validation winner even where another method performs better on test. |
+| Local dependencies | Pin scikit-learn 1.7.2 and numerical dependencies. Windows Application Control blocked a compiled 1.10.0 component. Leave protections intact. No additional booster or service is warranted. |

@@ -1,6 +1,6 @@
 # RevIntel agent handoff
 
-At session start read this file, [project overview](docs/project-overview.md) and [progress](docs/progress.md). Work only in the explicitly approved phase. Phases 1 through 4 are merged. Phase 5 recovery management is on its feature branch. Merging Phase 5 and starting Phase 6 require fresh approval.
+At session start read this file, [project overview](docs/project-overview.md) and [progress](docs/progress.md). Work only in the explicitly approved phase. Phases 1 through 5.1 are merged. Phase 6 denial prediction is on its feature branch. Merging Phase 6 and starting Phase 7 require fresh approval.
 
 - Use only synthetic records for one fictional US hospital; report in USD. Never introduce real identifiers, clinical information or payer records.
 - Keep Python and SQL readable, local and reproducible. Use Python Decimal and PostgreSQL NUMERIC for money, never float. Group transactions to claim grain before joining. Keep signed reversals, unknowns and source identifiers.

@@ -58,3 +58,9 @@ The [DAX dictionary](phase4-measures.md) maps the Phase 3 definitions to the cur
 - Unreviewed backlog counts open and assigned cases. Missed deadlines count notices due in the window where first review was absent or late. A review on the due date is timely. Missing and previously expired deadlines are separate. Daily slots equal capacity less first reviews that day, floored at zero.
 - Compare each arm separately using the [simulation rules](phase5.md). Neither dollars reviewed nor synthetic confirmation establishes causal impact.
 - Phase 5.1 counts a deadline only when it falls on or after the [qualifying event](phase5.md#phase-51-eligibility-and-migration). The January 1 unknown bucket includes 31 early proposals and 1,731 missing notices. Neither counts as missed.
+
+## Phase 6 initial denial risk
+
+- The positive class is an initial denial. Precision is TP / (TP + FP), recall is TP / (TP + FN), F1 is 2TP / (2TP + FP + FN). Undefined ratios stay NULL. ROC-AUC measures ranking across classes. Average precision integrates precision weighted by recall increments.
+- Brier score averages squared probability errors. Lower is better. Compare predicted and actual rates within each occupied five-point probability band.
+- For K in 5, 10 and 20 select up to K drafts each day by decreasing probability then ascending ID. Pool all days before computing precision and recall. Lift divides precision by prevalence or by equal-capacity rule precision. A hit identifies a denied claim in hindsight. It establishes neither savings nor prevention. See [Phase 6](phase6.md).

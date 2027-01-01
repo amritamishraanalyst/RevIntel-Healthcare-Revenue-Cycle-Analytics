@@ -119,4 +119,14 @@ Review corrected schema search path leakage, same-day capacity accounting and ou
 - PASS. At 26f4c3b the 89-test suite passed despite 31 deadlines before eligibility. The corrected installation and replay have zero violations. All 93 tests passed in 58.05 seconds, including 20 recovery tests. A populated legacy fixture retained its case table, actions, owner and receipt through rollback, upgrade and replay. Conflicting legacy evidence failed closed.
 - PASS. Source controls remain 50,000 claims, 9,435 cases, 3,424 current denials, 6,011 approved open balances, $1,627,203.91 outstanding, $3,990,366.44 estimated denials and $36,362,335.10 net receipts. Supported potential remains $142,296.36 across 2,204 cases.
 - PASS. Second review checked source chronology independently at claim grain, duplicate and transition guards, cutoff isolation, common response draws, SQL timing, migration safety and configuration hygiene. Independent Python matched all 28,305 corrected scenario rows. See [results and limitations](phase5.md). No Phase 2-4 changes.
-- [Read-only Phase 6 assessment](phase6-readiness.md) complete. Await approval for the Phase 5 fast-forward, new branch and modeling work.
+- [Read-only Phase 6 assessment](phase6-readiness.md) complete. Approval received for the Phase 5 fast-forward and Phase 6 implementation.
+
+## Phase 6 acceptance
+
+- PASS. Phase 5.1 fast-forwarded to 0547dcb on main with 93 tests passing before (74.27 s) and after (56.36 s). GitHub main matched the local commit. Work continued on phase-6/denial-risk-prediction.
+- PASS. Isolated source rebuild, draft feature checks, mature chronological labels, validation selection and daily capacity controls. All 99 tests passed in 134.78 s. The initial audit and test assumed 20 available drafts every day. Corrected both checks for two 14-claim days. No model or source change was needed.
+- PASS. Validation-only results matched the full run before test scoring. A second process reproduced identical report and prediction files. Dependency checks passed with the pinned 1.7.2 scikit-learn wheel. Python 3.12.10, NumPy 2.6.0 and SciPy 1.18.1 were used locally.
+- PASS. Second engineering review traced each feature back to the draft, reviewed chronological calibration and split isolation, and independently reconciled held-out scores in SQL. In-memory corruption probes rejected duplicate IDs, a mismatched date, incorrect Brier loss and overstated review volume.
+- [Model results and limitations](phase6.md). The validation-selected forest and logistic tied at 85 hits at ten reviews per day. Weak discrimination, uneven coverage and limited synthetic history prevent a deployment recommendation. No XGBoost run was justified.
+
+Seven of eight phases have passed technical acceptance. Phase 6 merge and Phase 7 require explicit approval.
