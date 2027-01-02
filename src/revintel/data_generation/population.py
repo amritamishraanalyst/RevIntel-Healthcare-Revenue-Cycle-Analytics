@@ -38,18 +38,18 @@ def cents(value):
     return value.quantize(D(".01"), rounding=ROUND_HALF_UP)
 
 
-def denial_history(rows, rng, key, decision):
+def denial_history(rows, rng, key, decision, cutoff=END):
     """Return the new approval date only for a completed successful appeal."""
     reasons = rng.sample(REASONS, 2 if rng.random() < .18 else 1)
     for j, reason in enumerate(reasons):
         rows["denials"].append((key * 10 + j, key, decision, reason))
     review = decision + timedelta(days=rng.randint(1, 6))
     filed = review + timedelta(days=rng.randint(1, 12))
-    if review <= END:
+    if review <= cutoff:
         rows["actions"].append((key * 10, key, review, "review"))
-    if filed <= END and rng.random() < .67:
+    if filed <= cutoff and rng.random() < .67:
         resolved = filed + timedelta(days=rng.randint(8, 42))
-        outcome = "pending" if resolved > END else rng.choices(
+        outcome = "pending" if resolved > cutoff else rng.choices(
             ["overturned", "upheld"], [55, 45])[0]
         rows["appeals"].append((key, key * 10, filed, resolved
                                 if outcome != "pending" else None, outcome))
@@ -60,7 +60,7 @@ def denial_history(rows, rng, key, decision):
     return None
 
 
-def payment_schedule(rng, due, eligible, lag):
+def payment_schedule(rng, due, eligible, lag, cutoff=END):
     cash = []
     remittance = due * rng.choices([100, 95, 80], [90, 7, 3])[0] / 100
     remittance = cents(remittance)
@@ -73,10 +73,13 @@ def payment_schedule(rng, due, eligible, lag):
     if rng.random() < .04:
         cash.extend([(posted + timedelta(days=10), -part),
                      (posted + timedelta(days=17), part)])
-    return [(day, amount) for day, amount in cash if day <= END]
+    return [(day, amount) for day, amount in cash if day <= cutoff]
 
 
-def generate(seed=42, size=50000):
+def generate(seed=42, size=50000, *, first_year=2024):
+    """Keep the reporting default. Other calendars are for in-memory ML panels only."""
+    start = date(first_year, 1, 1)
+    cutoff = date(first_year+1, 12, 31)
     if size < 1:
         raise ValueError("positive size required")
     rng = Random(seed)
@@ -92,11 +95,11 @@ def generate(seed=42, size=50000):
                                   for j, pct in enumerate((100, 145, 45, 22)))
     prices = {code: price for code, _, price in rows["procedures"]}
     for plan, (_, _, rate, _, _) in enumerate(PLANS):
-        for year in (2024, 2025):
+        for year in (first_year, first_year+1):
             rows["contracts"].append((year * 10 + plan, plan, date(year, 1, 1),
-                                      date(year, 12, 31), rate + (year - 2024) * 2))
+                                      date(year, 12, 31), rate + (year - first_year) * 2))
 
-    days = [START + timedelta(days=i) for i in range((END - START).days + 1)]
+    days = [start + timedelta(days=i) for i in range((cutoff - start).days + 1)]
     weights = [(6 if day.weekday() < 5 else 2) * (12 if day.month in (1, 11, 12) else 10)
                for day in days]
     for key, submitted in enumerate(rng.choices(days, weights, k=size), 1):
@@ -104,9 +107,9 @@ def generate(seed=42, size=50000):
         _, _, rate, risk, lag = PLANS[payer]
         dept = rng.choices(range(5), [u[1] for u in UNITS])[0]
         provider = dept * 10 + rng.choices(range(6), [7, 6, 5, 4, 3, 2])[0]
-        service = max(START, submitted - timedelta(days=rng.choices([1, 2, 4, 7], [4, 4, 2, 1])[0]))
+        service = max(start, submitted - timedelta(days=rng.choices([1, 2, 4, 7], [4, 4, 2, 1])[0]))
         contract = service.year * 10 + payer
-        percent = rate + 2 * (service.year - 2024)
+        percent = rate + 2 * (service.year - first_year)
         billed = allowed = D(0)
         n = rng.choices([1, 2, 3], [54, 33, 13])[0]
         for j in range(n):
@@ -120,11 +123,11 @@ def generate(seed=42, size=50000):
 
         decision = submitted + timedelta(days=max(2, int(rng.gammavariate(3, lag / 6))))
         denied = rng.randrange(100) < risk + UNITS[dept][3] + n - 1 + (submitted.month == 1) * 3
-        first = "pending" if decision > END else "denied" if denied else "approved"
+        first = "pending" if decision > cutoff else "denied" if denied else "approved"
         current = first
         eligible = decision
         if first == "denied":
-            overturned = denial_history(rows, rng, key, decision)
+            overturned = denial_history(rows, rng, key, decision, cutoff)
             if overturned:
                 current = "approved"
                 eligible = overturned
@@ -135,7 +138,7 @@ def generate(seed=42, size=50000):
             confirmed = allowed
             patient_due = cents(allowed * rng.choices([0, 10, 20, 30], [2, 3, 4, 1])[0] / 100)
             due = confirmed - patient_due
-            cash = payment_schedule(rng, due, eligible, lag)
+            cash = payment_schedule(rng, due, eligible, lag, cutoff)
         rows["claims"].append((key, patient, provider, contract, service, submitted,
                                decision if first != "pending" else None, first, current,
                                billed, confirmed, allowed if current == "denied" else None, patient_due))
@@ -148,14 +151,14 @@ def generate(seed=42, size=50000):
 
     # Separate fault population. Reject every ambiguous occurrence without selecting a winner.
     faults = [
-        ((-1, None, END, D("10")), "missing field"),
-        ((-2, size + 1, END, D("20")), "unknown claim"),
-        ((-3, 1, START - timedelta(days=1), D("30")), "chronology"),
-        ((-4, 1, END, D("0")), "invalid amount"),
-        ((-5, 1, END, D("40")), "duplicate"),
-        ((-5, 1, END, D("40")), "duplicate"),
-        ((-6, 1, END, D("50")), "conflict"),
-        ((-6, 1, END, D("60")), "conflict"),
+        ((-1, None, cutoff, D("10")), "missing field"),
+        ((-2, size + 1, cutoff, D("20")), "unknown claim"),
+        ((-3, 1, start - timedelta(days=1), D("30")), "chronology"),
+        ((-4, 1, cutoff, D("0")), "invalid amount"),
+        ((-5, 1, cutoff, D("40")), "duplicate"),
+        ((-5, 1, cutoff, D("40")), "duplicate"),
+        ((-6, 1, cutoff, D("50")), "conflict"),
+        ((-6, 1, cutoff, D("60")), "conflict"),
     ]
     expected_payments = tuple(rows["payments"])
     rows["payments"].extend(record for record, _ in faults)

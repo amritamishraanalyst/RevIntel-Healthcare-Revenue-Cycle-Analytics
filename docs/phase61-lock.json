@@ -1,0 +1,30 @@
+{
+  "source": "5ae7ec44f244d654f5539c2b197e04c4e84fe462590097309a2e9d32976cd4fc",
+  "selection": {
+    "challenger": "GB-compact",
+    "proposed": "GB-compact",
+    "families": [
+      "LR-all",
+      "RF-refit",
+      "GB-compact"
+    ],
+    "policies": {
+      "GB-compact": "proportional",
+      "LR-all": "hybrid",
+      "RF-refit": "hybrid",
+      "charge": "proportional",
+      "forest": "hybrid",
+      "logistic": "proportional",
+      "prevalence": "proportional"
+    }
+  },
+  "thresholds": {
+    "GB-compact": 0.101590058,
+    "LR-all": 0.099761864,
+    "RF-refit": 0.108621582,
+    "charge": 0.124830189,
+    "forest": 0.104993431,
+    "logistic": 0.099756517,
+    "prevalence": 0.5
+  }
+}
