@@ -1,6 +1,6 @@
 # Power BI measure dictionary
 
-All measures live on Claim. [Model filters and acceptance status](phase4.md) apply. Ratios use DIVIDE to preserve undefined denominators. Numeric dollars are fixed decimal. The DAX column shows dependencies directly.
+All measures live on Claim. [Model filters and acceptance status](power-bi.md) apply. Ratios use DIVIDE to preserve undefined denominators. Numeric dollars are fixed decimal. The DAX column shows dependencies directly.
 
 | Measure | Meaning in active context | DAX |
 |---|---|---|
@@ -49,7 +49,7 @@ All measures live on Claim. [Model filters and acceptance status](phase4.md) app
 | Cash title | Chart caption for selected payer context | `"Cash by posting month   /   " & SELECTEDVALUE('Payer'[label], "Selected payers")` |
 | Aging title | Chart caption for selected department context | `"Open balance by submission age   /   " & SELECTEDVALUE('Department'[label], "Selected units")` |
 
-## Phase 4.1 presentation measures
+## Display measures
 
 The Presentation folder adds 15 USD and eight exact count labels for cards, tables and tooltips. Each wraps its named numeric measure with a blank guard and en-US FORMAT. These text labels support consistent grouping on other locales. Use the numeric originals for arithmetic, chart axes and numeric sorting. Sorting a formatted string manually gives lexical order.
 

@@ -1,6 +1,6 @@
 # Data dictionary
 
-## Phase 1
+## March fixture
 
 All records are fictional. Each table has a stable text primary key (unique across batches within its source entity) and a non-null text batch_id identifying the original input. Monetary amounts are USD NUMERIC(14,2); the loader rejects fractional cents rather than rounding. Fields are required unless marked nullable.
 
@@ -21,7 +21,7 @@ On replay, claims.current_status and denials.review_status retain their stored v
 
 Quarantine deliberately stands outside the accepted relationships. All four tables and their exact checks are defined in [the schema](../db/phase1.sql).
 
-## Phase 2 schema
+## Synthetic population schema
 
 Each schema is a single synthetic delivery. The [DDL](../db/phase2.sql) is authoritative. All source IDs and references are integers, scoped to the entity and schema. Dates are calendar DATE values, labels and categories TEXT, money exact USD NUMERIC. All fields are required unless described as optional. Claims represent original submissions. Source tuples come from the seeded generator.
 
@@ -60,9 +60,9 @@ erDiagram
 | batches | Singleton id 1, seed BIGINT, loaded timestamp with time zone. Schema membership attributes all accepted rows to this batch. |
 | attempts | Generated BIGINT id, seed BIGINT, started and optional finished timestamps with time zone, status (running, accepted, failed, interrupted), nullable owner_pid and owner_started identify the backend session, optional JSONB details hold counts, USD strings or the failure reason. For interrupted loads finished is the detection time |
 
-## Phase 3 reporting schema
+## SQL reporting schema
 
-The installer binds ordinary views to the default Phase 2 schema. Dates are DATE, money and ratios NUMERIC, counts and ranks BIGINT, elapsed days INTEGER and labels TEXT. A NULL dimension in a grouped report means the dimension was rolled up. See [KPI definitions](kpi-definitions.md) for units, filters and nullable measures.
+The installer binds ordinary views to the default delivery schema. Dates are DATE, money and ratios NUMERIC, counts and ranks BIGINT, elapsed days INTEGER and labels TEXT. A NULL dimension in a grouped report means the dimension was rolled up. See [KPI definitions](kpi-definitions.md) for units, filters and nullable measures.
 
 | View | Grain and key | Use |
 |---|---|---|
@@ -79,13 +79,13 @@ The installer binds ordinary views to the default Phase 2 schema. Dates are DATE
 
 For downstream imports use claim_detail as the claim fact and posted_cash as a separate transaction fact. Keep cohort dates and posting dates distinct. Use single-direction filters on shared dimensions. Never flatten claim dollars onto transaction or reason rows. Recompute ratios from underlying counts when filtering. Summary views are independent check totals, not additional facts to append.
 
-## Phase 4 local candidate
+## Power BI semantic model
 
-See the [model diagram and grains](phase4.md) and [measure dictionary](phase4-measures.md). The model uses claim and event identifiers. It imports no patient identifiers and no rolled-up scorecard scopes.
+See the [model diagram and grains](power-bi.md) and [measure dictionary](dax-measures.md). The model uses claim and event identifiers. It imports no patient identifiers and no rolled-up scorecard scopes.
 
 Submitted and Posted each add Month start, a date calculated as the first day of the corresponding month for continuous visual axes. Day remains the relationship key. Month remains the text slicer and acceptance key.
 
-## Phase 5 schema
+## Recovery schema
 
 All relations below live in phase5. The intake is one fixed source version. Separate claim facts from events in any future BI model.
 
@@ -100,15 +100,15 @@ All relations below live in phase5. The intake is one fixed source version. Sepa
 | recovery_control | Aggregates by workflow status and financial category. Never append this to claim facts. |
 | schedule, scenario, scenario_cash, compare | First-review dates, all cases with dated modeled outcomes, signed evidence events and policy-level metrics respectively. Keep each policy, capacity and horizon isolated. Join scenario events by intervention only within a single run. |
 
-See [example queries](../analytics/sql/recovery_review.sql) and the [workflow](phase5.md).
+See [example queries](../analytics/sql/recovery_review.sql) and the [workflow](recovery.md).
 
-## Phase 6 local evaluation
+## Baseline evaluation
 
 - The [draft batch](../src/revintel/ml/source.py) has one row per submission. Claim ID supports joining and stable ties, patient ID supports overlap checks and submitted gives the batch date. None is a raw model input.
 - Predictors are payer and department labels, calendar month and weekday, lag in days since service, line count, unit sum, billed cents and line frequencies by procedure. Source financial checks use Decimal. Unknown categories contribute no learned indicator.
 - The binary target is one for initial denial and zero for initial approval by the window freeze. Decided records label availability. Pending decisions are excluded.
-- Ignored phase6_scores.csv contains claim, submitted and four probability columns (naive, rule, logistic, forest). The JSON report stores model selection, reliability bins, threshold and capacity metrics, subgroup counts, patient overlap and feature diagnostics. See [the reproduction guide](phase6.md).
+- Ignored phase6_scores.csv contains claim, submitted and four probability columns (naive, rule, logistic, forest). The JSON report stores model selection, reliability bins, threshold and capacity metrics, subgroup counts, patient overlap and feature diagnostics. See [the reproduction guide](denial-risk.md).
 
-## Phase 6.1 synthetic follow-up
+## Independent synthetic panels
 
 The row key is seed plus claim ID. Submission day defines independent seed-day budgets. Compact inputs remove procedure counts. Bundle is a sorted procedure combination, pair combines payer with department, charge_range is maximum less minimum line charge in integer cents and max_units is the largest line quantity. Prior visits count earlier submissions. Past payer, unit and provider values measure smoothed deviations from the running prior using strictly earlier decisions only. Minimum global support is 50, group support 30, smoothing strength 100. A missing group contributes zero deviation. Raw identifiers never enter the feature vector. [Timing and definitions](phase6-1.md)

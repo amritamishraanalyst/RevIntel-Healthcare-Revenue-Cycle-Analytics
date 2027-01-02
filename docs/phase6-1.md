@@ -1,14 +1,14 @@
-# Phase 6.1 | Can the review team find more denials?
+# Can the review team find more denials?
 
 **Retain the original random forest and global ranking as the reference.** At ten daily reviews the validation-selected gradient booster identified eight more denials in 4,880 reviews. The improvement reversed across seeds. Taking a broader mix of departments helped Outpatient considerably, but reduced total hits beyond the study's tolerance. The main gain is better evidence for choosing a queue, with no reliable predictive improvement established.
 
-[Protocol](phase6-1-protocol.md) / [Frozen choices](phase61-lock.json) / [Detailed tables](phase61-tables.md) / [Original study](phase6.md)
+[Protocol](phase6-1-protocol.md) / [Frozen choices](phase61-lock.json) / [Detailed tables](phase61-tables.md) / [Original study](denial-risk.md)
 
 ## What changed between studies?
 
 The original PostgreSQL delivery and the five dashboards are unchanged. We reproduced the original training (25,019), validation (7,841) and September-October 2025 test (4,032 submissions and 434 denials). At ten daily slots the selected forest found 85 in 610 reviews versus 67 for the charge rule. Forest ROC-AUC was .566 and AP .139. Logistic ROC-AUC was .574. Department hits were Surgery 46/52, Imaging 29/105, Emergency 4/78, Outpatient 2/159 and Therapy 4/40.
 
-Those outcomes had been inspected before this study. We therefore used only the original 2024 fit data to reconstruct the frozen reference estimators, carrying over the published Phase 6 configurations and original thresholds. All new model and policy decisions used independent seed 6101. Comparing .566 in 2025 with .583 in 2028 would conflate model and population differences.
+Those outcomes had been inspected before this study. We therefore used only the original 2024 fit data to reconstruct the frozen reference estimators, carrying over the published baseline configurations and original thresholds. All new model and policy decisions used independent seed 6101. Comparing .566 in 2025 with .583 in 2028 would conflate model and population differences.
 
 The generator now accepts a starting calendar year, with the original default intact. The same code draws the service mix, decision delays, outcomes and histories in each two-year panel. The contract year offsets reset per panel. Separate seeds are alternative synthetic worlds. There is no patient linkage between them. No new panel is loaded into financial reporting.
 
@@ -74,7 +74,7 @@ Boosting improved by 23 on seed 7101 and lost 15 on 7102. The pooled gain of eig
 
 ## Reproduce
 
-Use a fresh checkout of the Phase 6.1 branch and the [runbook](runbook.md) through the original PostgreSQL load. Use Python 3.12 with the pinned requirements. The development command reads the 2024 PostgreSQL fit and creates a local manifest. Final verifies the [published selection](phase61-lock.json) and source fingerprint before generating the panels. It uses an exclusive output file to prevent accidental repetition. Both stages refuse to run if a final report already exists. Keep that evidence. The remaining commands use saved predictions or aggregate results only.
+Use a fresh checkout of `main` and the [runbook](runbook.md) through the original PostgreSQL load. Use Python 3.12 with the pinned requirements. The development command reads the 2024 PostgreSQL fit and creates a local manifest. Final verifies the [published selection](phase61-lock.json) and source fingerprint before generating the panels. It uses an exclusive output file to prevent accidental repetition. Both stages refuse to run if a final report already exists. Keep that evidence. The remaining commands use saved predictions or aggregate results only.
 
 ```powershell
 $env:OMP_NUM_THREADS = '1'
@@ -88,4 +88,4 @@ $env:OPENBLAS_NUM_THREADS = '1'
 .\.venv\Scripts\python -m pytest tests -q
 ```
 
-The ignored data/processed directory contains phase61-plan.json, phase61.json and phase61-scores.csv. [Independent SQL](../analytics/sql/phase61_audit.sql) recomputes the four policies and checks 420 model, capacity, policy and department combinations via rollback-only temporary tables. Python cross-checks weighted tie handling against scikit-learn. Existing Phase 6 scripts still reproduce the historical study.
+The ignored data/processed directory contains phase61-plan.json, phase61.json and phase61-scores.csv. [Independent SQL](../analytics/sql/phase61_audit.sql) recomputes the four policies and checks 420 model, capacity, policy and department combinations via rollback-only temporary tables. Python cross-checks weighted tie handling against scikit-learn. The original evaluation scripts still reproduce the historical study.

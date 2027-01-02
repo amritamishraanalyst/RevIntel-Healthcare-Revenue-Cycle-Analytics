@@ -1,6 +1,6 @@
 # Architecture and lineage
 
-The [system diagram](project-overview.md) shows the components. The [entity relationship diagram and field dictionary](data-dictionary.md) cover physical keys. Each Phase 2 schema is an immutable delivery. The March acceptance schema is independent. Reporting uses the default seed 42, size 50,000 snapshot.
+The [system diagram](../README.md#how-the-numbers-are-built) shows the components. The [entity relationship diagram and field dictionary](data-dictionary.md) cover physical keys. Each delivery schema is an immutable delivery. The March acceptance schema is independent. Reporting uses the default seed 42, size 50,000 snapshot.
 
 ## ETL and failure handling
 
@@ -28,7 +28,7 @@ flowchart LR
     C[Claims] --> V
     P[Payments] --> S[Signed cash by claim]
     D[Denials and appeals] --> A[Decision history by claim]
-    C --> R[Phase 3 claim_detail]
+    C --> R[SQL reporting claim_detail]
     S --> R
     A --> R
     R --> X[Executive and payer views]
@@ -38,7 +38,7 @@ flowchart LR
     R --> K[Recovery intake]
 ```
 
-Claims supply the denominator. One-to-many children must be aggregated before joining dollar facts. Posting periods answer cash questions while submission periods define cohorts. Power BI imports separate detail tables and uses claim-centered filter paths. [Measure definitions](phase4-measures.md)
+Claims supply the denominator. One-to-many children must be aggregated before joining dollar facts. Posting periods answer cash questions while submission periods define cohorts. Power BI imports separate detail tables and uses claim-centered filter paths. [Measure definitions](dax-measures.md)
 
 ## Recovery after the decision
 
@@ -54,7 +54,7 @@ flowchart LR
     A --> I[Separate January policy simulations]
 ```
 
-Cases have multiple actions and receipts. Each receipt references the reviewed intervention for that same case. A full reversal points back to one original receipt. Closure ends review work but permits later cash. Simulation arms share response draws, have separate IDs and never write to the operational ledger. [Workflow](phase5.md)
+Cases have multiple actions and receipts. Each receipt references the reviewed intervention for that same case. A full reversal points back to one original receipt. Closure ends review work but permits later cash. Simulation arms share response draws, have separate IDs and never write to the operational ledger. [Workflow](recovery.md)
 
 ## Prediction before submission
 
@@ -72,6 +72,6 @@ flowchart LR
 
 Validation labels are used only for selection and test labels only for evaluation. The model uses no post-decision events. Only local ignored files receive predictions. [Model card](model-card.md)
 
-## Phase 6.1 isolation
+## Independent evaluation panels
 
 The original generator accepts an optional calendar start. Default seed 42, its SQL schema and Power BI source remain unchanged. Seed 6101 supplies development rows in memory. The frozen selection and 2024 PostgreSQL fit precede separate 7101 and 7102 panels. Within each panel a decision queue releases earlier labels to historical aggregates only after their effective day. Scores go to ignored local CSV and JSON files. PostgreSQL re-ranks the export in temporary tables and rolls back. Only aggregate tables, charts, protocol and selection metadata enter Git. [Study](phase6-1.md)

@@ -2,9 +2,11 @@
 
 **Where should a billing team start on $1.63 million in open payer balances?** In this fictional US hospital, **73.56%** of outstanding dollars were waiting for the first payment. Start by tracing remittances and checking posting delays before opening pricing disputes.
 
-RevIntel follows 50,000 synthetic submissions from service lines to signed payments, denials and appeals. It combines a five-page Power BI report with two separate experiments in scheduling investigations and screening claims before submission. All amounts are USD. No patient data, observed savings or clinical decisions are involved.
+**Python 3.12 · PostgreSQL 16 · Power BI (Power Query and DAX) · scikit-learn · Docker Compose**
 
-[Executive case study](docs/case-study.md) &nbsp; / &nbsp; [Five dashboard pages](#power-bi-report) &nbsp; / &nbsp; [Reproduce the analysis](docs/runbook.md) &nbsp; / &nbsp; [Validation evidence](docs/acceptance.md)
+RevIntel follows 50,000 synthetic submissions from service lines to signed payments, denials and appeals. It combines a five-page Power BI report with two separate experiments in scheduling investigations and screening claims before submission. All amounts are USD. Payers follow fixed rules, recent claims have shorter follow-up, and no intervention effect or savings were measured.
+
+[Executive case study](docs/case-study.md) &nbsp; / &nbsp; [Five dashboard pages](#power-bi-report) &nbsp; / &nbsp; [Model card](docs/model-card.md) &nbsp; / &nbsp; [Reproduce the analysis](docs/runbook.md) &nbsp; / &nbsp; [Validation evidence](docs/validation.md)
 
 ![Power BI Executive Overview showing 50,000 claims, net payments and outstanding balances by payment history](docs/dashboard/overview.png)
 
@@ -18,7 +20,7 @@ RevIntel follows 50,000 synthetic submissions from service lines to signed payme
 
 ## Power BI report
 
-Select a preview for a full-size export. These are the five verified Desktop pages. [Open the project](dashboards/powerbi/RevIntel.pbip) or follow the [refresh and drill-through guide](docs/phase4.md).
+Select a preview for a full-size export. These are the five verified Desktop pages. [Open the project](dashboards/powerbi/RevIntel.pbip) or follow the [refresh and drill-through guide](docs/power-bi.md).
 
 **[1. Executive Overview](docs/dashboard/overview.png)** above connects the collection ratio to payment history. Posting month tracks cash received for the selected submission cohort.
 
@@ -28,17 +30,17 @@ Select a preview for a full-size export. These are the five verified Desktop pag
 | Where do first denials cluster? Oak Surgery reached 20.29%. Claims can have multiple reasons. | Which payers take longer? First positive cash averaged 48.1 days for Oak and 22.5 for Cedar among paid claims. |
 | **4. Open Balances & Payment Gaps** | **5. Recovery Overview** |
 | [![Balances by age and history](docs/dashboard/balances.png)](docs/dashboard/balances.png) | [![Review population and appeal history](docs/dashboard/recovery.png)](docs/dashboard/recovery.png) |
-| Which balances need investigation? $394,949.64 across 4,369 partial payments warrants checking installments and terms. | What happened after appeal? $1,816,419.56 posted on or after overturns is already included in net payments. |
+| Which balances need investigation? $394,949.64 across 4,369 partially paid claims warrants checking installments and terms. | What happened after appeal? $1,816,419.56 posted on or after overturns is already included in net payments. |
 
-## Two decisions outside Power BI
+## How should reviewers spend limited time?
 
-**After adjudication.** The [PostgreSQL worklist](docs/phase5.md) ranks 9,435 investigations using dated evidence, exposure and a stable claim ID. Only 2,204 cases have a documented synthetic variance ($142,296.36). With 100 daily reviews for 30 days, deadline-aware scheduling missed **1,585 fewer deadlines** than largest-first. Largest-first produced more simulated linked cash. The comparison changes with the objective.
+**After adjudication.** The [PostgreSQL worklist](docs/recovery.md) ranks 9,435 investigations using dated evidence, exposure and a stable claim ID. Only 2,204 cases have a documented synthetic variance ($142,296.36). With 100 daily reviews for 30 days, deadline-aware scheduling missed **1,585 fewer deadlines** than largest-first. Largest-first produced more simulated linked cash. The comparison changes with the objective.
 
 **Before submission.** In the [held-out evaluation](docs/model-card.md) the validation-selected forest identified **85 of 434 denials** at ten reviews per day, compared with **67** for a high-charge rule. It caught just **2 of 159 Outpatient denials**. Audit department coverage before considering any operational use.
 
 ### Does a more complex model help?
 
-The [final follow-up study](docs/phase6-1.md) compared seven methods on the same 32,658 later synthetic submissions. At ten daily slots gradient boosting found 727 denials, the original forest 719 and the charge rule 629. The booster gained 23 on one seed and lost 15 on the other. Its paired 95% interval for extra hits was -31 to +49. **Retain the original forest as the reference.**
+The [independent follow-up study](docs/phase6-1.md) compared seven methods on the same 32,658 later synthetic submissions. At ten daily slots gradient boosting found 727 denials, the original forest 719 and the charge rule 629. The booster gained 23 on one seed and lost 15 on the other. Its paired 95% interval for extra hits was -31 to +49. **Retain the original forest as the reference.**
 
 Allocating half the slots by department volume raised the forest's lowest department recall from 3.00% to 10.63%, at a cost of 39 hits. The study missed its 95% retention requirement for that policy. These panels are independent of the dashboard and the 2025 results.
 
@@ -64,7 +66,7 @@ Python 3.12 and PostgreSQL 16 in Docker Compose generate a repeatable January 20
 
 ## Run locally
 
-Install Git, Python 3.12 and Docker Desktop with Linux containers. Use the [Windows runbook](docs/runbook.md) for cloning, first setup, credentials, replay and Power BI. From a configured checkout, these PowerShell commands reproduce the main analysis.
+Install Git, Python 3.12 and Docker Desktop with Linux containers. Use the [Windows runbook](docs/runbook.md) for cloning, first setup, credentials, replay and Power BI. Use a fresh, configured checkout for these PowerShell commands. The baseline model run replaces local prediction files.
 
 ```powershell
 docker compose up -d --wait
@@ -78,15 +80,13 @@ docker compose up -d --wait
 .\.venv\Scripts\python -m pytest tests -q
 ```
 
-The [acceptance record](docs/acceptance.md) separates automated checks from prior Desktop validation. Power BI Desktop is optional for the Python and SQL workflow.
+The [validation guide](docs/validation.md) separates automated checks from prior Desktop validation. Power BI Desktop is optional for the Python and SQL workflow.
 
 ## Repository guide
 
 | Explore | Start here |
 |---|---|
 | Design and definitions | [Architecture and lineage](docs/architecture.md), [ERD and dictionary](docs/data-dictionary.md), [KPIs](docs/kpi-definitions.md) |
-| Data engineering | [Generator and pipeline](src/revintel), [Schemas and controls](db), [ETL evidence](docs/phase2.md) |
-| Analytics | [SQL](analytics/sql), [Ten findings](docs/phase3-findings.md), [DAX](docs/phase4-measures.md), [ML evaluation](docs/phase6.md) |
-| Verification | [Scripts](scripts), [Tests](tests), [Decisions](docs/decisions.md), [Progress](docs/progress.md) |
-
-**Limits.** This is one synthetic snapshot with fixed payer behavior, incomplete follow-up for recent claims and no observed intervention effect. The [improvement register](docs/improvements.md) records completed checks and limitations. Phase 6.1 closes planned development.
+| Data engineering | [Generator and pipeline](src/revintel), [Schemas and controls](db), [ETL evidence](docs/data-engineering.md) |
+| Analytics | [SQL](analytics/sql), [Ten findings](docs/sql-findings.md), [DAX](docs/dax-measures.md), [ML evaluation](docs/denial-risk.md) |
+| Verification | [Scripts](scripts), [Tests](tests), [Financial controls](analytics/sql/acceptance.sql), [Frozen study protocol](docs/phase6-1-protocol.md) |

@@ -1,10 +1,10 @@
-# Phase 5 recovery management
+# Recovery management and scheduling
 
 This system creates one investigation case for each currently denied claim or positive approved balance at December 31, 2025. It does not change claims, payments, appeals, the March regression or Power BI. All records and evidence are fictional. Values are USD.
 
 ## Run locally
 
-Use the [Windows setup](../README.md) through Phase 3, including the March fixture. From the repository root run the following commands in PowerShell.
+Use the [Windows setup](runbook.md) through SQL reporting, including the March fixture. From the repository root run the following commands in PowerShell.
 
 ```powershell
 .\.venv\Scripts\python -m scripts.phase5 install
@@ -17,7 +17,7 @@ Get-Content analytics/sql/recovery_review.sql | docker compose exec -T db psql -
 .\.venv\Scripts\python -m pytest tests -q
 ```
 
-Installation verifies source totals in a transaction, reads a single temporary copy of Phase 3 claim detail, groups reasons before joining, then checks every intake row on replay. An unexpected change aborts the install. No review history is reset. The installer restores the previous PostgreSQL search path. March uses its own stored claims and the same priority function at March 31, 2026. C03 ($600 estimated, April 3) precedes C01 ($1,000 gap, no deadline). C02 and C05 balance and C04 is pending.
+Installation verifies source totals in a transaction, reads a single temporary copy of SQL reporting claim detail, groups reasons before joining, then checks every intake row on replay. An unexpected change aborts the install. No review history is reset. The installer restores the previous PostgreSQL search path. March uses its own stored claims and the same priority function at March 31, 2026. C03 ($600 estimated, April 3) precedes C01 ($1,000 gap, no deadline). C02 and C05 balance and C04 is pending.
 
 The queue defaults to today's date. Use the explicit January date to reproduce the historical comparison. Dates after the simulated windows can put every known deadline into the expired group. The demo uses a rollback transaction. On fresh intake claim 15 has a $35.91 gap and a synthetic $30.52 supported variance. A $20 receipt on January 3 is fully reversed January 4. Linked and confirmed values go from NULL to $20 to zero. No action or payment rows persist.
 
@@ -49,7 +49,7 @@ The [intake SQL](../analytics/sql/recovery.sql) retains denial dates and distinc
 - At January 1, 1,193 cases are due today through day seven inclusive. Then come 5,517 later deadlines, 1,762 unknown deadlines and 963 already expired deadlines. Every group orders by exposure descending and numeric claim ID ascending. Known actionable windows take precedence. Missing dates need verification before assuming expiration. Expired cases remain visible. Lower groups can be starved at low capacity.
 - Review value is the frozen outstanding balance or the denial estimate, counted once per reviewed claim. Potential and confirmed amounts are separate measures. The original source never acquires simulated cash.
 
-## Phase 5.1 eligibility and migration
+## Deadline eligibility and migration
 
 The original generator checked submission alone. The [chronology check](../analytics/sql/chronology.sql) uses the earliest observed event for the category at December 31. It requires an event from submission through cutoff inclusive. Earlier proposals lose both operational deadline and notice reference. Missing events or proposals also yield NULL and route open cases to notice verification. Same-day notices are valid at day precision. No date is shifted.
 
@@ -88,6 +88,6 @@ Deadline-aware missed 1,585 fewer deadlines than largest. Largest produced $35,5
 - Rank 2, Elm Surgery 3791, $10,210.20 estimated. January 8 is inside the seven-day boundary. Its amount breaks the tie ahead of smaller cases due earlier in the same band.
 - Rank 96, Cedar Surgery 7377, $1,630.72 open. January 3 notice. Submit the $1,027.35 documented synthetic variance for correction.
 
-PostgreSQL and an independent Python calculation from Phase 3 matched selection dates, missed flags, reviewed amounts, signed linked cash and confirmation totals across all 28,305 arm-case rows. The deadline scenario reconciled 475 distinct signed posting IDs. The persistent operational ledger remained empty during acceptance.
+PostgreSQL and an independent Python calculation from SQL reporting matched selection dates, missed flags, reviewed amounts, signed linked cash and confirmation totals across all 28,305 arm-case rows. The deadline scenario reconciled 475 distinct signed posting IDs. The persistent operational ledger remained empty during acceptance.
 
 On local PostgreSQL 16, three warm EXPLAIN ANALYZE runs on all 9,435 cases returned 42.560, 39.631 and 36.047 ms. The daily 100-row queue took 31.791, 34.542 and 38.162 ms. The three-arm comparison took 1,138.992, 1,280.435 and 1,060.567 ms. These are server execution times with empty operational history, measured while the regression suite ran, excluding transport and UI. Reproduce with [review queries](../analytics/sql/recovery_review.sql).

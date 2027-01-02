@@ -1,10 +1,10 @@
 # RevIntel Power BI Desktop project
 
-Five-page report for one fictional US hospital, USD through December 31, 2025. **Desktop acceptance passed.** Two refreshes, live DAX reconciliation, Desktop interactions and the unfiltered PDF were verified. See the [Phase 4.1 checklist](phase4-1.md) for results and limitations. Start with [RevIntel.pbip](../dashboards/powerbi/RevIntel.pbip). The files follow Microsoft's [project](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview), [report](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report) and [semantic model](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset) documentation.
+Five-page report for one fictional US hospital, USD through December 31, 2025. See [all five previews](../README.md#power-bi-report) and [Desktop validation](#desktop-validation). Start with [RevIntel.pbip](../dashboards/powerbi/RevIntel.pbip). The files follow Microsoft's [project](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview), [report](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report) and [semantic model](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset) documentation.
 
 ## Local setup and refresh
 
-Use the [runbook](runbook.md) to start PostgreSQL and install the default Phase 2 snapshot and Phase 3 views. The verified source endpoint is 127.0.0.1:5433 and database revintel. No credentials are in the report. This project uses [PostgreSQL Import](https://learn.microsoft.com/en-us/power-query/connectors/postgresql) through Power Query.
+Use the [runbook](runbook.md) to start PostgreSQL and install the seed 42 snapshot and SQL reporting views. The verified source endpoint is 127.0.0.1:5433 and database revintel. No credentials are in the report. This project uses [PostgreSQL Import](https://learn.microsoft.com/en-us/power-query/connectors/postgresql) through Power Query.
 
 1. Double-click RevIntel.pbip in dashboards/powerbi. Expected result is the report canvas. If Windows has no PBIP association, use RevIntel.Report/definition.pbir. If prompted about project support, check File > Options and settings > Options > Preview features for Power BI Project save support, then restart if necessary.
 2. In Desktop use Home > Refresh. For the exact local endpoint select Database authentication, use the local POSTGRES_USER and POSTGRES_PASSWORD from the ignored .env and choose Connect. Enter credentials only in Desktop. If the endpoint differs, stop and review the connection. To correct credentials use File > Options and settings > Data source settings > Edit Permissions.
@@ -12,7 +12,7 @@ Use the [runbook](runbook.md) to start PostgreSQL and install the default Phase 
 
 ## Model and filter contract
 
-A claim-centered fact constellation uses one-way relationships. Arrows indicate filter propagation. Label keys are unique by the source schema. Phase 3 claim_detail supplies one row per claim, enriched with a single provider ID from Phase 2. No patient table is needed. Typed M projections use currency for USD and date-only conversions for date keys. Phase 2 source tables supply dimensions, reasons and service lines. The single appeal per claim is projected from grouped history. No join flattens child records into claims.
+A claim-centered fact constellation uses one-way relationships. Arrows indicate filter propagation. Label keys are unique by the source schema. The `phase3.claim_detail` view supplies one row per claim, enriched with a single provider ID from the source schema. No patient table is needed. Typed M projections use currency for USD and date-only conversions for date keys. Source tables supply dimensions, reasons and service lines. The single appeal per claim is projected from grouped history. No join flattens child records into claims.
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ Each 1440 by 810 page has three local slicers (payer, department, submission mon
 | Open Balances & Payment Gaps | Check the five submission-age bands, candidate gaps and reversal history. Positive balances are investigation signals. No settlement dates or losses are inferred. |
 | Recovery Overview | Review currently denied or positive-balance claims, appeal outcomes and signed receipts on or after overturn. No owners, deadlines or ranking of cases. |
 
-Desktop validation procedure. use Ctrl+click on page actions in edit mode. Verify Clear slicers resets all three page dropdowns. After claim drill-through use Ctrl+click Back on Recovery to return to the source. Check matrix colors, keyboard order, title fit, responsive numeric labels, row truncation, chart tooltips and filter propagation. Select an open claim in the open balances table, right-click its ID and drill through to Recovery Overview. Verify exactly the source claim and compare amounts. Verify all page navigation, refresh twice and capture the five rendered views with the synthetic disclosure visible. Use Performance Analyzer to record refresh and interaction times before optimization. No portfolio screenshots until these checks pass.
+In Desktop edit mode, hold Ctrl while clicking a navigation button. **Clear slicers** clears the three dropdowns on the current page. Click a selected chart mark again to clear it. To inspect a claim, right-click its ID in the open balances or denial table, choose **Drill through → Recovery Overview**, and check the single claim in the history table. Ctrl+click **Back** to return.
 
 ## Evidence and acceptance
 
@@ -57,7 +57,7 @@ Run [controls.sql](../dashboards/powerbi/controls.sql) in PostgreSQL. In Desktop
 
 | SQL check | Verified result |
 |---|---|
-| Independent source vs Phase 3 scorecard | Zero differences across hospital, four payers, five departments, 24 months, eight quarters and 96 payer-months |
+| Independent source vs SQL reporting scorecard | Zero differences across hospital, four payers, five departments, 24 months, eight quarters and 96 payer-months |
 | Volume | 50,000 claims, 49,210 decisions, 5,313 initial denials, 790 pending, 10.80% denial rate |
 | Billed / confirmed / estimated / patient | $80,048,705.90 / $44,157,349.21 / $3,990,366.44 / $6,167,810.20 |
 | Payer due / net / outstanding / collection | $37,989,539.01 / $36,362,335.10 / $1,627,203.91 / 95.72% |
@@ -68,4 +68,17 @@ Run [controls.sql](../dashboards/powerbi/controls.sql) in PostgreSQL. In Desktop
 | Eligibility or Coding | 3,016 unique claims, $2,306,841.32 current estimate |
 | Deliberately invalid aggregations | All scopes $218,174,010.60 and summed reason estimates $4,756,227.43. Both excluded from the model. |
 
-See the [DAX dictionary](phase4-measures.md) and [Phase 3 formulas](kpi-definitions.md). Desktop rejected a Billed name collision on first open. The hidden Claim fields now use source_billed and source_outstanding while retaining their original PostgreSQL mappings. Desktop reopened successfully. Project review corrected a bookmark schema error, two-pixel title overlap and lexical age sorting. The first export and later screenshots confirmed the matrix, navigation labels and age order. The final unfiltered export passed on all five pages.
+See the [DAX dictionary](dax-measures.md) and [SQL reporting formulas](kpi-definitions.md).
+
+## Desktop validation
+
+Two Desktop refreshes succeeded with all 12 partitions ready after the second refresh. Sixteen comparison grids matched SQL or the specified blank rules. Two additional queries confirmed display and row context, including 44,327 paid claims and 9,435 review rows.
+
+| Interaction | Verified result |
+|---|---|
+| Drill through from balances | Claims 7 and 8 showed $15.63 and $86.64 open respectively |
+| Drill through from denials | Claim 30 was overturned and balanced with $1,020.77 net after overturn. Claim 35 had a pending appeal and one $148.20 estimate across two reasons |
+| Filter by payment versus submission date | December 2025 receipts were $1,869,464.83 by posting month versus $393,667.00 for December submissions |
+| Navigate and clear | Page navigation, Back, keyboard order and Clear slicers worked in Desktop. The final five-page export showed all 15 dropdowns at All |
+
+A Performance Analyzer trace before the Back button was added captured 659 visual lifecycles and 99 DAX executions. Claims by reason took up to 2,406 ms end to end. Recovery detail had the longest individual DAX execution at 317 ms. These timings describe one local session.

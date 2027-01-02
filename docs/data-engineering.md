@@ -1,6 +1,6 @@
-# Phase 2 acceptance and reproducibility
+# Synthetic data generation and ETL
 
-This is a data engineering exercise for a single fictional US hospital. All dates, relationships, amounts and patterns are invented. Use Python 3.12, the pinned requirements and PostgreSQL 16 from the [README](../README.md). No other services or data files are required.
+This is a data engineering exercise for a single fictional US hospital. All dates, relationships, amounts and patterns are invented. Use Python 3.12, the pinned requirements and PostgreSQL 16 from the [Windows runbook](runbook.md). No other services or data files are required.
 
 ## Run from the repository root
 
@@ -26,7 +26,7 @@ Use the configured user and database if different. The independent psql script t
 
 ## Load contract
 
-[Pipeline](../src/revintel/etl/pipeline.py) extracts typed tuples in memory. Each dedicated schema owns a single immutable batch. DDL is additive and leaves Phase 1 untouched. The schema and running attempt commit first. A transaction lock serializes cooperating loaders. COPY streams into unconstrained typed temporary tables. Set-based inserts enforce keys and checks in dependency order. [Routing SQL](../db/phase2_route.sql) classifies payments against staged peer IDs and accepted parents before posting.
+[Pipeline](../src/revintel/etl/pipeline.py) extracts typed tuples in memory. Each dedicated schema owns a single immutable batch. DDL is additive and leaves the March fixture untouched. The schema and running attempt commit first. A transaction lock serializes cooperating loaders. COPY streams into unconstrained typed temporary tables. Set-based inserts enforce keys and checks in dependency order. [Routing SQL](../db/phase2_route.sql) classifies payments against staged peer IDs and accepted parents before posting.
 
 The eight expected faults are added outside the valid population. Negative IDs merely distinguish fixtures. Rules test the actual fields. Every ambiguous occurrence is excluded.
 
@@ -98,4 +98,4 @@ Isolated measurements used an outer rollback transaction and exclude its final r
 - Replay review caught temporary tables surviving nested savepoints. Explicitly releasing owned staging tables allows repeated calls. Tests cover failed loads, retries and changed deliveries.
 - EXPLAIN ANALYZE used the payments_claim index for claim 100. Bulk validation still scans full tables. COPY avoids per-record network calls. Memory grows with population and the writer lock serializes batches.
 - Security and maintenance review kept credentials in the existing ignored environment, isolated identifiers via Psycopg, restricted dynamic table names to constants and logged exception classes only. Source, ingestion, checks and measurement are separate modules. No external imports or production hardening.
-- Statistical review found limited synthetic diversity, fixed coverage, simplified remittances and right censoring. These checks demonstrate pipeline correctness on the specified fixture only. See [improvements](improvements.md) for deferred work.
+- Statistical review found limited synthetic diversity, fixed coverage, simplified remittances and right censoring. These checks demonstrate pipeline correctness on the specified fixture only.
