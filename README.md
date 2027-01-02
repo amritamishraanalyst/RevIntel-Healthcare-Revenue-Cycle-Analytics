@@ -36,6 +36,16 @@ Select a preview for a full-size export. These are the five verified Desktop pag
 
 **Before submission.** In the [held-out evaluation](docs/model-card.md) the validation-selected forest identified **85 of 434 denials** at ten reviews per day, compared with **67** for a high-charge rule. It caught just **2 of 159 Outpatient denials**. Audit department coverage before considering any operational use.
 
+### Does a more complex model help?
+
+The [final follow-up study](docs/phase6-1.md) compared seven methods on the same 32,658 later synthetic submissions. At ten daily slots gradient boosting found 727 denials, the original forest 719 and the charge rule 629. The booster gained 23 on one seed and lost 15 on the other. Its paired 95% interval for extra hits was -31 to +49. **Retain the original forest as the reference.**
+
+Allocating half the slots by department volume raised the forest's lowest department recall from 3.00% to 10.63%, at a cost of 39 hits. The study missed its 95% retention requirement for that policy. These panels are independent of the dashboard and the 2025 results.
+
+[![Fresh panel model comparison, precision-recall curves, calibration and stability](docs/phase61-performance.svg)](docs/phase6-1.md)
+
+[Department trade-offs](docs/phase61-coverage.svg) / [Detailed results](docs/phase61-tables.md) / [Reproduction steps](docs/phase6-1.md#reproduce)
+
 ## How the numbers are built
 
 ```mermaid
@@ -79,4 +89,4 @@ The [acceptance record](docs/acceptance.md) separates automated checks from prio
 | Analytics | [SQL](analytics/sql), [Ten findings](docs/phase3-findings.md), [DAX](docs/phase4-measures.md), [ML evaluation](docs/phase6.md) |
 | Verification | [Scripts](scripts), [Tests](tests), [Decisions](docs/decisions.md), [Progress](docs/progress.md) |
 
-**Limits.** This is one synthetic snapshot with fixed payer behavior, incomplete follow-up for recent claims and no observed intervention effect. The [improvement register](docs/improvements.md) prioritizes equal follow-up, department coverage and validation on later periods.
+**Limits.** This is one synthetic snapshot with fixed payer behavior, incomplete follow-up for recent claims and no observed intervention effect. The [improvement register](docs/improvements.md) records completed checks and limitations. Phase 6.1 closes planned development.

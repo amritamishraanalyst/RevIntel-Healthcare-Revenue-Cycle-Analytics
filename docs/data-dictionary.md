@@ -108,3 +108,7 @@ See [example queries](../analytics/sql/recovery_review.sql) and the [workflow](p
 - Predictors are payer and department labels, calendar month and weekday, lag in days since service, line count, unit sum, billed cents and line frequencies by procedure. Source financial checks use Decimal. Unknown categories contribute no learned indicator.
 - The binary target is one for initial denial and zero for initial approval by the window freeze. Decided records label availability. Pending decisions are excluded.
 - Ignored phase6_scores.csv contains claim, submitted and four probability columns (naive, rule, logistic, forest). The JSON report stores model selection, reliability bins, threshold and capacity metrics, subgroup counts, patient overlap and feature diagnostics. See [the reproduction guide](phase6.md).
+
+## Phase 6.1 synthetic follow-up
+
+The row key is seed plus claim ID. Submission day defines independent seed-day budgets. Compact inputs remove procedure counts. Bundle is a sorted procedure combination, pair combines payer with department, charge_range is maximum less minimum line charge in integer cents and max_units is the largest line quantity. Prior visits count earlier submissions. Past payer, unit and provider values measure smoothed deviations from the running prior using strictly earlier decisions only. Minimum global support is 50, group support 30, smoothing strength 100. A missing group contributes zero deviation. Raw identifiers never enter the feature vector. [Timing and definitions](phase6-1.md)

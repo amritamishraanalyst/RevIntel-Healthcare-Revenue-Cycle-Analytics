@@ -41,3 +41,7 @@ With ten pre-submission reviews a day, the selected model identified 85 denials 
 ## Evidence and limits
 
 The analysis groups signed cash before joining claims and checks each financial component independently. [SQL controls](../analytics/sql/acceptance.sql) reconcile the snapshot. [Power BI](phase4.md) shows historical results. [Scheduling](phase5.md) and [risk scoring](phase6.md) are separate offline studies. The data, notices, outcomes and payer differences are synthetic. No real intervention, patient information, financial benefit or causal effect was observed.
+
+## Follow-up decision
+
+Across two later synthetic panels with 4,880 reviews, the original forest found 719 denials and the high-charge rule 629. Boosting found 727. The eight extra hits did not repeat consistently. The broader hybrid forest queue identified 90 additional Outpatient denials while losing 39 hits overall. At the agreed tolerance, keep global ranking and report department-level misses alongside the total. [See the comparison](phase6-1.md).

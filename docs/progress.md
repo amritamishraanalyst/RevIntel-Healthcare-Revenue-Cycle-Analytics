@@ -137,4 +137,12 @@ Seven of eight phases passed technical acceptance at this checkpoint. Phase 6 me
 - PASS. The isolated clone and working tree each passed 100 tests after session-aware interrupted attempt handling. [Acceptance evidence](acceptance.md) includes reconciliation, timing, dashboard scope and the security review.
 - PASS. [Case study](case-study.md), [lineage](architecture.md), [model card](model-card.md), five export previews and [runbook](runbook.md) completed. Personal interview and job application material remains local.
 
-All eight technical phases have passed their acceptance checks. Phase 7 merge, release and any new development remain outside this approval.
+All eight technical phases passed their acceptance checks. Phase 7 merge and the final Phase 6.1 enhancement were subsequently approved.
+
+## Phase 6.1 | Final planned enhancement
+
+- PASS. Main fast-forwarded from 52681ce to b72aebc and matched GitHub. All 100 tests passed before (106.07 s) and after (111.52 s). Original model artifacts matched byte for byte. All five portfolio exports and 144 local references were checked before merge.
+- PASS. Locked study with two later synthetic seeds, 32,658 claims, 3,572 initial denials and 488 daily queues. [Report](phase6-1.md) and [tables](phase61-tables.md). Retain the original forest. The model replacement and coverage safeguards were not met.
+- PASS. 120 tests passed including the original regression suite and 20 new checks. Independent PostgreSQL reconstruction matched all 420 allocation groups. Financial controls and deadline chronology passed. No existing reporting data or Power BI files changed.
+
+Merge of Phase 6.1 requires explicit approval. No further phases are scheduled.

@@ -68,3 +68,7 @@ The [DAX dictionary](phase4-measures.md) maps the Phase 3 definitions to the cur
 ## Portfolio controls
 
 The share awaiting first cash is open USD on approved claims with no posting divided by all positive approved balances (73.56%). The January missed-deadline difference is largest-first minus deadline-aware (3,738 minus 2,153). The screening difference compares true positives at equal daily capacity (85 minus 67). Each measure uses its own population and period. See the [case study](case-study.md).
+
+## Phase 6.1 reliability and coverage
+
+Accuracy is (TP + TN) / N at the stated classification cutoff. Average precision uses stepwise integration. Daily quotas rank scores separately by seed and date. Worst department coverage is the minimum defined department recall. Retention is a policy's hits divided by global hits for the same scores and capacity. A missed denial is a positive outside the selected queue. Paired differences resample entire daily batches within each panel. See [results](phase6-1.md).

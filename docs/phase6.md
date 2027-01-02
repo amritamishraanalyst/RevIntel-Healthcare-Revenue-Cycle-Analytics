@@ -80,3 +80,7 @@ For the forest, five-percentage-point probability bins contained 1,768, 2,071 an
 All subgroups share ten daily slots. At that limit surgery received 297 of 610 reviews and captured 46 of 52 denials. Outpatient received 32 and captured 2 of 159. Emergency captured 4 of 78. Cedar recall was 9.35% versus Oak 38.46%. Precision dropped from 17.33% in September to 10.65% in October. Precision was 16.52% for patients seen in training and 10.70% otherwise. These descriptive differences warrant scrutiny before use. They do not establish why any individual claim was denied.
 
 Five held-out shuffles per feature gave the largest mean AP decrease for payer (.01271), followed by units (.00225). Charges and grouped procedure counts gave small negative decreases. Standardized logistic coefficients included Cedar -.104 and Oak +.083. These reflect associations under correlated encodings. Shuffling can create unrealistic combinations. Synthetic payer, department and seasonal patterns and stochastic outcomes limit transferability. No claims, payments, Phase 5 priorities or Power BI definitions were changed.
+
+## Subsequent evaluation
+
+These historical results are preserved. See [Phase 6.1](phase6-1.md) for the independent follow-up and retention decision.

@@ -7,7 +7,7 @@ Install Git, Python 3.12 with the Windows launcher, and Docker Desktop running L
 ```powershell
 git clone https://github.com/amritamishraanalyst/RevIntel-Healthcare-Revenue-Cycle-Analytics.git
 cd RevIntel-Healthcare-Revenue-Cycle-Analytics
-git switch phase-7/portfolio-final-delivery
+git switch phase-6.1/ml-enhancement-validation
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/init_env.py
@@ -83,3 +83,7 @@ Get-Content analytics/sql/acceptance.sql | docker compose exec -T db psql -v ON_
 ```
 
 The last check requires Phase 3 and Phase 5 installation. Read the [validation, held-out results and limitations](phase6.md). At ten daily reviews, both learned models identified 85 of 434 initial denials versus 67 for the high-charge rule. These are synthetic pre-submission review results.
+
+## Final enhancement
+
+After the original load, follow the [separate frozen study instructions](phase6-1.md#reproduce). The original commands and numbers above remain the Phase 6 baseline.

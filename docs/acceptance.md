@@ -65,3 +65,7 @@ CLI elapsed seconds were 14.40 for generation and first load, 9.77 for replay, 1
 - **Data engineer.** Session ownership addresses the reproduced interruption defect. This requires a dedicated connection, relies on the next bootstrap and cannot infer historical ownership. Replay still scans complete snapshots. Additional users, incremental loads or external deployment require a separate design.
 - **BI stakeholder.** The five PNGs are direct double-resolution renders of the final Power BI export. The report uses historical claim data. It does not read simulated postings or ML scores. The isolated database on 55437 did not replace Desktop's configured source. No fresh interactive Desktop refresh was claimed.
 - **Security.** Reviewed tracked paths and reachable Git history for credential patterns, private keys, connection strings, caches and generated payloads. The password field in the example environment was verified empty. Pattern checks cannot rule out every secret or inspect external disclosures. Keep credentials out of chat and Git. Local credential rotation requires explicit approval and subsequent database and Desktop refresh checks.
+
+## Later verification
+
+Phase 7 merged at b72aebc. The [final follow-up](phase6-1.md) preserves these acceptance figures. Its tests and independent audit are recorded in the [progress ledger](progress.md).

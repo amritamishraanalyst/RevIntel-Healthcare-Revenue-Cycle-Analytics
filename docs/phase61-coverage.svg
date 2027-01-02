@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 724" width="1120" height="724" font-family="Segoe UI,Arial,sans-serif"><title>Broader department coverage costs some denial hits</title><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="37" fill="#006e72" font-weight="700" font-size="14" text-anchor="start">REVINTEL    /    DENIAL REVIEW     +     SYNTHETIC FOLLOW-UP     /     JAN-AUG 2028</text>
+<text x="40" y="82" fill="#112b44" font-weight="700" font-size="32" text-anchor="start">Broader department coverage costs some denial hits</text>
+<text x="40" y="114" fill="#4a6377" font-weight="400" font-size="18" text-anchor="start">Same forest scores and daily budgets. Hybrid assigns half the slots by draft volume, then fills by risk.</text>
+<path d="M42 149 L69 149" fill="none" stroke="#006e72" stroke-width="5"/>
+<text x="80" y="155" fill="#006e72" font-weight="600" font-size="17" text-anchor="start">Global risk ranking</text>
+<path d="M317 149 L344 149" fill="none" stroke="#ae4a10" stroke-width="5"/>
+<text x="355" y="155" fill="#ae4a10" font-weight="600" font-size="17" text-anchor="start">Hybrid allocation</text>
+<path d="M40 178 L1080 178" fill="none" stroke="#dce5ec" stroke-width="1"/>
+<text x="40" y="216" fill="#112b44" font-weight="650" font-size="20" text-anchor="start">Share of department denials identified at ten reviews per day</text>
+<text x="40" y="258" fill="#112b44" font-weight="400" font-size="17" text-anchor="start">Emergency</text>
+<path d="M184 246 L295.872 246" fill="none" stroke="#006e72" stroke-width="11"/>
+<text x="305.872" y="251" fill="#006e72" font-weight="600" font-size="15" text-anchor="start">12.2%  (76/625)</text>
+<path d="M184 264 L303.23199999999997 264" fill="none" stroke="#ae4a10" stroke-width="11"/>
+<text x="313.23199999999997" y="269" fill="#ae4a10" font-weight="600" font-size="15" text-anchor="start">13.0%  (81/625)</text>
+<text x="40" y="305" fill="#112b44" font-weight="400" font-size="17" text-anchor="start">Imaging</text>
+<path d="M184 293 L410.27831715210357 293" fill="none" stroke="#006e72" stroke-width="11"/>
+<text x="420.27831715210357" y="298" fill="#006e72" font-weight="600" font-size="15" text-anchor="start">24.6%  (228/927)</text>
+<path d="M184 311 L315.00323624595467 311" fill="none" stroke="#ae4a10" stroke-width="11"/>
+<text x="325.00323624595467" y="316" fill="#ae4a10" font-weight="600" font-size="15" text-anchor="start">14.2%  (132/927)</text>
+<text x="40" y="352" fill="#112b44" font-weight="400" font-size="17" text-anchor="start">Outpatient</text>
+<path d="M184 340 L211.63250883392226 340" fill="none" stroke="#006e72" stroke-width="11"/>
+<text x="221.63250883392226" y="345" fill="#006e72" font-weight="600" font-size="15" text-anchor="start">3.0%  (34/1132)</text>
+<path d="M184 358 L284.7773851590106 358" fill="none" stroke="#ae4a10" stroke-width="11"/>
+<text x="294.7773851590106" y="363" fill="#ae4a10" font-weight="600" font-size="15" text-anchor="start">11.0%  (124/1132)</text>
+<text x="40" y="399" fill="#112b44" font-weight="400" font-size="17" text-anchor="start">Surgery</text>
+<path d="M184 387 L888.5569620253165 387" fill="none" stroke="#006e72" stroke-width="11"/>
+<text x="898.5569620253165" y="392" fill="#006e72" font-weight="600" font-size="15" text-anchor="start">76.6%  (363/474)</text>
+<path d="M184 405 L764.337552742616 405" fill="none" stroke="#ae4a10" stroke-width="11"/>
+<text x="774.337552742616" y="410" fill="#ae4a10" font-weight="600" font-size="15" text-anchor="start">63.1%  (299/474)</text>
+<text x="40" y="446" fill="#112b44" font-weight="400" font-size="17" text-anchor="start">Therapy</text>
+<path d="M184 434 L224.0 434" fill="none" stroke="#006e72" stroke-width="11"/>
+<text x="234.0" y="439" fill="#006e72" font-weight="600" font-size="15" text-anchor="start">4.3%  (18/414)</text>
+<path d="M184 452 L281.77777777777777 452" fill="none" stroke="#ae4a10" stroke-width="11"/>
+<text x="291.77777777777777" y="457" fill="#ae4a10" font-weight="600" font-size="15" text-anchor="start">10.6%  (44/414)</text>
+<path d="M40 480 L1080 480" fill="none" stroke="#dce5ec" stroke-width="1"/>
+<text x="41" y="519" fill="#112b44" font-weight="650" font-size="18" text-anchor="start">5 daily slots</text>
+<text x="41" y="558" fill="#006e72" font-weight="600" font-size="18" text-anchor="start">376 hits   /   15.41% precision</text>
+<text x="41" y="590" fill="#ae4a10" font-weight="600" font-size="18" text-anchor="start">361 hits   /   14.80% precision</text>
+<text x="41" y="628" fill="#4a6377" font-weight="400" font-size="15" text-anchor="start">2,440 drafts reviewed</text>
+<text x="393" y="519" fill="#112b44" font-weight="650" font-size="18" text-anchor="start">10 daily slots</text>
+<text x="393" y="558" fill="#006e72" font-weight="600" font-size="18" text-anchor="start">719 hits   /   14.73% precision</text>
+<text x="393" y="590" fill="#ae4a10" font-weight="600" font-size="18" text-anchor="start">680 hits   /   13.93% precision</text>
+<text x="393" y="628" fill="#4a6377" font-weight="400" font-size="15" text-anchor="start">4,880 drafts reviewed</text>
+<text x="745" y="519" fill="#112b44" font-weight="650" font-size="18" text-anchor="start">20 daily slots</text>
+<text x="745" y="558" fill="#006e72" font-weight="600" font-size="18" text-anchor="start">1,332 hits   /   13.66% precision</text>
+<text x="745" y="590" fill="#ae4a10" font-weight="600" font-size="18" text-anchor="start">1,313 hits   /   13.47% precision</text>
+<text x="745" y="628" fill="#4a6377" font-weight="400" font-size="15" text-anchor="start">9,750 drafts reviewed</text>
+<path d="M40 653 L1080 653" fill="none" stroke="#dce5ec" stroke-width="1"/>
+<text x="40" y="691" fill="#4a6377" font-weight="400" font-size="17" text-anchor="start">At ten slots hybrid gained 90 Outpatient hits but lost 39 hits overall. No intervention effect is measured.</text>
+</svg>

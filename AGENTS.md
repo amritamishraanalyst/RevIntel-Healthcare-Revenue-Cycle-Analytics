@@ -1,6 +1,6 @@
 # RevIntel agent handoff
 
-At session start read this file, [project overview](docs/project-overview.md) and [progress](docs/progress.md). Work only in the explicitly approved phase. Phases 1 through 6 are merged. Phase 7 portfolio delivery is on its feature branch. Merging Phase 7, publishing a release or starting another phase requires fresh approval.
+At session start read this file, [project overview](docs/project-overview.md) and [progress](docs/progress.md). Work only in the explicitly approved phase. Phases 1 through 7 are merged. Phase 6.1 is the final planned enhancement. Its merge needs explicit approval. Preserve the frozen evaluation and historical baseline.
 
 - Use only synthetic records for one fictional US hospital; report in USD. Never introduce real identifiers, clinical information or payer records.
 - Keep Python and SQL readable, local and reproducible. Use Python Decimal and PostgreSQL NUMERIC for money, never float. Group transactions to claim grain before joining. Keep signed reversals, unknowns and source identifiers.

@@ -32,3 +32,5 @@
 | Local dependencies | Pin scikit-learn 1.7.2 and numerical dependencies. Windows Application Control blocked a compiled 1.10.0 component. Leave protections intact. No additional booster or service is warranted. |
 | Phase 7 audit ownership | Add nullable session PID and start time to the existing attempt ledger. A later bootstrap can recognize a disconnected owner without a timeout that might interrupt live work. Preserve unidentifiable legacy rows. |
 | Portfolio evidence | Publish high-resolution renders from the final unfiltered export with static captions. Keep credentials, career drafts, raw recordings and model outputs local. The isolated audit uses a separate Compose project and port. |
+| Phase 6.1 evaluation | Keep the inspected 2025 test historical. Freeze two later panels, selection and replacement criteria before outcome review. Reuse existing dependencies and limit the search. |
+| Final model decision | Retain global forest ranking. The booster's gain reversed between seeds and hybrid coverage missed the 95% retention safeguard. No further tuning against the panels. |

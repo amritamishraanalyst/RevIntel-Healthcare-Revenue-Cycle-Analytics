@@ -71,3 +71,7 @@ flowchart LR
 ```
 
 Validation labels are used only for selection and test labels only for evaluation. The model uses no post-decision events. Only local ignored files receive predictions. [Model card](model-card.md)
+
+## Phase 6.1 isolation
+
+The original generator accepts an optional calendar start. Default seed 42, its SQL schema and Power BI source remain unchanged. Seed 6101 supplies development rows in memory. The frozen selection and 2024 PostgreSQL fit precede separate 7101 and 7102 panels. Within each panel a decision queue releases earlier labels to historical aggregates only after their effective day. Scores go to ignored local CSV and JSON files. PostgreSQL re-ranks the export in temporary tables and rolls back. Only aggregate tables, charts, protocol and selection metadata enter Git. [Study](phase6-1.md)

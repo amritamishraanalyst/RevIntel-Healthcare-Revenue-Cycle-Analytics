@@ -33,3 +33,9 @@ At ten slots logistic also found 85 and had stronger test ROC-AUC (.574). The fo
 ## Safeguards and limits
 
 This is a short temporal test with repeat patients and synthetic payer effects. Before considering operational use, validate on independent mature cohorts, compare coverage by department, review calibration and reserve capacity for manual audits. Never infer preventability, cash recovery or staff quality from a score. Keep the queue separate from post-adjudication recovery. [Full metrics, code and reproduction steps](phase6.md)
+
+## Final review | Independent synthetic panels
+
+The original card above describes September-October 2025. In [Phase 6.1](phase6-1.md) the same forest scored 32,658 later submissions across two seeds. It found 719 of 3,572 denials at ten daily slots (14.73% precision, 20.13% recall). Its threshold accuracy was 51.46%, ROC-AUC .5802, AP .1405 and Brier .096661. Always predicting approval reached 89.06% accuracy with zero recall.
+
+Retain the forest for comparison. Gradient boosting gained eight hits with a paired 95% interval from -31 to +49. The hybrid policy increased worst-unit recall to 10.63% from 3.00%, but lost 39 hits. Keep global ranking as the reference. There is no evidence of a reliable replacement or measured prevention. See [policy and subgroup tables](phase61-tables.md).

@@ -39,7 +39,11 @@ flowchart LR
   I --> J6[Local held-out evaluation]
 ```
 
-Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). The five-page [Power BI report](phase4.md) passed [Phase 4.1 validation](phase4-1.md). The [recovery worklist](phase5.md) uses dated evidence and deterministic rules. The [Phase 6 evaluation](phase6.md) measures initial denial risk using draft features. The project uses Python 3.12, SQL, Docker Compose, Psycopg, pytest, NumPy, Power Query/DAX and scikit-learn. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. No paid services or cloud deployment are required.
+Phases 0 through 2 implement local PostgreSQL, the isolated March regression and [bulk synthetic acceptance](phase2.md). Phase 3 adds ten PostgreSQL views with [synthetic findings](phase3-findings.md). The five-page [Power BI report](phase4.md) passed [Phase 4.1 validation](phase4-1.md). The [recovery worklist](phase5.md) uses dated evidence and deterministic rules. The [Phase 6 evaluation](phase6.md) measures initial denial risk using draft features. The project uses Python 3.12, SQL, Docker Compose, Psycopg, pytest, NumPy, Power Query/DAX and scikit-learn. Use Git/GitHub, VS Code or Antigravity and optionally DBeaver. All experiments run locally.
+
+## Final scope
+
+[Phase 6.1](phase6-1.md) closes the planned work with later synthetic replication, model reliability and department allocation. The original phase numbering below records the historical gates.
 
 ## Authoritative phase gates
 
